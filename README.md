@@ -2,7 +2,7 @@
 
 [GitHub repository](https://github.com/komey-mohsen/COMP2042-Snake)
 
-This JavaFX project maintains and extends the [coursework starter](https://github.com/kooitt/CW2026).
+This JavaFX project maintains and extends the [coursework starter](https://github.com/kooitt/CW2026). See the [class diagram](Design.pdf) for the main relationships and the [Javadoc index](Javadoc/index.html) for class and method contracts.
 
 ## Compile, test, and run
 
@@ -39,9 +39,9 @@ All classes below are under `src/main/java/com/comp2042/`.
 | `BoardArtwork` | Draws coin and snake artwork on a JavaFX canvas. |
 | `BoardCells` | Supplies board-cell calculations used by placement and movement. |
 | `BoardLayout` | Converts cell coordinates to pixel bounds for the available viewport. |
-| `CoinType` | Identifies coin variants and their score values. |
+| `CoinType` | Selects and creates coin variants and defines their base scores. |
 | `ComboScoring` | Tracks a capped multiplier and a pause-aware collection window. |
-| `Direction` | Represents movement vectors and opposite directions. |
+| `Direction` | Shares board movement, reversal checks, and sprite rotation. |
 | `GameKeys` | Maps JavaFX keys to movement and session actions. |
 | `HighScoreEntry` | Represents an individual recorded score and its metadata. |
 | `HighScoreStore` | Loads, ranks, and persists local scores with retries. |
@@ -62,28 +62,32 @@ These classes are in the same package. The comparison uses the original coursewo
 | `GameView` | Delegates geometry and artwork, renders resized boards, and presents status, targets, combo timing, and save feedback. |
 | `Snake` | Uses explicit destination and body checks so wrapped and short-snake moves obey the same rules. |
 | `Obstacle` | Places obstacles in valid, reachable layouts to avoid uncollectable coins. |
-| `Coin` | Picks reachable free cells and centralises variant creation and score identity. |
+| `Coin` | Places a coin in a free cell and exposes the type and base value used by the round. |
 | `BlueCoin`, `GoldCoin`, `RainbowCoin`, `SilverCoin` | Supply each power-up variant through the shared coin model. |
 | `Main`, `ViewManager` | Share one leaderboard store and manage the JavaFX application and its stages. |
 | `MainMenuController` | Launches configured rounds, opens leaderboards and the level chooser, and wires the transitions between stages. |
 
 ## Design and unexpected problems
 
-- **Session cleanup.** Previously, leaving a game could leave an active timeline. `SessionControls` owns state transitions and takes start and stop callbacks so it can be tested without a JavaFX window.
-- **Placement and collision.** Free cells alone do not guarantee a playable board. Placement also checks reachability, and movement checks the final destination after wrapping.
+- **Round lifetime.** Advancing a campaign level reuses the stage. A fullscreen listener on that stage used to retain and update the previous round. [MainMenuController](src/main/java/com/comp2042/MainMenuController.java) now removes the listener when the round closes or is replaced. [SessionControls](src/main/java/com/comp2042/SessionControls.java) owns state transitions and takes clock callbacks, so pause and disposal can be tested without a JavaFX window.
+- **Movement and placement.** [Direction](src/main/java/com/comp2042/Direction.java) supplies the same movement vector to [Snake](src/main/java/com/comp2042/Snake.java) and [BoardCells](src/main/java/com/comp2042/BoardCells.java). The snake checks the final wrapped destination. Obstacle membership queries avoid copying the obstacle list during movement, while callers that need coordinates still get a defensive copy.
+- **Coin identity and round completion.** [CoinType](src/main/java/com/comp2042/CoinType.java) gives spawning, scoring, effects, and rendering a common identity. [GameController](src/main/java/com/comp2042/GameController.java) applies an effect and awards points before checking completion. Wins and losses share the clock and HUD update path. A win skips spawning a new coin, which also handles the last free cell of a classic board.
 - **Rendering.** The canvas draws from a single body snapshot per frame. `BoardLayout` handles resizing, `SnakeSprites` handles orientation, and `BoardArtwork` handles drawing. These responsibilities can change independently.
 - **Score storage.** The leaderboard separates modes to keep comparisons fair. Pending records are retained on write failure, and round recording is guarded against duplicate saves.
 - **Packaged startup.** Running the shaded JAR directly through the JavaFX application class caused startup problems. The plain-Java `Launcher` provides the packaged entry point.
 
 ## Verification
 
-The integrated coursework branch built successfully on Windows with JDK 25 using `mvnw.cmd clean package`. All 100 JUnit tests passed with zero failures, errors, or skips. Both desktop smoke checks passed on the packaged build. A second-computer test remains pending.
+The game was verified on Windows with JDK 25 using `mvnw.cmd clean package`. All **102 JUnit tests** passed with zero failures, errors, or skips. Both desktop smoke checks passed. A second-computer test remains pending.
 
-| Check | Coverage |
-|---|---|
-| Maven JUnit suite | Input and reversal, wrapped collisions, reachable spawning, board layout and segment rotation, session states, combo timing, score recovery, and campaign targets and restart. |
-| `GameUiSmokeCheck` | Desktop menu and campaign flow, HUD, leaderboard filters, gameplay rendering, and session cleanup. |
-| `PackagedJarSmokeCheck` | Starts the shaded JAR as a separate process and checks that it stays running through startup. |
+| Scenario | Expected result | Where to verify |
+|---|---|---|
+| Reach a campaign target and restart | The round wins at the configured coin target. Restart restores the same target with zero progress. | [LevelTest](src/test/java/com/comp2042/LevelTest.java) |
+| Wrap at any edge with an obstacle at the destination | The round ends and the snake remains in its previous position. An empty wrapped destination remains playable. | [SnakeMovementTest](src/test/java/com/comp2042/SnakeMovementTest.java) |
+| Resolve each coin roll and spawn its variant | Only enabled variants appear. Coins report the expected type and base value and avoid the snake. | [CoinTypeTest](src/test/java/com/comp2042/CoinTypeTest.java) |
+| Advance to level 2 and toggle fullscreen | The game stage shows level 2 and only the active view receives the fullscreen change. | [GameUiSmokeCheck](src/test/java/com/comp2042/GameUiSmokeCheck.java) |
+| Collect the last coin or collide with a wall | The clock stops, the matching result is visible, and restart clears the result. A win spawns no extra coin. | [GameUiSmokeCheck](src/test/java/com/comp2042/GameUiSmokeCheck.java) |
+| Open the packaged application | The shaded JAR launches as its own process and stays running through startup. | [PackagedJarSmokeCheck](src/test/java/com/comp2042/PackagedJarSmokeCheck.java) |
 
 Run the headless suite with `.\mvnw.cmd test` or `./mvnw test`. After packaging, run the desktop checks on Windows PowerShell from the project root:
 
