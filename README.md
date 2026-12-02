@@ -14,6 +14,8 @@ Install JDK 25 and set `JAVA_HOME` to its installation directory. The Maven Wrap
 
 The wrapper runs the JUnit suite during packaging. The nested `CW2026` checkout is separate from the application built by the root POM.
 
+If you opened this README from the submission folder, extract the project ZIP and open its copy of the README to follow the source and test links.
+
 ## Implemented and working properly
 
 - **Classic and campaign play.** Use Play for the configured classic mode or Levels to select one of ten themed boards. Campaign levels increase the movement speed and coin target. Completing a level enables progression to the next one.
