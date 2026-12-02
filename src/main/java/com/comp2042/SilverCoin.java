@@ -11,8 +11,8 @@ public class SilverCoin extends Coin {
         return "resources/views/res/silvercoin.png";
     }
 
-    public int getPoints() {
-        int points = 5;
-        return points;
+    @Override
+    CoinType type() {
+        return CoinType.SILVER;
     }
 }

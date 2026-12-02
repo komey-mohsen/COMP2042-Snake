@@ -11,9 +11,9 @@ import java.util.List;
 /** Places obstacles while keeping the remaining board traversable. */
 public class Obstacle {
     private Color color = Color.BLACK;
-    private ArrayList<Point> obstacles = new ArrayList<>();
-    private int x;
-    private int y;
+    private final ArrayList<Point> obstacles = new ArrayList<>();
+    private final int x;
+    private final int y;
     private final Random random;
 
     public Obstacle(int x, int y) {
@@ -69,6 +69,14 @@ public class Obstacle {
         ArrayList<Point> copy = new ArrayList<>();
         for (Point point : obstacles) copy.add(new Point(point));
         return copy;
+    }
+
+    boolean occupies(Point position) {
+        return obstacles.contains(position);
+    }
+
+    int count() {
+        return obstacles.size();
     }
 
     /** Clears all obstacles from the board. */

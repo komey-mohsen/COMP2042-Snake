@@ -43,11 +43,11 @@ final class BoardCells {
         ArrayDeque<Point> queue = new ArrayDeque<>();
         queue.add(new Point(start));
         visited.add(start);
-        int[][] steps = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        Direction[] directions = Direction.values();
         while (!queue.isEmpty()) {
             Point point = queue.remove();
-            for (int[] step : steps) {
-                Point next = new Point(point.x + step[0], point.y + step[1]);
+            for (Direction direction : directions) {
+                Point next = direction.destinationFrom(point);
                 if (next.x >= 0 && next.y >= 0 && next.x < width && next.y < height
                         && !blocked.contains(next) && visited.add(next)) queue.add(next);
             }

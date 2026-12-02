@@ -17,9 +17,9 @@ public class Snake {
     private final int gx;
     private final int gy;
     private boolean ignoreBorders = false;
-    private boolean noBorder;
-    private Obstacle obstacle;
-    private int snakeDir = 270;
+    private final boolean noBorder;
+    private final Obstacle obstacle;
+    private int snakeDir = Direction.LEFT.rotation();
 
     /**
      * Initialises the snake within the selected board.
@@ -34,7 +34,7 @@ public class Snake {
         this.noBorder = noBorder;
         this.head.setLocation(x / 2, y / 2);
         this.body.add(new Point(x / 2 + 1, y / 2));
-        this.bodyDirections.add(270);
+        this.bodyDirections.add(snakeDir);
         this.gx = x;
         this.gy = y;
     }
@@ -46,15 +46,12 @@ public class Snake {
      * @return true only when this move safely collects the coin and grows the snake
      */
     public boolean move(char dir, Point food) {
+        return !dead && move(Direction.fromCode(dir), food);
+    }
+
+    boolean move(Direction direction, Point food) {
         if (dead) return false;
-        Point destination = new Point(head);
-        int rotation = switch (dir) {
-            case 'U' -> { destination.translate(0, -1); yield 0; }
-            case 'D' -> { destination.translate(0, 1); yield 180; }
-            case 'L' -> { destination.translate(-1, 0); yield 270; }
-            case 'R' -> { destination.translate(1, 0); yield 90; }
-            default -> throw new IllegalArgumentException("Direction must be U, D, L or R");
-        };
+        Point destination = direction.destinationFrom(head);
         if (ignoreBorders || noBorder) {
             destination.setLocation(Math.floorMod(destination.x, gx), Math.floorMod(destination.y, gy));
         } else if (destination.x < 0 || destination.y < 0 || destination.x >= gx || destination.y >= gy) {
@@ -68,7 +65,7 @@ public class Snake {
         // A tail cell is free only if it moves away on this non-growing tick.
         int firstOccupied = grows ? 0 : 1;
         boolean hitsBody = body.subList(firstOccupied, body.size()).contains(destination);
-        if (obstacle.getObstacles().contains(destination) || hitsBody) {
+        if (obstacle.occupies(destination) || hitsBody) {
             dead = true;
             return false;
         }
@@ -77,9 +74,9 @@ public class Snake {
             bodyDirections.remove(0);
         }
         body.add(new Point(head));
-        bodyDirections.add(rotation);
+        bodyDirections.add(direction.rotation());
         head.setLocation(destination);
-        snakeDir = rotation;
+        snakeDir = direction.rotation();
         return grows;
     }
 

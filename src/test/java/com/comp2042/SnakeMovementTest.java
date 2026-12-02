@@ -1,7 +1,6 @@
 package com.comp2042;
 
 import java.awt.Point;
-import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -29,8 +28,8 @@ class SnakeMovementTest {
 
     private Obstacle obstaclesAt(Point... points) {
         return new Obstacle(6, 6) {
-            @Override public ArrayList<Point> getObstacles() {
-                return new ArrayList<>(List.of(points));
+            @Override boolean occupies(Point position) {
+                return List.of(points).contains(position);
             }
         };
     }

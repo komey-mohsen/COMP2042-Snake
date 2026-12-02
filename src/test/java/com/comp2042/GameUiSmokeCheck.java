@@ -13,6 +13,8 @@ import javafx.animation.Animation;
 import javafx.animation.Timeline;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.DialogPane;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
@@ -49,11 +51,17 @@ public class GameUiSmokeCheck {
         Field field = object.getClass().getDeclaredField(name); field.setAccessible(true); return field.get(object);
     }
     static GameController controller(Stage gameStage) throws Exception {
-        Object handler = gameStage.getOnHidden();
-        for (Field field : handler.getClass().getDeclaredFields()) {
-            if (field.getType() == GameController.class) { field.setAccessible(true); return (GameController) field.get(handler); }
+        return (GameController) captured(gameStage.getScene().getOnKeyPressed(), GameController.class);
+    }
+
+    private static Object captured(Object callback, Class<?> type) throws Exception {
+        for (Field field : callback.getClass().getDeclaredFields()) {
+            if (field.getType() == type) {
+                field.setAccessible(true);
+                return field.get(callback);
+            }
         }
-        throw new AssertionError("No session disposal handler");
+        throw new AssertionError("Handler does not capture " + type.getSimpleName());
     }
     static void key(Scene scene, KeyCode code) {
         scene.getOnKeyPressed().handle(new KeyEvent(KeyEvent.KEY_PRESSED, "", "", code, false, false, false, false));
@@ -153,6 +161,13 @@ public class GameUiSmokeCheck {
             check(clock.getStatus() == Animation.Status.STOPPED, "Won game resumed from input");
             controller.restart();
             check(!game.gameWon() && game.getScorePoints() == 0 && !view.gameWonLabel.isVisible(), "Won game did not restart cleanly");
+            key(scene, KeyCode.UP);
+            tick(controller);
+            check(view.gameOverLabel.isVisible() && !view.gameWonLabel.isVisible(), "Collision did not show the loss outcome");
+            check(clock.getStatus() == Animation.Status.STOPPED, "Collision did not stop the movement clock");
+            check(!view.statusLabel.isVisible(), "The ready/pause overlay covered a completed round");
+            controller.restart();
+            check(!view.gameOverLabel.isVisible() && view.statusLabel.isVisible(), "Restart did not clear the loss outcome");
         } finally { controller.close(); }
     }
 
@@ -190,6 +205,54 @@ public class GameUiSmokeCheck {
             .filter(n -> n instanceof Button b && b.getText().equals("Play")).findFirst().orElseThrow();
         play.fire();
     }
+
+    static void checkCampaignTransition(ViewManager views) throws Exception {
+        Button levels = button(views.getPrimaryStage().getScene(), "Levels");
+        Platform.runLater(() -> {
+            for (Window window : Window.getWindows()) {
+                if (window.getScene().getRoot() instanceof DialogPane dialog) {
+                    ((Button) dialog.lookupButton(ButtonType.OK)).fire();
+                    return;
+                }
+            }
+        });
+        levels.fire();
+
+        Stage stage = views.getGameStage();
+        Scene firstScene = stage.getScene();
+        GameController first = controller(stage);
+        GameView firstView = (GameView) field(first, "gameView");
+        Game firstGame = (Game) field(first, "game");
+        Snake snake = (Snake) field(first, "snek");
+        Obstacle obstacles = (Obstacle) field(first, "obstacle");
+        for (int i = 1; i < firstGame.getLevel().target(); i++) firstGame.incScore();
+        Point next = snake.getHead();
+        next.translate(-1, 0);
+        setCoin(first, new Coin(20, 20, snake, obstacles), next);
+        key(firstScene, KeyCode.LEFT);
+        tick(first);
+        check(button(firstScene, "Next level").isVisible(), "Winning did not expose level progression");
+        button(firstScene, "Next level").fire();
+
+        GameController second = controller(stage);
+        Game secondGame = (Game) field(second, "game");
+        check(secondGame.getLevel().number() == 2, "Next level did not open level 2");
+        check(((SessionControls) field(first, "controls")).getState() == SessionControls.State.CLOSED,
+                "The previous level was not closed");
+        boolean oldFullscreen = (boolean) field(firstView, "fullsize");
+        stage.setFullScreen(!oldFullscreen);
+        check(stage.isFullScreen() != oldFullscreen, "Stage did not change fullscreen state");
+        check((boolean) field(firstView, "fullsize") == oldFullscreen, "A closed level still received fullscreen events");
+        check((boolean) field(field(second, "gameView"), "fullsize") == stage.isFullScreen(),
+                "The active level missed the fullscreen change");
+        key(stage.getScene(), KeyCode.ESCAPE);
+    }
+
+    private static Button button(Scene scene, String caption) {
+        return scene.getRoot().lookupAll(".button").stream()
+                .filter(node -> node instanceof Button button && button.getText().equals(caption))
+                .map(Button.class::cast).findFirst().orElseThrow();
+    }
     static void runChecks() throws Exception {
         for (Level level : Level.ALL) {
             Game game = new Game(level);
@@ -222,6 +285,7 @@ public class GameUiSmokeCheck {
         new Main(menuScores).start(new Stage());
         ViewManager views = Main.getViewManager();
         checkHighScoreMenu(views);
+        checkCampaignTransition(views);
         play(views);
         Stage gameStage = views.getGameStage();
         Scene scene = gameStage.getScene();

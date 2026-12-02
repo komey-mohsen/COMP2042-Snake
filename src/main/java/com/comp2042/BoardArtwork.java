@@ -65,9 +65,14 @@ final class BoardArtwork {
      * @param coin Coin whose appearance is drawn
      */
     static void coin(GraphicsContext g, Coin coin) {
-        Color color = Color.web(coin instanceof GoldCoin ? "#ffd166"
-                : coin instanceof BlueCoin ? "#69cfff" : coin instanceof SilverCoin ? "#cad5eb"
-                : coin instanceof RainbowCoin ? "#d997ff" : "#ff718b");
+        CoinType type = coin.type();
+        Color color = Color.web(switch (type) {
+            case NORMAL -> "#ff718b";
+            case GOLD -> "#ffd166";
+            case RAINBOW -> "#d997ff";
+            case BLUE -> "#69cfff";
+            case SILVER -> "#cad5eb";
+        });
         g.setFill(new RadialGradient(0, 0, 0, 0, 0.49, false, CycleMethod.NO_CYCLE,
                 new Stop(0, color.deriveColor(0, 1, 1, 0.32)), new Stop(1, Color.TRANSPARENT)));
         g.fillOval(-0.49, -0.49, 0.98, 0.98);
@@ -80,15 +85,15 @@ final class BoardArtwork {
         g.setLineWidth(0.045);
         g.strokeOval(-0.27, -0.27, 0.54, 0.54);
         g.setFill(Color.web("#28304c"));
-        if (coin instanceof RainbowCoin) {
+        if (type == CoinType.RAINBOW) {
             g.fillPolygon(new double[] {0.02, -0.16, -0.02, -0.04, 0.17, 0.03},
                     new double[] {-0.22, 0.04, 0.04, 0.23, -0.04, -0.04}, 6);
-        } else if (coin instanceof BlueCoin) {
+        } else if (type == CoinType.BLUE) {
             g.setStroke(Color.web("#28304c")); g.setLineWidth(0.06);
             g.strokeLine(-0.17, 0, 0.17, 0);
             g.strokeLine(-0.17, 0, -0.08, -0.09); g.strokeLine(-0.17, 0, -0.08, 0.09);
             g.strokeLine(0.17, 0, 0.08, -0.09); g.strokeLine(0.17, 0, 0.08, 0.09);
-        } else if (coin instanceof SilverCoin) {
+        } else if (type == CoinType.SILVER) {
             g.fillRoundRect(-0.13, -0.13, 0.26, 0.26, 0.04, 0.04);
         } else {
             g.fillPolygon(new double[] {0, 0.13, 0, -0.13}, new double[] {-0.19, 0, 0.19, 0}, 4);
