@@ -127,6 +127,7 @@ public class MainMenuController {
 
     private ViewManager viewManager = Main.getViewManager();
 
+    /** Opens the campaign level chooser and starts the selected round. */
     @FXML
     public void handleLevels() {
         var chooser = new javafx.scene.control.ChoiceDialog<Level>(Level.ALL.get(0), Level.ALL);

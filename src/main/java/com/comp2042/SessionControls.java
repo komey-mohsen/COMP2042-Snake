@@ -4,7 +4,19 @@ import java.util.Objects;
 
 /** Per-round input and clock lifecycle, independent of JavaFX and other game windows. */
 public final class SessionControls implements AutoCloseable {
-    public enum State { READY, RUNNING, PAUSED, FINISHED, CLOSED }
+    /** Lifecycle states for one game window. */
+    public enum State {
+        /** Waiting for the first movement input. */
+        READY,
+        /** Movement and combo clocks are active. */
+        RUNNING,
+        /** Movement and combo timing are frozen until input resumes them. */
+        PAUSED,
+        /** The round ended and can be restarted. */
+        FINISHED,
+        /** The round was disposed and cannot be restarted. */
+        CLOSED
+    }
 
     private final Runnable startClock;
     private final Runnable stopClock;

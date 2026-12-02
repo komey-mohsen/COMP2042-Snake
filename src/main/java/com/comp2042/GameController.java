@@ -25,10 +25,29 @@ public class GameController {
     private boolean roundRecorded;
     private int bestAtStart;
 
+    /**
+     * Creates a controller backed by the default local leaderboard.
+     * @param snek current snake
+     * @param coin initial collectible
+     * @param game round rules and scoring state
+     * @param gameView view that draws the round
+     * @param obstacle current obstacle layout
+     * @param stage stage displaying the round
+     */
     public GameController(Snake snek, Coin coin, Game game, GameView gameView, Obstacle obstacle, Stage stage) {
         this(snek, coin, game, gameView, obstacle, stage, HighScoreStore.local());
     }
 
+    /**
+     * Creates a controller that shares the supplied leaderboard with the menu.
+     * @param snek current snake
+     * @param coin initial collectible
+     * @param game round rules and scoring state
+     * @param gameView view that draws the round
+     * @param obstacle current obstacle layout
+     * @param stage stage displaying the round
+     * @param highScores store used for classic round scores
+     */
     public GameController(Snake snek, Coin coin, Game game, GameView gameView, Obstacle obstacle, Stage stage,
             HighScoreStore highScores) {
         this.snek = snek;

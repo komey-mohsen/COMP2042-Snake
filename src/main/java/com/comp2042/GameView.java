@@ -14,16 +14,26 @@ import java.util.Locale;
 /** Draws the board and presents the current round state through JavaFX controls. */
 public class GameView {
 
+    /** Surface that draws the board and game pieces. */
     public Canvas gridCanvas;
+    /** Drawing context of the board canvas, initialised when the scene is assembled. */
     public GraphicsContext gc;
 
+    /** Result overlay for losses. */
     public Label gameOverLabel;
+    /** Result overlay for wins. */
     public Label gameWonLabel;
+    /** Live points or campaign coin progress. */
     public Label scoreLabel;
+    /** Ready and paused prompts. */
     public Label statusLabel;
+    /** Active power-up and obstacle summary. */
     public Label effectLabel;
+    /** Combo multiplier and timing. */
     public Label comboLabel;
+    /** Best classic score or current campaign level. */
     public Label bestScoreLabel;
+    /** Status of the most recent classic score write. */
     public Label scoreSaveLabel;
     private int displayedBest;
     private Boolean scoreSaved;
