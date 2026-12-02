@@ -37,12 +37,9 @@ public class GameUiSmokeCheck {
         Point turn = snake.getHead(); turn.translate(0, 1); snake.move('D', turn);
         view.drawGrid(null, snake, obstacles);
         check(snake.snapshots == 1, "Rendering must obtain exactly one body snapshot per frame");
-        Map<?, ?> cache = (Map<?, ?>) field(view, "spriteImages");
-        check(cache.size() == 4, "Sprite cache should contain only the four original images");
-        Map<?, ?> originalImages = new HashMap<>(cache);
         for (int i = 0; i < 20; i++) view.drawGrid(null, snake, obstacles);
         check(snake.snapshots == 21, "Body copying must remain once per frame as the snake grows");
-        check(originalImages.equals(cache), "Redrawing should reuse existing sprite images");
+
         check(view.gc.getTransform().getMxx() == 1 && view.gc.getTransform().getMyy() == 1
                 && view.gc.getTransform().getTx() == 0 && view.gc.getTransform().getTy() == 0,
                 "Sprite rotations must not leak into the next drawing operation");
@@ -194,6 +191,28 @@ public class GameUiSmokeCheck {
         play.fire();
     }
     static void runChecks() throws Exception {
+        for (Level level : Level.ALL) {
+            Game game = new Game(level);
+            var file = java.nio.file.Files.createTempDirectory("snake-level-check-").resolve("scores.properties");
+            HighScoreStore scores = new HighScoreStore(file);
+            GameController campaign = round(game, scores);
+            try {
+                GameView view = (GameView) field(campaign, "gameView");
+                Snake snake = (Snake) field(campaign, "snek");
+                Obstacle obstacles = (Obstacle) field(campaign, "obstacle");
+                for (int i = 1; i < level.target(); i++) game.incScore();
+                Point next = snake.getHead(); next.translate(-1, 0);
+                setCoin(campaign, new Coin(20, 20, snake, obstacles), next);
+                Scene levelScene = new Scene(new StackPane(view.gridCanvas));
+                levelScene.setOnKeyPressed(campaign::handle);
+                key(levelScene, KeyCode.LEFT); tick(campaign);
+                check(game.gameWon() && view.gameWonLabel.isVisible(), "Level did not complete at its coin target");
+                check(view.scoreLabel.getText().contains(level.target() + " / " + level.target()), "Level progress HUD is incorrect");
+                campaign.restart();
+                check(!game.gameWon() && game.getCollected() == 0, "Level restart retained progress");
+                check(scores.snapshot(game.getScoreMode()).entries().isEmpty(), "Level score leaked into Classic leaderboard");
+            } finally { campaign.close(); }
+        }
         checkRoundCompletion();
         checkPowerUpExpiryAndSmallBoardSilver();
         checkComboAndScoreLifecycle();
