@@ -63,7 +63,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#imagePath()" tabindex="0">imagePath()</a></li>
-<li><a href="#getPoints()" tabindex="0">getPoints()</a></li>
+<li><a href="#type()" tabindex="0">type()</a></li>
 </ol>
 </li>
 </ol>
@@ -100,7 +100,9 @@ loadScripts(document, 'script');</script>
  int&nbsp;y,
  <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
  <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Places a gold coin on an unoccupied cell.</div>
+</div>
 </div>
 </section>
 </li>
@@ -115,22 +117,22 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPoints()" class="member-name-link">getPoints</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#imagePath()" class="member-name-link">imagePath</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the base points awarded for collecting this coin.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#imagePath()" class="member-name-link">imagePath</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Selects the image resource for this coin variant.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) <a href="CoinType.html" title="enum class in com.comp2042">CoinType</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type()" class="member-name-link">type</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Identifies the variant used by the factory, scoring, and view.</div>
 </div>
 </div>
 </div>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-com.comp2042.Coin">Methods inherited from class&nbsp;<a href="Coin.html#method-summary" title="class in com.comp2042">Coin</a></h3>
-<code><a href="Coin.html#getImage()" title="getImage()">getImage</a>, <a href="Coin.html#getPos()" title="getPos()">getPos</a></code></div>
+<code><a href="Coin.html#getImage()" title="getImage()">getImage</a>, <a href="Coin.html#getPoints()" title="getPoints()">getPoints</a>, <a href="Coin.html#getPos()" title="getPos()">getPos</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#method-summary" title="class or interface in java.lang" class="external-link">Object</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
@@ -153,6 +155,14 @@ loadScripts(document, 'script');</script>
  int&nbsp;y,
  <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
  <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle)</span></div>
+<div class="block">Places a gold coin on an unoccupied cell.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>x</code> - board columns</dd>
+<dd><code>y</code> - board rows</dd>
+<dd><code>snek</code> - snake occupying the board</dd>
+<dd><code>obstacle</code> - current obstacle layout</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -181,17 +191,17 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="getPoints()">
-<h3>getPoints</h3>
+<section class="detail" id="type()">
+<h3>type</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getPoints</span>()</div>
-<div class="block"><span class="description-from-type-label">Description copied from class:&nbsp;<code><a href="Coin.html#getPoints()">Coin</a></code></span></div>
-<div class="block">Returns the base points awarded for collecting this coin.</div>
+<div class="member-signature"><span class="return-type"><a href="CoinType.html" title="enum class in com.comp2042">CoinType</a></span>&nbsp;<span class="element-name">type</span>()</div>
+<div class="block"><span class="description-from-type-label">Description copied from class:&nbsp;<code><a href="Coin.html#type()">Coin</a></code></span></div>
+<div class="block">Identifies the variant used by the factory, scoring, and view.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
-<dd><code><a href="Coin.html#getPoints()">getPoints</a></code>&nbsp;in class&nbsp;<code><a href="Coin.html" title="class in com.comp2042">Coin</a></code></dd>
+<dd><code><a href="Coin.html#type()">type</a></code>&nbsp;in class&nbsp;<code><a href="Coin.html" title="class in com.comp2042">Coin</a></code></dd>
 <dt>Returns:</dt>
-<dd>Coin value before combo scoring</dd>
+<dd>the type of this coin</dd>
 </dl>
 </div>
 </section>

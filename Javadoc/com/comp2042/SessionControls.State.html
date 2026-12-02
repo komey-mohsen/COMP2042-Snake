@@ -97,6 +97,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name type-name-label">SessionControls.State</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="SessionControls.State.html" title="enum class in com.comp2042">SessionControls.State</a>&gt;</span></div>
+<div class="block">Lifecycle states for one game window.</div>
 </div>
 </section>
 <section class="summary">
@@ -119,15 +120,25 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Enum Constant</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code><a href="#CLOSED" class="member-name-link">CLOSED</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The round was disposed and cannot be restarted.</div>
+</div>
 <div class="col-first odd-row-color"><code><a href="#FINISHED" class="member-name-link">FINISHED</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">The round ended and can be restarted.</div>
+</div>
 <div class="col-first even-row-color"><code><a href="#PAUSED" class="member-name-link">PAUSED</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Movement and combo timing are frozen until input resumes them.</div>
+</div>
 <div class="col-first odd-row-color"><code><a href="#READY" class="member-name-link">READY</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Waiting for the first movement input.</div>
+</div>
 <div class="col-first even-row-color"><code><a href="#RUNNING" class="member-name-link">RUNNING</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Movement and combo clocks are active.</div>
+</div>
 </div>
 </section>
 </li>
@@ -178,6 +189,7 @@ the order they are declared.</div>
 <h3>READY</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SessionControls.State.html" title="enum class in com.comp2042">SessionControls.State</a></span>&nbsp;<span class="element-name">READY</span></div>
+<div class="block">Waiting for the first movement input.</div>
 </div>
 </section>
 </li>
@@ -186,6 +198,7 @@ the order they are declared.</div>
 <h3>RUNNING</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SessionControls.State.html" title="enum class in com.comp2042">SessionControls.State</a></span>&nbsp;<span class="element-name">RUNNING</span></div>
+<div class="block">Movement and combo clocks are active.</div>
 </div>
 </section>
 </li>
@@ -194,6 +207,7 @@ the order they are declared.</div>
 <h3>PAUSED</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SessionControls.State.html" title="enum class in com.comp2042">SessionControls.State</a></span>&nbsp;<span class="element-name">PAUSED</span></div>
+<div class="block">Movement and combo timing are frozen until input resumes them.</div>
 </div>
 </section>
 </li>
@@ -202,6 +216,7 @@ the order they are declared.</div>
 <h3>FINISHED</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SessionControls.State.html" title="enum class in com.comp2042">SessionControls.State</a></span>&nbsp;<span class="element-name">FINISHED</span></div>
+<div class="block">The round ended and can be restarted.</div>
 </div>
 </section>
 </li>
@@ -210,6 +225,7 @@ the order they are declared.</div>
 <h3>CLOSED</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SessionControls.State.html" title="enum class in com.comp2042">SessionControls.State</a></span>&nbsp;<span class="element-name">CLOSED</span></div>
+<div class="block">The round was disposed and cannot be restarted.</div>
 </div>
 </section>
 </li>

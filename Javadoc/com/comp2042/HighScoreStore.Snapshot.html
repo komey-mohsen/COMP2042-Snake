@@ -115,7 +115,7 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;pending,
  boolean&nbsp;storageAvailable)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates an instance of a <code>Snapshot</code> record class.</div>
+<div class="block">Copies the ranked entries so callers cannot change a snapshot.</div>
 </div>
 </div>
 </section>
@@ -185,12 +185,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Snapshot</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="HighScoreEntry.html" title="class in com.comp2042">HighScoreEntry</a>&gt;&nbsp;entries,
  boolean&nbsp;pending,
  boolean&nbsp;storageAvailable)</span></div>
-<div class="block">Creates an instance of a <code>Snapshot</code> record class.</div>
+<div class="block">Copies the ranked entries so callers cannot change a snapshot.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>entries</code> - the value for the <a href="#param-entries"><code>entries</code></a> record component</dd>
-<dd><code>pending</code> - the value for the <a href="#param-pending"><code>pending</code></a> record component</dd>
-<dd><code>storageAvailable</code> - the value for the <a href="#param-storageAvailable"><code>storageAvailable</code></a> record component</dd>
+<dd><code>entries</code> - ranked scores to copy</dd>
+<dd><code>pending</code> - whether writes remain outstanding</dd>
+<dd><code>storageAvailable</code> - whether storage is accessible</dd>
 </dl>
 </div>
 </section>

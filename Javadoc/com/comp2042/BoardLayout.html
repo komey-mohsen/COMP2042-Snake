@@ -132,7 +132,7 @@ loadScripts(document, 'script');</script>
  int&nbsp;rows,
  double&nbsp;cellSize)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates an instance of a <code>BoardLayout</code> record class.</div>
+<div class="block">Creates a layout with positive dimensions and a finite cell scale.</div>
 </div>
 </div>
 </section>
@@ -223,12 +223,14 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">BoardLayout</span><wbr><span class="parameters">(int&nbsp;columns,
  int&nbsp;rows,
  double&nbsp;cellSize)</span></div>
-<div class="block">Creates an instance of a <code>BoardLayout</code> record class.</div>
+<div class="block">Creates a layout with positive dimensions and a finite cell scale.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>columns</code> - the value for the <a href="#param-columns"><code>columns</code></a> record component</dd>
-<dd><code>rows</code> - the value for the <a href="#param-rows"><code>rows</code></a> record component</dd>
-<dd><code>cellSize</code> - the value for the <a href="#param-cellSize"><code>cellSize</code></a> record component</dd>
+<dd><code>columns</code> - board columns</dd>
+<dd><code>rows</code> - board rows</dd>
+<dd><code>cellSize</code> - cell side length in pixels</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if a dimension or cell scale is invalid</dd>
 </dl>
 </div>
 </section>

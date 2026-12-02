@@ -92,11 +92,13 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="SnakeSprites.Kind.html" class="type-name-link" title="enum class in com.comp2042">SnakeSprites.Kind</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Visual forms for the head, segments, and tail.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final record&nbsp;</code></div>
 <div class="col-second odd-row-color"><code><a href="SnakeSprites.Part.html" class="type-name-link" title="class in com.comp2042">SnakeSprites.Part</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Immutable drawing instruction; it does not expose mutable model points.</div>
+<div class="block">An immutable drawing instruction for one segment.</div>
 </div>
 </div>
 </section>
@@ -119,7 +121,7 @@ loadScripts(document, 'script');</script>
  int&nbsp;width,
  int&nbsp;height)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Plans one linear pass over the tail-first body plus the head.</div>
+<div class="block">Derives link directions from neighbouring cells, including wraparound.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="SnakeSprites.Part.html" title="class in com.comp2042">SnakeSprites.Part</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#layout(java.util.List,java.awt.Point,int,java.util.List)" class="member-name-link">layout</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&gt;&nbsp;body,
@@ -127,7 +129,7 @@ loadScripts(document, 'script');</script>
  int&nbsp;heading,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;links)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Uses recorded link directions on narrow boards where coordinates alone are ambiguous.</div>
+<div class="block">Uses recorded link directions to disambiguate wrapped segments.</div>
 </div>
 </div>
 </div>
@@ -155,7 +157,17 @@ loadScripts(document, 'script');</script>
  int&nbsp;heading,
  int&nbsp;width,
  int&nbsp;height)</span></div>
-<div class="block">Plans one linear pass over the tail-first body plus the head.</div>
+<div class="block">Derives link directions from neighbouring cells, including wraparound.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>body</code> - body cells in tail-first order</dd>
+<dd><code>head</code> - head cell</dd>
+<dd><code>heading</code> - head rotation in degrees</dd>
+<dd><code>width</code> - board columns</dd>
+<dd><code>height</code> - board rows</dd>
+<dt>Returns:</dt>
+<dd>immutable drawing instructions with the head last</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -167,7 +179,18 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;head,
  int&nbsp;heading,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;links)</span></div>
-<div class="block">Uses recorded link directions on narrow boards where coordinates alone are ambiguous.</div>
+<div class="block">Uses recorded link directions to disambiguate wrapped segments.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>body</code> - body cells in tail-first order</dd>
+<dd><code>head</code> - head cell</dd>
+<dd><code>heading</code> - head rotation in degrees</dd>
+<dd><code>links</code> - one rotation toward the head for each body cell</dd>
+<dt>Returns:</dt>
+<dd>immutable drawing instructions with the head last</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the number of links differs from the number of body cells</dd>
+</dl>
 </div>
 </section>
 </li>

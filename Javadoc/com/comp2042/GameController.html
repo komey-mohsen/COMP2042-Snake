@@ -105,7 +105,9 @@ loadScripts(document, 'script');</script>
  <a href="GameView.html" title="class in com.comp2042">GameView</a>&nbsp;gameView,
  <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle,
  javafx.stage.Stage&nbsp;stage)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a controller backed by the default local leaderboard.</div>
+</div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Game,com.comp2042.GameView,com.comp2042.Obstacle,javafx.stage.Stage,com.comp2042.HighScoreStore)" class="member-name-link">GameController</a><wbr>(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
  <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin,
  <a href="Game.html" title="class in com.comp2042">Game</a>&nbsp;game,
@@ -113,7 +115,9 @@ loadScripts(document, 'script');</script>
  <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle,
  javafx.stage.Stage&nbsp;stage,
  <a href="HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a>&nbsp;highScores)</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Creates a controller that shares the supplied leaderboard with the menu.</div>
+</div>
 </div>
 </section>
 </li>
@@ -186,6 +190,16 @@ loadScripts(document, 'script');</script>
  <a href="GameView.html" title="class in com.comp2042">GameView</a>&nbsp;gameView,
  <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle,
  javafx.stage.Stage&nbsp;stage)</span></div>
+<div class="block">Creates a controller backed by the default local leaderboard.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>snek</code> - current snake</dd>
+<dd><code>coin</code> - initial collectible</dd>
+<dd><code>game</code> - round rules and scoring state</dd>
+<dd><code>gameView</code> - view that draws the round</dd>
+<dd><code>obstacle</code> - current obstacle layout</dd>
+<dd><code>stage</code> - stage displaying the round</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -200,6 +214,17 @@ loadScripts(document, 'script');</script>
  <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle,
  javafx.stage.Stage&nbsp;stage,
  <a href="HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a>&nbsp;highScores)</span></div>
+<div class="block">Creates a controller that shares the supplied leaderboard with the menu.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>snek</code> - current snake</dd>
+<dd><code>coin</code> - initial collectible</dd>
+<dd><code>game</code> - round rules and scoring state</dd>
+<dd><code>gameView</code> - view that draws the round</dd>
+<dd><code>obstacle</code> - current obstacle layout</dd>
+<dd><code>stage</code> - stage displaying the round</dd>
+<dd><code>highScores</code> - store used for classic round scores</dd>
+</dl>
 </div>
 </section>
 </li>

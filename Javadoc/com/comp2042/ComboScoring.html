@@ -110,10 +110,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final int</code></div>
 <div class="col-second even-row-color"><code><a href="#MAX_MULTIPLIER" class="member-name-link">MAX_MULTIPLIER</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Upper bound on the coin award multiplier.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#WINDOW" class="member-name-link">WINDOW</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Maximum active play time between coins in the same combo.</div>
+</div>
 </div>
 </section>
 </li>
@@ -130,7 +134,9 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates a combo tracker using a monotonic clock.</div>
 </div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.util.function.LongSupplier)" class="member-name-link">ComboScoring</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/LongSupplier.html" title="class or interface in java.util.function" class="external-link">LongSupplier</a>&nbsp;clock)</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Creates a tracker with an injectable time source.</div>
+</div>
 </div>
 </section>
 </li>
@@ -202,6 +208,7 @@ loadScripts(document, 'script');</script>
 <h3>MAX_MULTIPLIER</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">MAX_MULTIPLIER</span></div>
+<div class="block">Upper bound on the coin award multiplier.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -218,6 +225,7 @@ loadScripts(document, 'script');</script>
 <h3>WINDOW</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a></span>&nbsp;<span class="element-name">WINDOW</span></div>
+<div class="block">Maximum active play time between coins in the same combo.</div>
 </div>
 </section>
 </li>
@@ -243,6 +251,11 @@ loadScripts(document, 'script');</script>
 <h3>ComboScoring</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="element-name">ComboScoring</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/LongSupplier.html" title="class or interface in java.util.function" class="external-link">LongSupplier</a>&nbsp;clock)</span></div>
+<div class="block">Creates a tracker with an injectable time source.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>clock</code> - monotonic time source in nanoseconds</dd>
+</dl>
 </div>
 </section>
 </li>

@@ -98,18 +98,20 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&gt;&nbsp;obstacles,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;start)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Ignores the moving body, but ensures fixed obstacles cannot isolate any playable cell.</div>
+<div class="block">Checks connectivity using neighbouring cells without wrapping at walls.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#freeCells(int,int,java.util.Collection)" class="member-name-link">freeCells</a><wbr>(int&nbsp;width,
  int&nbsp;height,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&gt;&nbsp;occupied)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Lists unoccupied cells in row-major order.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#validateGameSize(int,int)" class="member-name-link">validateGameSize</a><wbr>(int&nbsp;width,
  int&nbsp;height)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Validates the horizontal two-cell start and leaves space for the first coin.</div>
+<div class="block">Validates the horizontal two-cell start and leaves room for the first coin.</div>
 </div>
 </div>
 </div>
@@ -134,7 +136,16 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">validateGameSize</span><wbr><span class="parameters">(int&nbsp;width,
  int&nbsp;height)</span></div>
-<div class="block">Validates the horizontal two-cell start and leaves space for the first coin.</div>
+<div class="block">Validates the horizontal two-cell start and leaves room for the first coin.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>width</code> - number of columns</dd>
+<dd><code>height</code> - number of rows</dd>
+<dt>Returns:</dt>
+<dd>total number of cells</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the board is too small or the cell count overflows</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -145,6 +156,15 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&gt;</span>&nbsp;<span class="element-name">freeCells</span><wbr><span class="parameters">(int&nbsp;width,
  int&nbsp;height,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&gt;&nbsp;occupied)</span></div>
+<div class="block">Lists unoccupied cells in row-major order.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>width</code> - number of columns</dd>
+<dd><code>height</code> - number of rows</dd>
+<dd><code>occupied</code> - coordinates to exclude</dd>
+<dt>Returns:</dt>
+<dd>a mutable list of free cells</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -156,7 +176,16 @@ loadScripts(document, 'script');</script>
  int&nbsp;height,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&gt;&nbsp;obstacles,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;start)</span></div>
-<div class="block">Ignores the moving body, but ensures fixed obstacles cannot isolate any playable cell.</div>
+<div class="block">Checks connectivity using neighbouring cells without wrapping at walls.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>width</code> - number of columns</dd>
+<dd><code>height</code> - number of rows</dd>
+<dd><code>obstacles</code> - blocked cells within the board</dd>
+<dd><code>start</code> - cell from which to search</dd>
+<dt>Returns:</dt>
+<dd>whether the start can reach every unblocked cell</dd>
+</dl>
 </div>
 </section>
 </li>

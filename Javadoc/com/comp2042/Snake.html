@@ -63,6 +63,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#move(char,java.awt.Point)" tabindex="0">move(char, Point)</a></li>
+<li><a href="#move(com.comp2042.Direction,java.awt.Point)" tabindex="0">move(Direction, Point)</a></li>
 <li><a href="#hitSelf()" tabindex="0">hitSelf()</a></li>
 <li><a href="#getBody()" tabindex="0">getBody()</a></li>
 <li><a href="#getHead()" tabindex="0">getHead()</a></li>
@@ -130,11 +131,13 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.paint.Color</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBodyColor()" class="member-name-link">getBodyColor</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the configured body colour.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBodyDirections()" class="member-name-link">getBodyDirections</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Keeps actual link direction when two wrapped routes have the same coordinates.</div>
+<div class="block">Preserves the actual link directions when a wrapped route is ambiguous.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDead()" class="member-name-link">getDead</a>()</code></div>
@@ -148,7 +151,9 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.paint.Color</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHeadColor()" class="member-name-link">getHeadColor</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the configured head colour.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSnakeDir()" class="member-name-link">getSnakeDir</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -169,6 +174,12 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;food)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Advances one tick, checking the final wrapped destination before changing the body.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#move(com.comp2042.Direction,java.awt.Point)" class="member-name-link">move</a><wbr>(<a href="Direction.html" title="enum class in com.comp2042">Direction</a>&nbsp;direction,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;food)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Resolves a move and checks the final destination before mutating the body.</div>
 </div>
 </div>
 </div>
@@ -232,6 +243,23 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="move(com.comp2042.Direction,java.awt.Point)">
+<h3>move</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">move</span><wbr><span class="parameters">(<a href="Direction.html" title="enum class in com.comp2042">Direction</a>&nbsp;direction,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;food)</span></div>
+<div class="block">Resolves a move and checks the final destination before mutating the body.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>direction</code> - direction to move</dd>
+<dd><code>food</code> - coin position, or null if absent</dd>
+<dt>Returns:</dt>
+<dd>whether a safe move collected the food</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="hitSelf()">
 <h3>hitSelf</h3>
 <div class="horizontal-scroll">
@@ -275,7 +303,11 @@ loadScripts(document, 'script');</script>
 <h3>getBodyDirections</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name">getBodyDirections</span>()</div>
-<div class="block">Keeps actual link direction when two wrapped routes have the same coordinates.</div>
+<div class="block">Preserves the actual link directions when a wrapped route is ambiguous.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>immutable, tail-first link rotations toward the head</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -284,6 +316,11 @@ loadScripts(document, 'script');</script>
 <h3>getHeadColor</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.paint.Color</span>&nbsp;<span class="element-name">getHeadColor</span>()</div>
+<div class="block">Returns the configured head colour.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>colour value for the head</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -292,6 +329,11 @@ loadScripts(document, 'script');</script>
 <h3>getBodyColor</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.paint.Color</span>&nbsp;<span class="element-name">getBodyColor</span>()</div>
+<div class="block">Returns the configured body colour.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>colour value for the body</dd>
+</dl>
 </div>
 </section>
 </li>

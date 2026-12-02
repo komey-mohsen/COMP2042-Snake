@@ -69,6 +69,8 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#values()" tabindex="0">values()</a></li>
 <li><a href="#valueOf(java.lang.String)" tabindex="0">valueOf(String)</a></li>
+<li><a href="#points()" tabindex="0">points()</a></li>
+<li><a href="#spawn(com.comp2042.Game,com.comp2042.Snake,com.comp2042.Obstacle)" tabindex="0">spawn(Game, Snake, Obstacle)</a></li>
 <li><a href="#fromRoll(int,boolean,boolean)" tabindex="0">fromRoll(int, boolean, boolean)</a></li>
 </ol>
 </li>
@@ -116,15 +118,25 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Enum Constant</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code><a href="#BLUE" class="member-name-link">BLUE</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Enables edge wrapping until the next coin.</div>
+</div>
 <div class="col-first odd-row-color"><code><a href="#GOLD" class="member-name-link">GOLD</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Collectible worth three times the standard base value.</div>
+</div>
 <div class="col-first even-row-color"><code><a href="#NORMAL" class="member-name-link">NORMAL</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Standard collectible with no temporary effect.</div>
+</div>
 <div class="col-first odd-row-color"><code><a href="#RAINBOW" class="member-name-link">RAINBOW</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Increases movement speed until the next coin.</div>
+</div>
 <div class="col-first even-row-color"><code><a href="#SILVER" class="member-name-link">SILVER</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Adds obstacles that remain until the next restart.</div>
+</div>
 </div>
 </section>
 </li>
@@ -133,7 +145,7 @@ loadScripts(document, 'script');</script>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -144,7 +156,19 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;powerUps,
  boolean&nbsp;hasObstacles)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Selects a coin, suppressing silver when obstacles already exist.</div>
+<div class="block">Maps a random roll to an available coin variant.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#points()" class="member-name-link">points</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the score value associated with the variant.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) <a href="Coin.html" title="class in com.comp2042">Coin</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#spawn(com.comp2042.Game,com.comp2042.Snake,com.comp2042.Obstacle)" class="member-name-link">spawn</a><wbr>(<a href="Game.html" title="class in com.comp2042">Game</a>&nbsp;game,
+ <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snake,
+ <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Creates the selected variant in a free cell.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="CoinType.html" title="enum class in com.comp2042">CoinType</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
@@ -182,6 +206,7 @@ the order they are declared.</div>
 <h3>NORMAL</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="CoinType.html" title="enum class in com.comp2042">CoinType</a></span>&nbsp;<span class="element-name">NORMAL</span></div>
+<div class="block">Standard collectible with no temporary effect.</div>
 </div>
 </section>
 </li>
@@ -190,6 +215,7 @@ the order they are declared.</div>
 <h3>GOLD</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="CoinType.html" title="enum class in com.comp2042">CoinType</a></span>&nbsp;<span class="element-name">GOLD</span></div>
+<div class="block">Collectible worth three times the standard base value.</div>
 </div>
 </section>
 </li>
@@ -198,6 +224,7 @@ the order they are declared.</div>
 <h3>RAINBOW</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="CoinType.html" title="enum class in com.comp2042">CoinType</a></span>&nbsp;<span class="element-name">RAINBOW</span></div>
+<div class="block">Increases movement speed until the next coin.</div>
 </div>
 </section>
 </li>
@@ -206,6 +233,7 @@ the order they are declared.</div>
 <h3>BLUE</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="CoinType.html" title="enum class in com.comp2042">CoinType</a></span>&nbsp;<span class="element-name">BLUE</span></div>
+<div class="block">Enables edge wrapping until the next coin.</div>
 </div>
 </section>
 </li>
@@ -214,6 +242,7 @@ the order they are declared.</div>
 <h3>SILVER</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="CoinType.html" title="enum class in com.comp2042">CoinType</a></span>&nbsp;<span class="element-name">SILVER</span></div>
+<div class="block">Adds obstacles that remain until the next restart.</div>
 </div>
 </section>
 </li>
@@ -261,13 +290,55 @@ not permitted.)</div>
 </section>
 </li>
 <li>
+<section class="detail" id="points()">
+<h3>points</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name">points</span>()</div>
+<div class="block">Returns the score value associated with the variant.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>points before any combo multiplier</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="spawn(com.comp2042.Game,com.comp2042.Snake,com.comp2042.Obstacle)">
+<h3>spawn</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="Coin.html" title="class in com.comp2042">Coin</a></span>&nbsp;<span class="element-name">spawn</span><wbr><span class="parameters">(<a href="Game.html" title="class in com.comp2042">Game</a>&nbsp;game,
+ <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snake,
+ <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle)</span></div>
+<div class="block">Creates the selected variant in a free cell.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>game</code> - round supplying the board dimensions</dd>
+<dd><code>snake</code> - snake occupying the board</dd>
+<dd><code>obstacle</code> - current obstacles</dd>
+<dt>Returns:</dt>
+<dd>a collectible matching this type</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="fromRoll(int,boolean,boolean)">
 <h3>fromRoll</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CoinType.html" title="enum class in com.comp2042">CoinType</a></span>&nbsp;<span class="element-name">fromRoll</span><wbr><span class="parameters">(int&nbsp;roll,
  boolean&nbsp;powerUps,
  boolean&nbsp;hasObstacles)</span></div>
-<div class="block">Selects a coin, suppressing silver when obstacles already exist.</div>
+<div class="block">Maps a random roll to an available coin variant.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>roll</code> - random outcome from zero through eleven</dd>
+<dd><code>powerUps</code> - whether special coins can spawn</dd>
+<dd><code>hasObstacles</code> - whether silver is suppressed by existing obstacles</dd>
+<dt>Returns:</dt>
+<dd>coin type selected by the roll</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the roll is out of range</dd>
+</dl>
 </div>
 </section>
 </li>

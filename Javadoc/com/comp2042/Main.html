@@ -119,9 +119,13 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">Main</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates the application with its default local score file.</div>
+</div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(com.comp2042.HighScoreStore)" class="member-name-link">Main</a><wbr>(<a href="HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a>&nbsp;highScores)</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Creates the application with a supplied score store.</div>
+</div>
 </div>
 </section>
 </li>
@@ -138,10 +142,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="ViewManager.html" title="class in com.comp2042">ViewManager</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getViewManager()" class="member-name-link">getViewManager</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Accesses the application view manager.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#main(java.lang.String%5B%5D)" class="member-name-link">main</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;args)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Starts the JavaFX application.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#start(javafx.stage.Stage)" class="member-name-link">start</a><wbr>(javafx.stage.Stage&nbsp;primaryStage)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -170,6 +178,7 @@ loadScripts(document, 'script');</script>
 <h3>Main</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Main</span>()</div>
+<div class="block">Creates the application with its default local score file.</div>
 </div>
 </section>
 </li>
@@ -178,6 +187,11 @@ loadScripts(document, 'script');</script>
 <h3>Main</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="element-name">Main</span><wbr><span class="parameters">(<a href="HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a>&nbsp;highScores)</span></div>
+<div class="block">Creates the application with a supplied score store.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>highScores</code> - leaderboard shared across menus and rounds</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -206,6 +220,11 @@ loadScripts(document, 'script');</script>
 <h3>main</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">main</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;args)</span></div>
+<div class="block">Starts the JavaFX application.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>args</code> - arguments passed to JavaFX</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -214,6 +233,11 @@ loadScripts(document, 'script');</script>
 <h3>getViewManager</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ViewManager.html" title="class in com.comp2042">ViewManager</a></span>&nbsp;<span class="element-name">getViewManager</span>()</div>
+<div class="block">Accesses the application view manager.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the view manager, or null before JavaFX startup</dd>
+</dl>
 </div>
 </section>
 </li>

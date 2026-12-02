@@ -113,7 +113,7 @@ loadScripts(document, 'script');</script>
  int&nbsp;width,
  int&nbsp;height)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates an instance of a <code>ScoreMode</code> record class.</div>
+<div class="block">Validates the category before it is used as a leaderboard key.</div>
 </div>
 </div>
 </section>
@@ -189,13 +189,15 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;powerUps,
  int&nbsp;width,
  int&nbsp;height)</span></div>
-<div class="block">Creates an instance of a <code>ScoreMode</code> record class.</div>
+<div class="block">Validates the category before it is used as a leaderboard key.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>difficulty</code> - the value for the <a href="#param-difficulty"><code>difficulty</code></a> record component</dd>
-<dd><code>powerUps</code> - the value for the <a href="#param-powerUps"><code>powerUps</code></a> record component</dd>
-<dd><code>width</code> - the value for the <a href="#param-width"><code>width</code></a> record component</dd>
-<dd><code>height</code> - the value for the <a href="#param-height"><code>height</code></a> record component</dd>
+<dd><code>difficulty</code> - uppercase E, N, or H</dd>
+<dd><code>powerUps</code> - whether power-ups are enabled</dd>
+<dd><code>width</code> - board columns</dd>
+<dd><code>height</code> - board rows</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the board or difficulty is invalid</dd>
 </dl>
 </div>
 </section>

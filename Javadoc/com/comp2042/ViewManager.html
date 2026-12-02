@@ -99,9 +99,13 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">ViewManager</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates the stage manager using the default local leaderboard.</div>
+</div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(com.comp2042.HighScoreStore)" class="member-name-link">ViewManager</a><wbr>(<a href="HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a>&nbsp;highScores)</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Creates the stage manager with a shared leaderboard.</div>
+</div>
 </div>
 </section>
 </li>
@@ -118,19 +122,29 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.stage.Stage</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGameStage()" class="member-name-link">getGameStage</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Accesses the current game stage.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHighScores()" class="member-name-link">getHighScores</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Accesses the shared leaderboard.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.stage.Stage</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPrimaryStage()" class="member-name-link">getPrimaryStage</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Accesses the main menu stage.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#initalizeMainMenu()" class="member-name-link">initalizeMainMenu</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Loads the main menu from FXML and shows its stage.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#initGameStage()" class="member-name-link">initGameStage</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Creates a fresh game stage ready for a round scene.</div>
+</div>
 </div>
 </div>
 </div>
@@ -153,6 +167,7 @@ loadScripts(document, 'script');</script>
 <h3>ViewManager</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">ViewManager</span>()</div>
+<div class="block">Creates the stage manager using the default local leaderboard.</div>
 </div>
 </section>
 </li>
@@ -161,6 +176,11 @@ loadScripts(document, 'script');</script>
 <h3>ViewManager</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="element-name">ViewManager</span><wbr><span class="parameters">(<a href="HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a>&nbsp;highScores)</span></div>
+<div class="block">Creates the stage manager with a shared leaderboard.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>highScores</code> - score store for the menu and rounds</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -177,6 +197,7 @@ loadScripts(document, 'script');</script>
 <h3>initalizeMainMenu</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">initalizeMainMenu</span>()</div>
+<div class="block">Loads the main menu from FXML and shows its stage.</div>
 </div>
 </section>
 </li>
@@ -185,6 +206,11 @@ loadScripts(document, 'script');</script>
 <h3>getPrimaryStage</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.stage.Stage</span>&nbsp;<span class="element-name">getPrimaryStage</span>()</div>
+<div class="block">Accesses the main menu stage.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>stage that hosts the menu</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -193,6 +219,7 @@ loadScripts(document, 'script');</script>
 <h3>initGameStage</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">initGameStage</span>()</div>
+<div class="block">Creates a fresh game stage ready for a round scene.</div>
 </div>
 </section>
 </li>
@@ -201,6 +228,11 @@ loadScripts(document, 'script');</script>
 <h3>getGameStage</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.stage.Stage</span>&nbsp;<span class="element-name">getGameStage</span>()</div>
+<div class="block">Accesses the current game stage.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>current game stage, or null before a round opens</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -209,6 +241,11 @@ loadScripts(document, 'script');</script>
 <h3>getHighScores</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a></span>&nbsp;<span class="element-name">getHighScores</span>()</div>
+<div class="block">Accesses the shared leaderboard.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>score store used by menus and rounds</dd>
+</dl>
 </div>
 </section>
 </li>

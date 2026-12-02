@@ -68,6 +68,9 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#values()" tabindex="0">values()</a></li>
 <li><a href="#valueOf(java.lang.String)" tabindex="0">valueOf(String)</a></li>
+<li><a href="#destinationFrom(java.awt.Point)" tabindex="0">destinationFrom(Point)</a></li>
+<li><a href="#rotation()" tabindex="0">rotation()</a></li>
+<li><a href="#fromCode(char)" tabindex="0">fromCode(char)</a></li>
 <li><a href="#canTurnTo(com.comp2042.Direction)" tabindex="0">canTurnTo(Direction)</a></li>
 </ol>
 </li>
@@ -115,13 +118,21 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Enum Constant</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code><a href="#DOWN" class="member-name-link">DOWN</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Steps toward the bottom of the board.</div>
+</div>
 <div class="col-first odd-row-color"><code><a href="#LEFT" class="member-name-link">LEFT</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Steps toward the left edge.</div>
+</div>
 <div class="col-first even-row-color"><code><a href="#RIGHT" class="member-name-link">RIGHT</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Steps toward the right edge.</div>
+</div>
 <div class="col-first odd-row-color"><code><a href="#UP" class="member-name-link">UP</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Steps toward the top of the board.</div>
+</div>
 </div>
 </section>
 </li>
@@ -141,14 +152,29 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Checks whether a requested turn avoids an immediate reversal.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Direction.html" title="enum class in com.comp2042">Direction</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#destinationFrom(java.awt.Point)" class="member-name-link">destinationFrom</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;origin)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Computes the next coordinate before wall or wrap rules are applied.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="Direction.html" title="enum class in com.comp2042">Direction</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fromCode(char)" class="member-name-link">fromCode</a><wbr>(char&nbsp;direction)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Converts a legacy movement character to a direction.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rotation()" class="member-name-link">rotation</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Provides the matching sprite orientation.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Direction.html" title="enum class in com.comp2042">Direction</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Direction.html" title="enum class in com.comp2042">Direction</a>[]</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#values()" class="member-name-link">values</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="Direction.html" title="enum class in com.comp2042">Direction</a>[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#values()" class="member-name-link">values</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 </div>
@@ -177,6 +203,7 @@ the order they are declared.</div>
 <h3>UP</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Direction.html" title="enum class in com.comp2042">Direction</a></span>&nbsp;<span class="element-name">UP</span></div>
+<div class="block">Steps toward the top of the board.</div>
 </div>
 </section>
 </li>
@@ -185,6 +212,7 @@ the order they are declared.</div>
 <h3>DOWN</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Direction.html" title="enum class in com.comp2042">Direction</a></span>&nbsp;<span class="element-name">DOWN</span></div>
+<div class="block">Steps toward the bottom of the board.</div>
 </div>
 </section>
 </li>
@@ -193,6 +221,7 @@ the order they are declared.</div>
 <h3>LEFT</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Direction.html" title="enum class in com.comp2042">Direction</a></span>&nbsp;<span class="element-name">LEFT</span></div>
+<div class="block">Steps toward the left edge.</div>
 </div>
 </section>
 </li>
@@ -201,6 +230,7 @@ the order they are declared.</div>
 <h3>RIGHT</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Direction.html" title="enum class in com.comp2042">Direction</a></span>&nbsp;<span class="element-name">RIGHT</span></div>
+<div class="block">Steps toward the right edge.</div>
 </div>
 </section>
 </li>
@@ -243,6 +273,51 @@ not permitted.)</div>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if this enum class has no constant with the specified name</dd>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if the argument is null</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="destinationFrom(java.awt.Point)">
+<h3>destinationFrom</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a></span>&nbsp;<span class="element-name">destinationFrom</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;origin)</span></div>
+<div class="block">Computes the next coordinate before wall or wrap rules are applied.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>origin</code> - current cell</dd>
+<dt>Returns:</dt>
+<dd>a new point one step from the origin</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="rotation()">
+<h3>rotation</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name">rotation</span>()</div>
+<div class="block">Provides the matching sprite orientation.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>clockwise rotation in degrees from up</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="fromCode(char)">
+<h3>fromCode</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Direction.html" title="enum class in com.comp2042">Direction</a></span>&nbsp;<span class="element-name">fromCode</span><wbr><span class="parameters">(char&nbsp;direction)</span></div>
+<div class="block">Converts a legacy movement character to a direction.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>direction</code> - uppercase U, D, L, or R</dd>
+<dt>Returns:</dt>
+<dd>the corresponding direction</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the code is unknown</dd>
 </dl>
 </div>
 </section>

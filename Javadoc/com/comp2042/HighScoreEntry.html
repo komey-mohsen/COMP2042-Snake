@@ -116,7 +116,7 @@ loadScripts(document, 'script');</script>
  int&nbsp;bestCombo,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a>&nbsp;recordedAt)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates an instance of a <code>HighScoreEntry</code> record class.</div>
+<div class="block">Validates the data for a completed round.</div>
 </div>
 </div>
 </section>
@@ -198,14 +198,16 @@ loadScripts(document, 'script');</script>
  int&nbsp;points,
  int&nbsp;bestCombo,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a>&nbsp;recordedAt)</span></div>
-<div class="block">Creates an instance of a <code>HighScoreEntry</code> record class.</div>
+<div class="block">Validates the data for a completed round.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>id</code> - the value for the <a href="#param-id"><code>id</code></a> record component</dd>
-<dd><code>mode</code> - the value for the <a href="#param-mode"><code>mode</code></a> record component</dd>
-<dd><code>points</code> - the value for the <a href="#param-points"><code>points</code></a> record component</dd>
-<dd><code>bestCombo</code> - the value for the <a href="#param-bestCombo"><code>bestCombo</code></a> record component</dd>
-<dd><code>recordedAt</code> - the value for the <a href="#param-recordedAt"><code>recordedAt</code></a> record component</dd>
+<dd><code>id</code> - unique record identifier</dd>
+<dd><code>mode</code> - category of the round</dd>
+<dd><code>points</code> - positive score</dd>
+<dd><code>bestCombo</code> - highest multiplier reached</dd>
+<dd><code>recordedAt</code> - time of recording</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if points or the multiplier is out of range</dd>
 </dl>
 </div>
 </section>
