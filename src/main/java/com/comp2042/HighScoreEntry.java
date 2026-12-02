@@ -4,7 +4,14 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
-/** One completed or deliberately ended round; the ID prevents duplicate writes on retry. */
+/**
+ * Stores the result of a recorded round.
+ * @param id Unique record identifier
+ * @param mode Leaderboard category
+ * @param points Final point total
+ * @param bestCombo Best combo multiplier
+ * @param recordedAt Time the round was recorded
+ */
 public record HighScoreEntry(UUID id, ScoreMode mode, int points, int bestCombo, Instant recordedAt) {
     public HighScoreEntry {
         Objects.requireNonNull(id);

@@ -84,11 +84,18 @@ loadScripts(document, 'script');</script>
 </div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>Record Components:</dt>
+<dd><code><span id="param-difficulty">difficulty</span></code> - Difficulty code</dd>
+<dd><code><span id="param-powerUps">powerUps</span></code> - Whether power-ups are enabled</dd>
+<dd><code><span id="param-width">width</span></code> - Board columns</dd>
+<dd><code><span id="param-height">height</span></code> - Board rows</dd>
+</dl>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">ScoreMode</span>(char&nbsp;difficulty, boolean&nbsp;powerUps, int&nbsp;width, int&nbsp;height)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
-<div class="block">Separates scores for different difficulties, power-up rules and board sizes.</div>
+<div class="block">Identifies a leaderboard category by its round settings.</div>
 </div>
 </section>
 <section class="summary">
@@ -125,7 +132,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>char</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#difficulty()" class="member-name-link">difficulty</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>difficulty</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-difficulty"><code>difficulty</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
@@ -140,12 +147,12 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#height()" class="member-name-link">height</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>height</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-height"><code>height</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#powerUps()" class="member-name-link">powerUps</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>powerUps</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-powerUps"><code>powerUps</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
@@ -155,7 +162,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#width()" class="member-name-link">width</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>width</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-width"><code>width</code></a> record component.</div>
 </div>
 </div>
 </div>
@@ -185,10 +192,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates an instance of a <code>ScoreMode</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>difficulty</code> - the value for the <code>difficulty</code> record component</dd>
-<dd><code>powerUps</code> - the value for the <code>powerUps</code> record component</dd>
-<dd><code>width</code> - the value for the <code>width</code> record component</dd>
-<dd><code>height</code> - the value for the <code>height</code> record component</dd>
+<dd><code>difficulty</code> - the value for the <a href="#param-difficulty"><code>difficulty</code></a> record component</dd>
+<dd><code>powerUps</code> - the value for the <a href="#param-powerUps"><code>powerUps</code></a> record component</dd>
+<dd><code>width</code> - the value for the <a href="#param-width"><code>width</code></a> record component</dd>
+<dd><code>height</code> - the value for the <a href="#param-height"><code>height</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -253,10 +260,10 @@ loadScripts(document, 'script');</script>
 <h3>difficulty</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">char</span>&nbsp;<span class="element-name">difficulty</span>()</div>
-<div class="block">Returns the value of the <code>difficulty</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-difficulty"><code>difficulty</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>difficulty</code> record component</dd>
+<dd>the value of the <a href="#param-difficulty"><code>difficulty</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -266,10 +273,10 @@ loadScripts(document, 'script');</script>
 <h3>powerUps</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">powerUps</span>()</div>
-<div class="block">Returns the value of the <code>powerUps</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-powerUps"><code>powerUps</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>powerUps</code> record component</dd>
+<dd>the value of the <a href="#param-powerUps"><code>powerUps</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -279,10 +286,10 @@ loadScripts(document, 'script');</script>
 <h3>width</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">width</span>()</div>
-<div class="block">Returns the value of the <code>width</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-width"><code>width</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>width</code> record component</dd>
+<dd>the value of the <a href="#param-width"><code>width</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -292,10 +299,10 @@ loadScripts(document, 'script');</script>
 <h3>height</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">height</span>()</div>
-<div class="block">Returns the value of the <code>height</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-height"><code>height</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>height</code> record component</dd>
+<dd>the value of the <a href="#param-height"><code>height</code></a> record component</dd>
 </dl>
 </div>
 </section>

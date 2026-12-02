@@ -39,12 +39,21 @@ public class GameView {
     private boolean fullsize = false;
 
 
+    /**
+     * Creates a board canvas for a particular round.
+     * @param game Round model
+     */
     public GameView(Game game) {
         this.game = game;
         baseLayout = new BoardLayout(game.getWidth(), game.getHeight(), game.getMultiplier());
         boardLayout = baseLayout;
     }
 
+    /**
+     * Initialises the status controls and draws the starting board.
+     * @param snek Snake to draw
+     * @param coin Initial coin
+     */
     public void makeScene(Snake snek, Coin coin) {
         gridCanvas = new Canvas(boardLayout.width(), boardLayout.height());
         viewportWidth = boardLayout.width();
@@ -91,12 +100,26 @@ public class GameView {
         updateScoreLabel();
     }
 
+    /**
+     * Updates fullscreen rendering and redraws the board.
+     * @param fullScreen Whether fullscreen is enabled
+     * @param obstacle Current obstacles
+     * @param snek Current snake
+     * @param coin Current coin
+     */
     public void setFullscreen(boolean fullScreen, Obstacle obstacle, Snake snek, Coin coin) {
         fullsize = fullScreen;
         resizeBoard(viewportWidth, viewportHeight, obstacle, snek, coin);
     }
 
-    /** Recalculates from the original layout rather than repeatedly multiplying canvas dimensions. */
+    /**
+     * Fits the board to the available viewport and redraws it.
+     * @param width Available width in pixels
+     * @param height Available height in pixels
+     * @param obstacle Current obstacles
+     * @param snek Current snake
+     * @param coin Current coin
+     */
     public void resizeBoard(double width, double height, Obstacle obstacle, Snake snek, Coin coin) {
         if (width <= 0 || height <= 0) return;
         viewportWidth = width;
@@ -111,6 +134,12 @@ public class GameView {
         drawGrid(coin, snek, obstacle);
     }
 
+    /**
+     * Renders the board, collectibles, obstacles, and snake.
+     * @param coin Current coin, or null if absent
+     * @param snek Current snake
+     * @param obstacle Current obstacles
+     */
     public void drawGrid(Coin coin, Snake snek, Obstacle obstacle) {
         Level level = game.getLevel();
         gc.setFill(new javafx.scene.paint.LinearGradient(0.1, 0, 0.85, 1, true, javafx.scene.paint.CycleMethod.NO_CYCLE, new javafx.scene.paint.Stop(0, javafx.scene.paint.Color.web(level == null ? "#201b40" : level.background())), new javafx.scene.paint.Stop(0.53, javafx.scene.paint.Color.web(level == null ? "#281631" : level.background())), new javafx.scene.paint.Stop(1, javafx.scene.paint.Color.web(level == null ? "#57192f" : level.endColor()))));
@@ -166,6 +195,10 @@ public class GameView {
         }
     }
 
+    /**
+     * Presents the collision outcome.
+     * @param snek Snake involved in the collision
+     */
     public void gameOver(Snake snek) {
         if (snek.getDead() && !gameOverVis) {
             gameOverVis = true;
@@ -176,6 +209,7 @@ public class GameView {
         }
     }
 
+    /** Presents the round completion outcome. */
     public void gameWon() {
         if (game.gameWon() && !gameWonVis) {
             gameWonVis = true;
@@ -186,6 +220,7 @@ public class GameView {
         }
     }
 
+    /** Refreshes the score or campaign target and current combo. */
     public void updateScoreLabel() {
         scoreLabel.setText(game.getLevel() == null ? "Score: " + game.getScorePoints()
                 : "Coins: " + game.getCollected() + " / " + game.getLevel().target());
@@ -201,7 +236,10 @@ public class GameView {
         }
     }
 
-    /** Displays the pause/ready state without covering a completed game's result. */
+    /**
+     * Updates the visible state and refreshes scoring labels.
+     * @param state Current round state
+     */
     public void showSessionState(SessionControls.State state) {
         sessionState = state;
         if (statusLabel == null) return;
@@ -210,12 +248,21 @@ public class GameView {
         statusLabel.setVisible(state == SessionControls.State.PAUSED || state == SessionControls.State.READY);
     }
 
+    /**
+     * Updates the best-score or campaign level label.
+     * @param best Best points for this mode
+     * @param newRecord Whether this round set a record
+     */
     public void updateBestScore(int best, boolean newRecord) {
         displayedBest = best;
         if (bestScoreLabel != null && game.getLevel() != null) { bestScoreLabel.setText(game.getLevel().toString()); return; }
         if (bestScoreLabel != null) bestScoreLabel.setText("Best: " + best + (newRecord ? " · new record!" : ""));
     }
 
+    /**
+     * Reports the latest score persistence outcome.
+     * @param saved Whether the score was saved
+     */
     public void showScoreSave(boolean saved) {
         scoreSaved = saved;
         if (scoreSaveLabel == null) return;
@@ -225,6 +272,7 @@ public class GameView {
         scoreSaveLabel.setVisible(true);
     }
 
+    /** Clears the displayed score persistence outcome. */
     public void clearScoreSave() {
         scoreSaved = null;
         if (scoreSaveLabel == null) return;
@@ -233,7 +281,11 @@ public class GameView {
         scoreSaveLabel.setVisible(false);
     }
 
-    /** Keeps temporary-effect lifetime and persistent obstacles visible during play. */
+    /**
+     * Refreshes the display of the current round effects.
+     * @param collected Coin just collected, if any
+     * @param obstacle Current obstacles
+     */
     public void updateEffects(Coin collected, Obstacle obstacle) {
         String effect;
         if (!game.isPowerUp()) effect = "Power-ups disabled";

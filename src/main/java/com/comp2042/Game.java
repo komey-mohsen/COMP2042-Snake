@@ -156,7 +156,11 @@ public class Game {
         return scorePoints;
     }
 
-    /** Awards multiplied points without changing the number of occupied board cells. */
+    /**
+     * Adds a coin award after applying the current combo.
+     * @param basePoints Base coin value
+     * @return Points awarded after multiplying
+     */
     public int awardCoin(int basePoints) {
         int earned = combo.collect(basePoints);
         scorePoints = Math.addExact(scorePoints, earned);

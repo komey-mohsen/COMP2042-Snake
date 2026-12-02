@@ -4,7 +4,11 @@ package com.comp2042;
 public enum Direction {
     UP, DOWN, LEFT, RIGHT;
 
-    /** Returns whether the requested direction keeps moving or turns through 90 degrees. */
+    /**
+     * Checks whether a requested turn avoids an immediate reversal.
+     * @param requested Requested movement direction
+     * @return Whether the turn is permitted
+     */
     public boolean canTurnTo(Direction requested) {
         if (requested == null) return false;
         return switch (this) {

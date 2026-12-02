@@ -1,6 +1,15 @@
 package com.comp2042;
 
-/** Fixed campaign rules; collecting coins, rather than filling the board, wins a level. */
+/**
+ * Defines one campaign level's target, timing, and board colours.
+ * @param number Position in the campaign
+ * @param name Level display name
+ * @param speed Movement ticks per second
+ * @param target Number of coins needed to win
+ * @param background Starting gradient colour
+ * @param endColor Ending gradient colour
+ * @param accent Accent colour for the grid and text
+ */
 public record Level(int number, String name, double speed, int target,
                     String background, String endColor, String accent) {
     public static final java.util.List<Level> ALL = java.util.List.of(

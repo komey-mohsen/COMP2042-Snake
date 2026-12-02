@@ -12,6 +12,13 @@ public class Coin {
     private Point pos;
     private Image image;
 
+    /**
+     * Places a basic coin on a free board cell.
+     * @param x Board columns
+     * @param y Board rows
+     * @param snek Snake occupying board cells
+     * @param obstacle Current obstacle layout
+     */
     public Coin(int x, int y, Snake snek, Obstacle obstacle) {
         List<Point> occupied = new ArrayList<>(snek.getBody());
         occupied.add(snek.getHead());
@@ -21,15 +28,27 @@ public class Coin {
         pos = free.get(new Random().nextInt(free.size()));
     }
 
+    /**
+     * Returns the board position of the coin.
+     * @return Coin position
+     */
     public Point getPos() {
         return new Point(pos);
     }
 
+    /**
+     * Returns the base points awarded for collecting this coin.
+     * @return Coin value before combo scoring
+     */
     public int getPoints() {
         int points = 5;
         return points;
     }
 
+    /**
+     * Loads the image associated with this coin on demand.
+     * @return Coin image
+     */
     public Image getImage() {
         if (image == null) image = transparentSprite(new Image(imagePath()));
         return image;
@@ -69,7 +88,10 @@ public class Coin {
         }
         return result;
     }
-    /** Supplies the sprite only when the view first requests it. */
+    /**
+     * Selects the image resource for this coin variant.
+     * @return Classpath resource path
+     */
     protected String imagePath() {
         return "resources/views/res/redcoin.png";
     }

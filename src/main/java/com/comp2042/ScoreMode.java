@@ -1,6 +1,12 @@
 package com.comp2042;
 
-/** Separates scores for different difficulties, power-up rules and board sizes. */
+/**
+ * Identifies a leaderboard category by its round settings.
+ * @param difficulty Difficulty code
+ * @param powerUps Whether power-ups are enabled
+ * @param width Board columns
+ * @param height Board rows
+ */
 public record ScoreMode(char difficulty, boolean powerUps, int width, int height) {
     public ScoreMode {
         BoardCells.validateGameSize(width, height);

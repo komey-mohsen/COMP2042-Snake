@@ -174,7 +174,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#requestDirection(com.comp2042.Direction)" class="member-name-link">requestDirection</a><wbr>(<a href="Direction.html" title="enum class in com.comp2042">Direction</a>&nbsp;requested)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Starts/resumes a live round and accepts at most one safe turn per movement tick.</div>
+<div class="block">Queues at most one legal turn before the next tick and starts or resumes the clock when needed.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reset()" class="member-name-link">reset</a>()</code></div>
@@ -231,7 +231,13 @@ implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base
 <h3>requestDirection</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">requestDirection</span><wbr><span class="parameters">(<a href="Direction.html" title="enum class in com.comp2042">Direction</a>&nbsp;requested)</span></div>
-<div class="block">Starts/resumes a live round and accepts at most one safe turn per movement tick.</div>
+<div class="block">Queues at most one legal turn before the next tick and starts or resumes the clock when needed.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>requested</code> - Requested movement direction</dd>
+<dt>Returns:</dt>
+<dd>Whether the direction was accepted</dd>
+</dl>
 </div>
 </section>
 </li>

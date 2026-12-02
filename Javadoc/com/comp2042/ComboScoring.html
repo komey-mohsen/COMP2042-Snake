@@ -126,7 +126,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">ComboScoring</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a combo tracker using a monotonic clock.</div>
+</div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.util.function.LongSupplier)" class="member-name-link">ComboScoring</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/LongSupplier.html" title="class or interface in java.util.function" class="external-link">LongSupplier</a>&nbsp;clock)</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 </div>
@@ -145,27 +147,39 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#bestMultiplier()" class="member-name-link">bestMultiplier</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the best multiplier reached in the current round.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#collect(int)" class="member-name-link">collect</a><wbr>(int&nbsp;basePoints)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">First coin is x1; a coin strictly before expiry raises the multiplier, capped at x5.</div>
+<div class="block">Updates the multiplier and starts a new collection window.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#multiplier()" class="member-name-link">multiplier</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the multiplier now available to the player.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pause()" class="member-name-link">pause</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Freezes elapsed play time while the session is paused.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#remaining()" class="member-name-link">remaining</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Measures how long the current streak remains active.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reset()" class="member-name-link">reset</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Clears the combo window, multiplier, and round best.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resume()" class="member-name-link">resume</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Resumes elapsed play time from the current clock reading.</div>
+</div>
 </div>
 </div>
 </div>
@@ -220,6 +234,7 @@ loadScripts(document, 'script');</script>
 <h3>ComboScoring</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">ComboScoring</span>()</div>
+<div class="block">Creates a combo tracker using a monotonic clock.</div>
 </div>
 </section>
 </li>
@@ -244,6 +259,7 @@ loadScripts(document, 'script');</script>
 <h3>resume</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">resume</span>()</div>
+<div class="block">Resumes elapsed play time from the current clock reading.</div>
 </div>
 </section>
 </li>
@@ -252,6 +268,7 @@ loadScripts(document, 'script');</script>
 <h3>pause</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">pause</span>()</div>
+<div class="block">Freezes elapsed play time while the session is paused.</div>
 </div>
 </section>
 </li>
@@ -260,7 +277,13 @@ loadScripts(document, 'script');</script>
 <h3>collect</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">collect</span><wbr><span class="parameters">(int&nbsp;basePoints)</span></div>
-<div class="block">First coin is x1; a coin strictly before expiry raises the multiplier, capped at x5.</div>
+<div class="block">Updates the multiplier and starts a new collection window.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>basePoints</code> - Base coin points before multiplying</dd>
+<dt>Returns:</dt>
+<dd>Points earned for this coin</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -269,6 +292,11 @@ loadScripts(document, 'script');</script>
 <h3>remaining</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Duration.html" title="class or interface in java.time" class="external-link">Duration</a></span>&nbsp;<span class="element-name">remaining</span>()</div>
+<div class="block">Measures how long the current streak remains active.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Remaining duration, or zero if inactive</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -277,6 +305,11 @@ loadScripts(document, 'script');</script>
 <h3>multiplier</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">multiplier</span>()</div>
+<div class="block">Returns the multiplier now available to the player.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Current multiplier, or one after expiry</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -285,6 +318,11 @@ loadScripts(document, 'script');</script>
 <h3>bestMultiplier</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">bestMultiplier</span>()</div>
+<div class="block">Returns the best multiplier reached in the current round.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Highest multiplier reached</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -293,6 +331,7 @@ loadScripts(document, 'script');</script>
 <h3>reset</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">reset</span>()</div>
+<div class="block">Clears the combo window, multiplier, and round best.</div>
 </div>
 </section>
 </li>

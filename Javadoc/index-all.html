@@ -54,7 +54,7 @@ loadScripts(document, 'script');</script>
 <dl class="index">
 <dt><a href="com/comp2042/Level.html#accent()" class="member-name-link">accent()</a> - Method in record class com.comp2042.<a href="com/comp2042/Level.html" title="class in com.comp2042">Level</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>accent</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/Level.html#param-accent"><code>accent</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/Game.html#addPoints(int)" class="member-name-link">addPoints(int)</a> - Method in class com.comp2042.<a href="com/comp2042/Game.html" title="class in com.comp2042">Game</a></dt>
 <dd>
@@ -68,21 +68,23 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/comp2042/Game.html#awardCoin(int)" class="member-name-link">awardCoin(int)</a> - Method in class com.comp2042.<a href="com/comp2042/Game.html" title="class in com.comp2042">Game</a></dt>
 <dd>
-<div class="block">Awards multiplied points without changing the number of occupied board cells.</div>
+<div class="block">Adds a coin award after applying the current combo.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:B">B</h2>
 <dl class="index">
 <dt><a href="com/comp2042/Level.html#background()" class="member-name-link">background()</a> - Method in record class com.comp2042.<a href="com/comp2042/Level.html" title="class in com.comp2042">Level</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>background</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/Level.html#param-background"><code>background</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/HighScoreEntry.html#bestCombo()" class="member-name-link">bestCombo()</a> - Method in record class com.comp2042.<a href="com/comp2042/HighScoreEntry.html" title="class in com.comp2042">HighScoreEntry</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>bestCombo</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/HighScoreEntry.html#param-bestCombo"><code>bestCombo</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/ComboScoring.html#bestMultiplier()" class="member-name-link">bestMultiplier()</a> - Method in class com.comp2042.<a href="com/comp2042/ComboScoring.html" title="class in com.comp2042">ComboScoring</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Returns the best multiplier reached in the current round.</div>
+</dd>
 <dt><a href="com/comp2042/GameView.html#bestScoreLabel" class="member-name-link">bestScoreLabel</a> - Variable in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/CoinType.html#BLUE" class="member-name-link">BLUE</a> - Enum constant in enum class com.comp2042.<a href="com/comp2042/CoinType.html" title="enum class in com.comp2042">CoinType</a></dt>
@@ -103,26 +105,28 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/comp2042/BoardLayout.html" class="type-name-link" title="class in com.comp2042">BoardLayout</a> - Record Class in <a href="com/comp2042/package-summary.html">com.comp2042</a></dt>
 <dd>
-<div class="block">A single cell scale shared by snake sprites, coins, obstacles and board coordinates.</div>
+<div class="block">Describes a logical board and its display scale.</div>
 </dd>
 <dt><a href="com/comp2042/BoardLayout.html#%3Cinit%3E(int,int,double)" class="member-name-link">BoardLayout(int, int, double)</a> - Constructor for record class com.comp2042.<a href="com/comp2042/BoardLayout.html" title="class in com.comp2042">BoardLayout</a></dt>
 <dd>
 <div class="block">Creates an instance of a <code>BoardLayout</code> record class.</div>
 </dd>
 <dt><a href="com/comp2042/BoardLayout.Cell.html" class="type-name-link" title="class in com.comp2042">BoardLayout.Cell</a> - Record Class in <a href="com/comp2042/package-summary.html">com.comp2042</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Describes the square occupied by a board cell.</div>
+</dd>
 <dt><a href="com/comp2042/SnakeSprites.Kind.html#BODY" class="member-name-link">BODY</a> - Enum constant in enum class com.comp2042.<a href="com/comp2042/SnakeSprites.Kind.html" title="enum class in com.comp2042">SnakeSprites.Kind</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/BoardLayout.html#bounds(java.awt.Point)" class="member-name-link">bounds(Point)</a> - Method in record class com.comp2042.<a href="com/comp2042/BoardLayout.html" title="class in com.comp2042">BoardLayout</a></dt>
 <dd>
-<div class="block">Returns the same cell bounds for all kinds of board object.</div>
+<div class="block">Maps a board coordinate to canvas bounds.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:C">C</h2>
 <dl class="index">
 <dt><a href="com/comp2042/Direction.html#canTurnTo(com.comp2042.Direction)" class="member-name-link">canTurnTo(Direction)</a> - Method in enum class com.comp2042.<a href="com/comp2042/Direction.html" title="enum class in com.comp2042">Direction</a></dt>
 <dd>
-<div class="block">Returns whether the requested direction keeps moving or turns through 90 degrees.</div>
+<div class="block">Checks whether a requested turn avoids an immediate reversal.</div>
 </dd>
 <dt><a href="com/comp2042/BoardLayout.Cell.html#%3Cinit%3E(double,double,double)" class="member-name-link">Cell(double, double, double)</a> - Constructor for record class com.comp2042.<a href="com/comp2042/BoardLayout.Cell.html" title="class in com.comp2042">BoardLayout.Cell</a></dt>
 <dd>
@@ -130,10 +134,12 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/comp2042/BoardLayout.html#cellSize()" class="member-name-link">cellSize()</a> - Method in record class com.comp2042.<a href="com/comp2042/BoardLayout.html" title="class in com.comp2042">BoardLayout</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>cellSize</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/BoardLayout.html#param-cellSize"><code>cellSize</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/GameView.html#clearScoreSave()" class="member-name-link">clearScoreSave()</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Clears the displayed score persistence outcome.</div>
+</dd>
 <dt><a href="com/comp2042/GameController.html#close()" class="member-name-link">close()</a> - Method in class com.comp2042.<a href="com/comp2042/GameController.html" title="class in com.comp2042">GameController</a></dt>
 <dd>
 <div class="block">Stops a session when its window is closed or hidden.</div>
@@ -153,18 +159,20 @@ loadScripts(document, 'script');</script>
 <div class="block">Represents a collectible and supplies the shared coin creation and placement logic.</div>
 </dd>
 <dt><a href="com/comp2042/Coin.html#%3Cinit%3E(int,int,com.comp2042.Snake,com.comp2042.Obstacle)" class="member-name-link">Coin(int, int, Snake, Obstacle)</a> - Constructor for class com.comp2042.<a href="com/comp2042/Coin.html" title="class in com.comp2042">Coin</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Places a basic coin on a free board cell.</div>
+</dd>
 <dt><a href="com/comp2042/CoinType.html" class="type-name-link" title="enum class in com.comp2042">CoinType</a> - Enum Class in <a href="com/comp2042/package-summary.html">com.comp2042</a></dt>
 <dd>
 <div class="block">Testable mapping of the twelve random outcomes to existing coin types.</div>
 </dd>
 <dt><a href="com/comp2042/ComboScoring.html#collect(int)" class="member-name-link">collect(int)</a> - Method in class com.comp2042.<a href="com/comp2042/ComboScoring.html" title="class in com.comp2042">ComboScoring</a></dt>
 <dd>
-<div class="block">First coin is x1; a coin strictly before expiry raises the multiplier, capped at x5.</div>
+<div class="block">Updates the multiplier and starts a new collection window.</div>
 </dd>
 <dt><a href="com/comp2042/BoardLayout.html#columns()" class="member-name-link">columns()</a> - Method in record class com.comp2042.<a href="com/comp2042/BoardLayout.html" title="class in com.comp2042">BoardLayout</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>columns</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/BoardLayout.html#param-columns"><code>columns</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/package-summary.html">com.comp2042</a> - package com.comp2042</dt>
 <dd>&nbsp;</dd>
@@ -175,7 +183,9 @@ loadScripts(document, 'script');</script>
 <div class="block">Scores consecutive coins against a monotonic clock that advances only during active play.</div>
 </dd>
 <dt><a href="com/comp2042/ComboScoring.html#%3Cinit%3E()" class="member-name-link">ComboScoring()</a> - Constructor for class com.comp2042.<a href="com/comp2042/ComboScoring.html" title="class in com.comp2042">ComboScoring</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates a combo tracker using a monotonic clock.</div>
+</dd>
 <dt><a href="com/comp2042/ComboScoring.html#%3Cinit%3E(java.util.function.LongSupplier)" class="member-name-link">ComboScoring(LongSupplier)</a> - Constructor for class com.comp2042.<a href="com/comp2042/ComboScoring.html" title="class in com.comp2042">ComboScoring</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/SnakeSprites.Kind.html#CORNER" class="member-name-link">CORNER</a> - Enum constant in enum class com.comp2042.<a href="com/comp2042/SnakeSprites.Kind.html" title="enum class in com.comp2042">SnakeSprites.Kind</a></dt>
@@ -189,7 +199,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/comp2042/ScoreMode.html#difficulty()" class="member-name-link">difficulty()</a> - Method in record class com.comp2042.<a href="com/comp2042/ScoreMode.html" title="class in com.comp2042">ScoreMode</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>difficulty</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/ScoreMode.html#param-difficulty"><code>difficulty</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/Direction.html" class="type-name-link" title="enum class in com.comp2042">Direction</a> - Enum Class in <a href="com/comp2042/package-summary.html">com.comp2042</a></dt>
 <dd>
@@ -202,7 +212,9 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/comp2042/Direction.html#DOWN" class="member-name-link">DOWN</a> - Enum constant in enum class com.comp2042.<a href="com/comp2042/Direction.html" title="enum class in com.comp2042">Direction</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/GameView.html#drawGrid(com.comp2042.Coin,com.comp2042.Snake,com.comp2042.Obstacle)" class="member-name-link">drawGrid(Coin, Snake, Obstacle)</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Renders the board, collectibles, obstacles, and snake.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:E">E</h2>
 <dl class="index">
@@ -210,11 +222,11 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/Level.html#endColor()" class="member-name-link">endColor()</a> - Method in record class com.comp2042.<a href="com/comp2042/Level.html" title="class in com.comp2042">Level</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>endColor</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/Level.html#param-endColor"><code>endColor</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/HighScoreStore.Snapshot.html#entries()" class="member-name-link">entries()</a> - Method in record class com.comp2042.<a href="com/comp2042/HighScoreStore.Snapshot.html" title="class in com.comp2042">HighScoreStore.Snapshot</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>entries</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/HighScoreStore.Snapshot.html#param-entries"><code>entries</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/BoardLayout.Cell.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in record class com.comp2042.<a href="com/comp2042/BoardLayout.Cell.html" title="class in com.comp2042">BoardLayout.Cell</a></dt>
 <dd>
@@ -255,11 +267,11 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/BoardLayout.html#fitted(double,double)" class="member-name-link">fitted(double, double)</a> - Method in record class com.comp2042.<a href="com/comp2042/BoardLayout.html" title="class in com.comp2042">BoardLayout</a></dt>
 <dd>
-<div class="block">Fits the board into the actual play area, which excludes the controls below it.</div>
+<div class="block">Fits square cells into the available viewport.</div>
 </dd>
 <dt><a href="com/comp2042/HighScoreStore.html#flush()" class="member-name-link">flush()</a> - Method in class com.comp2042.<a href="com/comp2042/HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a></dt>
 <dd>
-<div class="block">Re-reads under a file lock so other game instances' saved rounds are preserved.</div>
+<div class="block">Retries recording pending results.</div>
 </dd>
 <dt><a href="com/comp2042/BoardCells.html#freeCells(int,int,java.util.Collection)" class="member-name-link">freeCells(int, int, Collection)</a> - Static method in class com.comp2042.<a href="com/comp2042/BoardCells.html" title="class in com.comp2042">BoardCells</a></dt>
 <dd>&nbsp;</dd>
@@ -301,7 +313,9 @@ loadScripts(document, 'script');</script>
 <div class="block">Maps keyboard variants to gameplay directions without parsing enum names.</div>
 </dd>
 <dt><a href="com/comp2042/GameView.html#gameOver(com.comp2042.Snake)" class="member-name-link">gameOver(Snake)</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Presents the collision outcome.</div>
+</dd>
 <dt><a href="com/comp2042/GameView.html#gameOverLabel" class="member-name-link">gameOverLabel</a> - Variable in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/GameView.html" class="type-name-link" title="class in com.comp2042">GameView</a> - Class in <a href="com/comp2042/package-summary.html">com.comp2042</a></dt>
@@ -309,13 +323,17 @@ loadScripts(document, 'script');</script>
 <div class="block">Draws the board and presents the current round state through JavaFX controls.</div>
 </dd>
 <dt><a href="com/comp2042/GameView.html#%3Cinit%3E(com.comp2042.Game)" class="member-name-link">GameView(Game)</a> - Constructor for class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates a board canvas for a particular round.</div>
+</dd>
 <dt><a href="com/comp2042/Game.html#gameWon()" class="member-name-link">gameWon()</a> - Method in class com.comp2042.<a href="com/comp2042/Game.html" title="class in com.comp2042">Game</a></dt>
 <dd>
 <div class="block">Checks whether the round has reached its current coin target.</div>
 </dd>
 <dt><a href="com/comp2042/GameView.html#gameWon()" class="member-name-link">gameWon()</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Presents the round completion outcome.</div>
+</dd>
 <dt><a href="com/comp2042/GameView.html#gameWonLabel" class="member-name-link">gameWonLabel</a> - Variable in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/GameView.html#gc" class="member-name-link">gc</a> - Variable in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
@@ -339,7 +357,9 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns the configured game colour.</div>
 </dd>
 <dt><a href="com/comp2042/Obstacle.html#getColor()" class="member-name-link">getColor()</a> - Method in class com.comp2042.<a href="com/comp2042/Obstacle.html" title="class in com.comp2042">Obstacle</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Returns the obstacle drawing colour.</div>
+</dd>
 <dt><a href="com/comp2042/Game.html#getCombo()" class="member-name-link">getCombo()</a> - Method in class com.comp2042.<a href="com/comp2042/Game.html" title="class in com.comp2042">Game</a></dt>
 <dd>
 <div class="block">Provides access to the round combo state.</div>
@@ -367,7 +387,9 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/comp2042/ViewManager.html#getHighScores()" class="member-name-link">getHighScores()</a> - Method in class com.comp2042.<a href="com/comp2042/ViewManager.html" title="class in com.comp2042">ViewManager</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/Coin.html#getImage()" class="member-name-link">getImage()</a> - Method in class com.comp2042.<a href="com/comp2042/Coin.html" title="class in com.comp2042">Coin</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Loads the image associated with this coin on demand.</div>
+</dd>
 <dt><a href="com/comp2042/Game.html#getLevel()" class="member-name-link">getLevel()</a> - Method in class com.comp2042.<a href="com/comp2042/Game.html" title="class in com.comp2042">Game</a></dt>
 <dd>
 <div class="block">Returns the campaign level for this round.</div>
@@ -377,11 +399,15 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns the default display scale.</div>
 </dd>
 <dt><a href="com/comp2042/Obstacle.html#getObstacles()" class="member-name-link">getObstacles()</a> - Method in class com.comp2042.<a href="com/comp2042/Obstacle.html" title="class in com.comp2042">Obstacle</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Returns a copy of the current obstacle positions.</div>
+</dd>
 <dt><a href="com/comp2042/BlueCoin.html#getPoints()" class="member-name-link">getPoints()</a> - Method in class com.comp2042.<a href="com/comp2042/BlueCoin.html" title="class in com.comp2042">BlueCoin</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/Coin.html#getPoints()" class="member-name-link">getPoints()</a> - Method in class com.comp2042.<a href="com/comp2042/Coin.html" title="class in com.comp2042">Coin</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Returns the base points awarded for collecting this coin.</div>
+</dd>
 <dt><a href="com/comp2042/GoldCoin.html#getPoints()" class="member-name-link">getPoints()</a> - Method in class com.comp2042.<a href="com/comp2042/GoldCoin.html" title="class in com.comp2042">GoldCoin</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/RainbowCoin.html#getPoints()" class="member-name-link">getPoints()</a> - Method in class com.comp2042.<a href="com/comp2042/RainbowCoin.html" title="class in com.comp2042">RainbowCoin</a></dt>
@@ -389,7 +415,9 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/comp2042/SilverCoin.html#getPoints()" class="member-name-link">getPoints()</a> - Method in class com.comp2042.<a href="com/comp2042/SilverCoin.html" title="class in com.comp2042">SilverCoin</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/Coin.html#getPos()" class="member-name-link">getPos()</a> - Method in class com.comp2042.<a href="com/comp2042/Coin.html" title="class in com.comp2042">Coin</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Returns the board position of the coin.</div>
+</dd>
 <dt><a href="com/comp2042/SessionControls.html#getPreviousDirection()" class="member-name-link">getPreviousDirection()</a> - Method in class com.comp2042.<a href="com/comp2042/SessionControls.html" title="class in com.comp2042">SessionControls</a></dt>
 <dd>
 <div class="block">Returns the direction used for the previous move.</div>
@@ -506,14 +534,16 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/comp2042/SnakeSprites.Kind.html#HEAD" class="member-name-link">HEAD</a> - Enum constant in enum class com.comp2042.<a href="com/comp2042/SnakeSprites.Kind.html" title="enum class in com.comp2042">SnakeSprites.Kind</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/BoardLayout.html#height()" class="member-name-link">height()</a> - Method in record class com.comp2042.<a href="com/comp2042/BoardLayout.html" title="class in com.comp2042">BoardLayout</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Returns the displayed board height.</div>
+</dd>
 <dt><a href="com/comp2042/ScoreMode.html#height()" class="member-name-link">height()</a> - Method in record class com.comp2042.<a href="com/comp2042/ScoreMode.html" title="class in com.comp2042">ScoreMode</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>height</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/ScoreMode.html#param-height"><code>height</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/HighScoreEntry.html" class="type-name-link" title="class in com.comp2042">HighScoreEntry</a> - Record Class in <a href="com/comp2042/package-summary.html">com.comp2042</a></dt>
 <dd>
-<div class="block">One completed or deliberately ended round; the ID prevents duplicate writes on retry.</div>
+<div class="block">Stores the result of a recorded round.</div>
 </dd>
 <dt><a href="com/comp2042/HighScoreEntry.html#%3Cinit%3E(java.util.UUID,com.comp2042.ScoreMode,int,int,java.time.Instant)" class="member-name-link">HighScoreEntry(UUID, ScoreMode, int, int, Instant)</a> - Constructor for record class com.comp2042.<a href="com/comp2042/HighScoreEntry.html" title="class in com.comp2042">HighScoreEntry</a></dt>
 <dd>
@@ -524,11 +554,15 @@ loadScripts(document, 'script');</script>
 <div class="block">Local top-ten storage with atomic replacement, cross-process locking and retryable pending scores.</div>
 </dd>
 <dt><a href="com/comp2042/HighScoreStore.html#%3Cinit%3E(java.nio.file.Path)" class="member-name-link">HighScoreStore(Path)</a> - Constructor for class com.comp2042.<a href="com/comp2042/HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Uses the supplied file for leaderboard persistence.</div>
+</dd>
 <dt><a href="com/comp2042/HighScoreStore.html#%3Cinit%3E(java.nio.file.Path,java.time.Clock)" class="member-name-link">HighScoreStore(Path, Clock)</a> - Constructor for class com.comp2042.<a href="com/comp2042/HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/HighScoreStore.Snapshot.html" class="type-name-link" title="class in com.comp2042">HighScoreStore.Snapshot</a> - Record Class in <a href="com/comp2042/package-summary.html">com.comp2042</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Reports a mode leaderboard and the state of persistence.</div>
+</dd>
 <dt><a href="com/comp2042/Snake.html#hitSelf()" class="member-name-link">hitSelf()</a> - Method in class com.comp2042.<a href="com/comp2042/Snake.html" title="class in com.comp2042">Snake</a></dt>
 <dd>
 <div class="block">Checks whether the head overlaps a body cell.</div>
@@ -538,7 +572,7 @@ loadScripts(document, 'script');</script>
 <dl class="index">
 <dt><a href="com/comp2042/HighScoreEntry.html#id()" class="member-name-link">id()</a> - Method in record class com.comp2042.<a href="com/comp2042/HighScoreEntry.html" title="class in com.comp2042">HighScoreEntry</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>id</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/HighScoreEntry.html#param-id"><code>id</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/Snake.html#ignoreBorders(boolean)" class="member-name-link">ignoreBorders(boolean)</a> - Method in class com.comp2042.<a href="com/comp2042/Snake.html" title="class in com.comp2042">Snake</a></dt>
 <dd>
@@ -548,7 +582,7 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/Coin.html#imagePath()" class="member-name-link">imagePath()</a> - Method in class com.comp2042.<a href="com/comp2042/Coin.html" title="class in com.comp2042">Coin</a></dt>
 <dd>
-<div class="block">Supplies the sprite only when the view first requests it.</div>
+<div class="block">Selects the image resource for this coin variant.</div>
 </dd>
 <dt><a href="com/comp2042/GoldCoin.html#imagePath()" class="member-name-link">imagePath()</a> - Method in class com.comp2042.<a href="com/comp2042/GoldCoin.html" title="class in com.comp2042">GoldCoin</a></dt>
 <dd>&nbsp;</dd>
@@ -598,7 +632,7 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/Level.html" class="type-name-link" title="class in com.comp2042">Level</a> - Record Class in <a href="com/comp2042/package-summary.html">com.comp2042</a></dt>
 <dd>
-<div class="block">Fixed campaign rules; collecting coins, rather than filling the board, wins a level.</div>
+<div class="block">Defines one campaign level's target, timing, and board colours.</div>
 </dd>
 <dt><a href="com/comp2042/Level.html#%3Cinit%3E(int,java.lang.String,double,int,java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">Level(int, String, double, int, String, String, String)</a> - Constructor for record class com.comp2042.<a href="com/comp2042/Level.html" title="class in com.comp2042">Level</a></dt>
 <dd>
@@ -607,7 +641,9 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/comp2042/HighScoreStore.html#LIMIT" class="member-name-link">LIMIT</a> - Static variable in class com.comp2042.<a href="com/comp2042/HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/HighScoreStore.html#local()" class="member-name-link">local()</a> - Static method in class com.comp2042.<a href="com/comp2042/HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Opens a store using the configured local score location.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:M">M</h2>
 <dl class="index">
@@ -630,35 +666,39 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/comp2042/MainMenuController.html#%3Cinit%3E()" class="member-name-link">MainMenuController()</a> - Constructor for class com.comp2042.<a href="com/comp2042/MainMenuController.html" title="class in com.comp2042">MainMenuController</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/GameView.html#makeScene(com.comp2042.Snake,com.comp2042.Coin)" class="member-name-link">makeScene(Snake, Coin)</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Initialises the status controls and draws the starting board.</div>
+</dd>
 <dt><a href="com/comp2042/ComboScoring.html#MAX_MULTIPLIER" class="member-name-link">MAX_MULTIPLIER</a> - Static variable in class com.comp2042.<a href="com/comp2042/ComboScoring.html" title="class in com.comp2042">ComboScoring</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/HighScoreEntry.html#mode()" class="member-name-link">mode()</a> - Method in record class com.comp2042.<a href="com/comp2042/HighScoreEntry.html" title="class in com.comp2042">HighScoreEntry</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>mode</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/HighScoreEntry.html#param-mode"><code>mode</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/Snake.html#move(char,java.awt.Point)" class="member-name-link">move(char, Point)</a> - Method in class com.comp2042.<a href="com/comp2042/Snake.html" title="class in com.comp2042">Snake</a></dt>
 <dd>
 <div class="block">Advances one tick, checking the final wrapped destination before changing the body.</div>
 </dd>
 <dt><a href="com/comp2042/ComboScoring.html#multiplier()" class="member-name-link">multiplier()</a> - Method in class com.comp2042.<a href="com/comp2042/ComboScoring.html" title="class in com.comp2042">ComboScoring</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Returns the multiplier now available to the player.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:N">N</h2>
 <dl class="index">
 <dt><a href="com/comp2042/Level.html#name()" class="member-name-link">name()</a> - Method in record class com.comp2042.<a href="com/comp2042/Level.html" title="class in com.comp2042">Level</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>name</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/Level.html#param-name"><code>name</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/Obstacle.html#newObstacles(com.comp2042.Snake,com.comp2042.Coin,int)" class="member-name-link">newObstacles(Snake, Coin, int)</a> - Method in class com.comp2042.<a href="com/comp2042/Obstacle.html" title="class in com.comp2042">Obstacle</a></dt>
 <dd>
-<div class="block">Places distinct in-bounds obstacles and returns the number actually added.</div>
+<div class="block">Attempts to place obstacles while preserving accessible free cells.</div>
 </dd>
 <dt><a href="com/comp2042/CoinType.html#NORMAL" class="member-name-link">NORMAL</a> - Enum constant in enum class com.comp2042.<a href="com/comp2042/CoinType.html" title="enum class in com.comp2042">CoinType</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/Level.html#number()" class="member-name-link">number()</a> - Method in record class com.comp2042.<a href="com/comp2042/Level.html" title="class in com.comp2042">Level</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>number</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/Level.html#param-number"><code>number</code></a> record component.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:O">O</h2>
@@ -679,7 +719,9 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates an instance of a <code>Part</code> record class.</div>
 </dd>
 <dt><a href="com/comp2042/ComboScoring.html#pause()" class="member-name-link">pause()</a> - Method in class com.comp2042.<a href="com/comp2042/ComboScoring.html" title="class in com.comp2042">ComboScoring</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Freezes elapsed play time while the session is paused.</div>
+</dd>
 <dt><a href="com/comp2042/GameController.html#pause()" class="member-name-link">pause()</a> - Method in class com.comp2042.<a href="com/comp2042/GameController.html" title="class in com.comp2042">GameController</a></dt>
 <dd>
 <div class="block">Pauses only this window's round.</div>
@@ -692,15 +734,15 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/HighScoreStore.Snapshot.html#pending()" class="member-name-link">pending()</a> - Method in record class com.comp2042.<a href="com/comp2042/HighScoreStore.Snapshot.html" title="class in com.comp2042">HighScoreStore.Snapshot</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>pending</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/HighScoreStore.Snapshot.html#param-pending"><code>pending</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/HighScoreEntry.html#points()" class="member-name-link">points()</a> - Method in record class com.comp2042.<a href="com/comp2042/HighScoreEntry.html" title="class in com.comp2042">HighScoreEntry</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>points</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/HighScoreEntry.html#param-points"><code>points</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/ScoreMode.html#powerUps()" class="member-name-link">powerUps()</a> - Method in record class com.comp2042.<a href="com/comp2042/ScoreMode.html" title="class in com.comp2042">ScoreMode</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>powerUps</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/ScoreMode.html#param-powerUps"><code>powerUps</code></a> record component.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:R">R</h2>
@@ -717,26 +759,32 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/HighScoreStore.html#record(com.comp2042.ScoreMode,int,int)" class="member-name-link">record(ScoreMode, int, int)</a> - Method in class com.comp2042.<a href="com/comp2042/HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a></dt>
 <dd>
-<div class="block">Zero-point rounds are omitted; failed writes remain visible in memory for a later retry.</div>
+<div class="block">Queues a round result and attempts to persist it.</div>
 </dd>
 <dt><a href="com/comp2042/HighScoreEntry.html#recordedAt()" class="member-name-link">recordedAt()</a> - Method in record class com.comp2042.<a href="com/comp2042/HighScoreEntry.html" title="class in com.comp2042">HighScoreEntry</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>recordedAt</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/HighScoreEntry.html#param-recordedAt"><code>recordedAt</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/MainMenuController.html#refreshHighScores()" class="member-name-link">refreshHighScores()</a> - Method in class com.comp2042.<a href="com/comp2042/MainMenuController.html" title="class in com.comp2042">MainMenuController</a></dt>
 <dd>
 <div class="block">Loads leaderboard entries for the currently selected mode.</div>
 </dd>
 <dt><a href="com/comp2042/ComboScoring.html#remaining()" class="member-name-link">remaining()</a> - Method in class com.comp2042.<a href="com/comp2042/ComboScoring.html" title="class in com.comp2042">ComboScoring</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Measures how long the current streak remains active.</div>
+</dd>
 <dt><a href="com/comp2042/SessionControls.html#requestDirection(com.comp2042.Direction)" class="member-name-link">requestDirection(Direction)</a> - Method in class com.comp2042.<a href="com/comp2042/SessionControls.html" title="class in com.comp2042">SessionControls</a></dt>
 <dd>
-<div class="block">Starts/resumes a live round and accepts at most one safe turn per movement tick.</div>
+<div class="block">Queues at most one legal turn before the next tick and starts or resumes the clock when needed.</div>
 </dd>
 <dt><a href="com/comp2042/ComboScoring.html#reset()" class="member-name-link">reset()</a> - Method in class com.comp2042.<a href="com/comp2042/ComboScoring.html" title="class in com.comp2042">ComboScoring</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Clears the combo window, multiplier, and round best.</div>
+</dd>
 <dt><a href="com/comp2042/Obstacle.html#reset()" class="member-name-link">reset()</a> - Method in class com.comp2042.<a href="com/comp2042/Obstacle.html" title="class in com.comp2042">Obstacle</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Clears all obstacles from the board.</div>
+</dd>
 <dt><a href="com/comp2042/SessionControls.html#reset()" class="member-name-link">reset()</a> - Method in class com.comp2042.<a href="com/comp2042/SessionControls.html" title="class in com.comp2042">SessionControls</a></dt>
 <dd>
 <div class="block">Resets a live session to its initial direction and stopped, ready state.</div>
@@ -751,7 +799,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/comp2042/GameView.html#resizeBoard(double,double,com.comp2042.Obstacle,com.comp2042.Snake,com.comp2042.Coin)" class="member-name-link">resizeBoard(double, double, Obstacle, Snake, Coin)</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
 <dd>
-<div class="block">Recalculates from the original layout rather than repeatedly multiplying canvas dimensions.</div>
+<div class="block">Fits the board to the available viewport and redraws it.</div>
 </dd>
 <dt><a href="com/comp2042/SnakeSprites.Kind.html#resourcePath()" class="member-name-link">resourcePath()</a> - Method in enum class com.comp2042.<a href="com/comp2042/SnakeSprites.Kind.html" title="enum class in com.comp2042">SnakeSprites.Kind</a></dt>
 <dd>&nbsp;</dd>
@@ -760,7 +808,9 @@ loadScripts(document, 'script');</script>
 <div class="block">Resets entities, scoring, timers, and effects for another attempt.</div>
 </dd>
 <dt><a href="com/comp2042/ComboScoring.html#resume()" class="member-name-link">resume()</a> - Method in class com.comp2042.<a href="com/comp2042/ComboScoring.html" title="class in com.comp2042">ComboScoring</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Resumes elapsed play time from the current clock reading.</div>
+</dd>
 <dt><a href="com/comp2042/Direction.html#RIGHT" class="member-name-link">RIGHT</a> - Enum constant in enum class com.comp2042.<a href="com/comp2042/Direction.html" title="enum class in com.comp2042">Direction</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/SnakeSprites.Part.html#rotation()" class="member-name-link">rotation()</a> - Method in record class com.comp2042.<a href="com/comp2042/SnakeSprites.Part.html" title="class in com.comp2042">SnakeSprites.Part</a></dt>
@@ -769,7 +819,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/comp2042/BoardLayout.html#rows()" class="member-name-link">rows()</a> - Method in record class com.comp2042.<a href="com/comp2042/BoardLayout.html" title="class in com.comp2042">BoardLayout</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>rows</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/BoardLayout.html#param-rows"><code>rows</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/SessionControls.State.html#RUNNING" class="member-name-link">RUNNING</a> - Enum constant in enum class com.comp2042.<a href="com/comp2042/SessionControls.State.html" title="enum class in com.comp2042">SessionControls.State</a></dt>
 <dd>&nbsp;</dd>
@@ -780,7 +830,7 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/ScoreMode.html" class="type-name-link" title="class in com.comp2042">ScoreMode</a> - Record Class in <a href="com/comp2042/package-summary.html">com.comp2042</a></dt>
 <dd>
-<div class="block">Separates scores for different difficulties, power-up rules and board sizes.</div>
+<div class="block">Identifies a leaderboard category by its round settings.</div>
 </dd>
 <dt><a href="com/comp2042/ScoreMode.html#%3Cinit%3E(char,boolean,int,int)" class="member-name-link">ScoreMode(char, boolean, int, int)</a> - Constructor for record class com.comp2042.<a href="com/comp2042/ScoreMode.html" title="class in com.comp2042">ScoreMode</a></dt>
 <dd>
@@ -799,12 +849,16 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/comp2042/SessionControls.State.html" class="type-name-link" title="enum class in com.comp2042">SessionControls.State</a> - Enum Class in <a href="com/comp2042/package-summary.html">com.comp2042</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/GameView.html#setFullscreen(boolean,com.comp2042.Obstacle,com.comp2042.Snake,com.comp2042.Coin)" class="member-name-link">setFullscreen(boolean, Obstacle, Snake, Coin)</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Updates fullscreen rendering and redraws the board.</div>
+</dd>
 <dt><a href="com/comp2042/GameView.html#showScoreSave(boolean)" class="member-name-link">showScoreSave(boolean)</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Reports the latest score persistence outcome.</div>
+</dd>
 <dt><a href="com/comp2042/GameView.html#showSessionState(com.comp2042.SessionControls.State)" class="member-name-link">showSessionState(SessionControls.State)</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
 <dd>
-<div class="block">Displays the pause/ready state without covering a completed game's result.</div>
+<div class="block">Updates the visible state and refreshes scoring labels.</div>
 </dd>
 <dt><a href="com/comp2042/CoinType.html#SILVER" class="member-name-link">SILVER</a> - Enum constant in enum class com.comp2042.<a href="com/comp2042/CoinType.html" title="enum class in com.comp2042">CoinType</a></dt>
 <dd>&nbsp;</dd>
@@ -816,7 +870,7 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/BoardLayout.Cell.html#size()" class="member-name-link">size()</a> - Method in record class com.comp2042.<a href="com/comp2042/BoardLayout.Cell.html" title="class in com.comp2042">BoardLayout.Cell</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>size</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/BoardLayout.Cell.html#param-size"><code>size</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/BoardArtwork.html#snake(javafx.scene.canvas.GraphicsContext,com.comp2042.SnakeSprites.Kind)" class="member-name-link">snake(GraphicsContext, SnakeSprites.Kind)</a> - Static method in class com.comp2042.<a href="com/comp2042/BoardArtwork.html" title="class in com.comp2042">BoardArtwork</a></dt>
 <dd>
@@ -841,14 +895,16 @@ loadScripts(document, 'script');</script>
 <div class="block">Immutable drawing instruction; it does not expose mutable model points.</div>
 </dd>
 <dt><a href="com/comp2042/HighScoreStore.html#snapshot(com.comp2042.ScoreMode)" class="member-name-link">snapshot(ScoreMode)</a> - Method in class com.comp2042.<a href="com/comp2042/HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Reads ranked entries and includes pending results in the displayed data.</div>
+</dd>
 <dt><a href="com/comp2042/HighScoreStore.Snapshot.html#%3Cinit%3E(java.util.List,boolean,boolean)" class="member-name-link">Snapshot(List, boolean, boolean)</a> - Constructor for record class com.comp2042.<a href="com/comp2042/HighScoreStore.Snapshot.html" title="class in com.comp2042">HighScoreStore.Snapshot</a></dt>
 <dd>
 <div class="block">Creates an instance of a <code>Snapshot</code> record class.</div>
 </dd>
 <dt><a href="com/comp2042/Level.html#speed()" class="member-name-link">speed()</a> - Method in record class com.comp2042.<a href="com/comp2042/Level.html" title="class in com.comp2042">Level</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>speed</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/Level.html#param-speed"><code>speed</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/Main.html#start(javafx.stage.Stage)" class="member-name-link">start(Stage)</a> - Method in class com.comp2042.<a href="com/comp2042/Main.html" title="class in com.comp2042">Main</a></dt>
 <dd>&nbsp;</dd>
@@ -856,7 +912,7 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/HighScoreStore.Snapshot.html#storageAvailable()" class="member-name-link">storageAvailable()</a> - Method in record class com.comp2042.<a href="com/comp2042/HighScoreStore.Snapshot.html" title="class in com.comp2042">HighScoreStore.Snapshot</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>storageAvailable</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/HighScoreStore.Snapshot.html#param-storageAvailable"><code>storageAvailable</code></a> record component.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:T">T</h2>
@@ -865,7 +921,7 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/Level.html#target()" class="member-name-link">target()</a> - Method in record class com.comp2042.<a href="com/comp2042/Level.html" title="class in com.comp2042">Level</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>target</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/Level.html#param-target"><code>target</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/SessionControls.html#tickCompleted()" class="member-name-link">tickCompleted()</a> - Method in class com.comp2042.<a href="com/comp2042/SessionControls.html" title="class in com.comp2042">SessionControls</a></dt>
 <dd>
@@ -905,13 +961,17 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/comp2042/Direction.html#UP" class="member-name-link">UP</a> - Enum constant in enum class com.comp2042.<a href="com/comp2042/Direction.html" title="enum class in com.comp2042">Direction</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/comp2042/GameView.html#updateBestScore(int,boolean)" class="member-name-link">updateBestScore(int, boolean)</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Updates the best-score or campaign level label.</div>
+</dd>
 <dt><a href="com/comp2042/GameView.html#updateEffects(com.comp2042.Coin,com.comp2042.Obstacle)" class="member-name-link">updateEffects(Coin, Obstacle)</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
 <dd>
-<div class="block">Keeps temporary-effect lifetime and persistent obstacles visible during play.</div>
+<div class="block">Refreshes the display of the current round effects.</div>
 </dd>
 <dt><a href="com/comp2042/GameView.html#updateScoreLabel()" class="member-name-link">updateScoreLabel()</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Refreshes the score or campaign target and current combo.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:V">V</h2>
 <dl class="index">
@@ -967,10 +1027,12 @@ the order they are declared.</div>
 <h2 class="title" id="I:W">W</h2>
 <dl class="index">
 <dt><a href="com/comp2042/BoardLayout.html#width()" class="member-name-link">width()</a> - Method in record class com.comp2042.<a href="com/comp2042/BoardLayout.html" title="class in com.comp2042">BoardLayout</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Returns the displayed board width.</div>
+</dd>
 <dt><a href="com/comp2042/ScoreMode.html#width()" class="member-name-link">width()</a> - Method in record class com.comp2042.<a href="com/comp2042/ScoreMode.html" title="class in com.comp2042">ScoreMode</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>width</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/ScoreMode.html#param-width"><code>width</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/ComboScoring.html#WINDOW" class="member-name-link">WINDOW</a> - Static variable in class com.comp2042.<a href="com/comp2042/ComboScoring.html" title="class in com.comp2042">ComboScoring</a></dt>
 <dd>&nbsp;</dd>
@@ -979,7 +1041,7 @@ the order they are declared.</div>
 <dl class="index">
 <dt><a href="com/comp2042/BoardLayout.Cell.html#x()" class="member-name-link">x()</a> - Method in record class com.comp2042.<a href="com/comp2042/BoardLayout.Cell.html" title="class in com.comp2042">BoardLayout.Cell</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>x</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/BoardLayout.Cell.html#param-x"><code>x</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/SnakeSprites.Part.html#x()" class="member-name-link">x()</a> - Method in record class com.comp2042.<a href="com/comp2042/SnakeSprites.Part.html" title="class in com.comp2042">SnakeSprites.Part</a></dt>
 <dd>
@@ -990,7 +1052,7 @@ the order they are declared.</div>
 <dl class="index">
 <dt><a href="com/comp2042/BoardLayout.Cell.html#y()" class="member-name-link">y()</a> - Method in record class com.comp2042.<a href="com/comp2042/BoardLayout.Cell.html" title="class in com.comp2042">BoardLayout.Cell</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>y</code> record component.</div>
+<div class="block">Returns the value of the <a href="./com/comp2042/BoardLayout.Cell.html#param-y"><code>y</code></a> record component.</div>
 </dd>
 <dt><a href="com/comp2042/SnakeSprites.Part.html#y()" class="member-name-link">y()</a> - Method in record class com.comp2042.<a href="com/comp2042/SnakeSprites.Part.html" title="class in com.comp2042">SnakeSprites.Part</a></dt>
 <dd>
