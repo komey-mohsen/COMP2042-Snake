@@ -13,6 +13,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.beans.value.ChangeListener;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import javafx.fxml.FXML;
@@ -118,8 +119,6 @@ public class MainMenuController {
                 : "Top 10 · Classic 20×20 · Saved only on this computer");
     }
 
-    private Scene gameScene;
-
     private ViewManager viewManager = Main.getViewManager();
 
     @FXML
@@ -140,13 +139,12 @@ public class MainMenuController {
         viewManager.initGameStage();
 
         Stage gameStage = viewManager.getGameStage();
-        launchSnake(gameStage, level);
-        gameStage.setScene(gameScene);
+        gameStage.setScene(createRoundScene(gameStage, level));
         viewManager.getPrimaryStage().close();
         gameStage.show();
     }
 
-    private void launchSnake(Stage gameStage, Level level) {
+    private Scene createRoundScene(Stage gameStage, Level level) {
         char difficulty = difficultyChoice.getValue().charAt(0);
         Game game = level == null ? new Game(X_VALUE, Y_VALUE, powerUpsChoice.isSelected(), difficulty) : new Game(level);
         Obstacle obstacle = new Obstacle(game.getWidth(), game.getHeight());
@@ -155,17 +153,11 @@ public class MainMenuController {
 
         GameView gameView = new GameView(game);
         GameController controller = new GameController(snek, coin, game, gameView, obstacle, gameStage, viewManager.getHighScores());
-        gameStage.setOnHidden(event -> controller.close());
-        gameStage.setOnCloseRequest(event -> {
-            controller.close();
-            viewManager.getPrimaryStage().show();
-        });
-
         StackPane gamePane = new StackPane();
         BorderPane root = new BorderPane(gamePane);
         root.setId("gameRoot");
         root.getStylesheets().add(Main.class.getResource("/resources/views/menu.css").toExternalForm());
-        gameScene = new Scene(root, game.getWidth() * game.getMultiplier(), game.getHeight() * game.getMultiplier() + 300);
+        Scene gameScene = new Scene(root, game.getWidth() * game.getMultiplier(), game.getHeight() * game.getMultiplier() + 300);
 
         if (level != null) {
             gameStage.setTitle("Snake - " + level);
@@ -179,7 +171,18 @@ public class MainMenuController {
                 controller.resizeBoard(gamePane.getWidth(), gamePane.getHeight()));
         gamePane.heightProperty().addListener((observable, before, after) ->
                 controller.resizeBoard(gamePane.getWidth(), gamePane.getHeight()));
-        gameStage.fullScreenProperty().addListener((observable, before, after) -> controller.fullscreenChanged(after));
+        ChangeListener<Boolean> fullscreenListener = (observable, before, after) -> controller.fullscreenChanged(after);
+        gameStage.fullScreenProperty().addListener(fullscreenListener);
+        controller.fullscreenChanged(gameStage.isFullScreen());
+        Runnable closeRound = () -> {
+            gameStage.fullScreenProperty().removeListener(fullscreenListener);
+            controller.close();
+        };
+        gameStage.setOnHidden(event -> closeRound.run());
+        gameStage.setOnCloseRequest(event -> {
+            closeRound.run();
+            viewManager.getPrimaryStage().show();
+        });
         gamePane.getChildren().addAll(gameView.gridCanvas, gameView.gameOverLabel, gameView.gameWonLabel, gameView.statusLabel);
         gamePane.setAlignment(gameView.gameOverLabel, Pos.TOP_CENTER);
         gamePane.setAlignment(gameView.gameWonLabel, Pos.TOP_CENTER);
@@ -225,19 +228,19 @@ public class MainMenuController {
             next.visibleProperty().bind(gameView.gameWonLabel.visibleProperty());
             next.managedProperty().bind(next.visibleProperty());
             next.setOnAction(event -> {
-                controller.close();
+                closeRound.run();
                 if (level.number() == 10) {
                     viewManager.getPrimaryStage().show();
                     gameStage.close();
                 } else {
-                    launchSnake(gameStage, Level.ALL.get(level.number()));
-                    gameStage.setScene(gameScene);
+                    gameStage.setScene(createRoundScene(gameStage, Level.ALL.get(level.number())));
                 }
             });
             footer.getChildren().add(0, next);
         }
         if (level != null) footer.setStyle("-fx-background-color: " + level.background() + "; -fx-border-color: " + level.accent() + ";");
         root.setBottom(footer);
+        return gameScene;
     }
 
     public ViewManager getViewManager() {
