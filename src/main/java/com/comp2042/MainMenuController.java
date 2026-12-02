@@ -28,6 +28,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
+/** Handles menu actions and assembles the components for each round. */
 public class MainMenuController {
 
     private static final int X_VALUE = 20;
@@ -56,6 +57,7 @@ public class MainMenuController {
         }
     }
 
+    /** Opens the classic difficulty and power-up settings. */
     public void handleSettings() {
         mainContent.setVisible(false);
         settingsContent.setManaged(true);
@@ -63,6 +65,7 @@ public class MainMenuController {
         difficultyChoice.requestFocus();
     }
 
+    /** Returns from a secondary panel to the main menu. */
     public void handleBack() {
         settingsContent.setVisible(false);
         settingsContent.setManaged(false);
@@ -71,6 +74,7 @@ public class MainMenuController {
         mainContent.setVisible(true);
     }
 
+    /** Exits the application. */
     public void handleQuit() {
         viewManager.getHighScores().flush();
         Platform.exit();
@@ -97,6 +101,7 @@ public class MainMenuController {
         scoreDifficultyChoice.setValue("Normal");
     }
 
+    /** Opens the local leaderboard and refreshes the visible entries. */
     public void handleHighScores() {
         mainContent.setVisible(false);
         settingsContent.setVisible(false);
@@ -109,6 +114,7 @@ public class MainMenuController {
         refreshHighScores();
     }
 
+    /** Loads leaderboard entries for the currently selected mode. */
     public void refreshHighScores() {
         if (scoreDifficultyChoice.getValue() == null) return;
         ScoreMode mode = new ScoreMode(scoreDifficultyChoice.getValue().charAt(0), scorePowerUpsChoice.isSelected(), X_VALUE, Y_VALUE);
@@ -121,6 +127,7 @@ public class MainMenuController {
 
     private ViewManager viewManager = Main.getViewManager();
 
+    /** Opens the campaign level chooser and starts the selected round. */
     @FXML
     public void handleLevels() {
         var chooser = new javafx.scene.control.ChoiceDialog<Level>(Level.ALL.get(0), Level.ALL);
@@ -133,6 +140,7 @@ public class MainMenuController {
         chooser.showAndWait().ifPresent(level -> startGame(level));
     }
 
+    /** Starts a classic round using the selected settings. */
     public void handleStart() { startGame(null); }
 
     private void startGame(Level level) {
@@ -243,14 +251,26 @@ public class MainMenuController {
         return gameScene;
     }
 
+    /**
+     * Returns the stage manager used by this controller.
+     * @return The application view manager
+     */
     public ViewManager getViewManager() {
         return viewManager;
     }
 
+    /**
+     * Returns the default classic board width.
+     * @return Number of columns
+     */
     public static int getxValue() {
         return X_VALUE;
     }
 
+    /**
+     * Returns the default classic board height.
+     * @return Number of rows
+     */
     public static int getyValue() {
         return Y_VALUE;
     }

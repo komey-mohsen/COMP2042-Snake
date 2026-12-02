@@ -8,6 +8,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/** Creates the main menu and owns the active game stage. */
 public class ViewManager {
 
     private Stage primaryStage = new Stage();
@@ -18,14 +19,20 @@ public class ViewManager {
 
     private Image snakeLogo = new Image("resources/views/res/SnakeLogoWhite.png");
 
+    /** Creates the stage manager using the default local leaderboard. */
     public ViewManager() {
         this(HighScoreStore.local());
     }
 
+    /**
+     * Creates the stage manager with a shared leaderboard.
+     * @param highScores score store for the menu and rounds
+     */
     ViewManager(HighScoreStore highScores) {
         this.highScores = java.util.Objects.requireNonNull(highScores);
     }
 
+    /** Loads the main menu from FXML and shows its stage. */
     public void initalizeMainMenu() {
         try {
             FXMLLoader loader = new FXMLLoader();
@@ -44,10 +51,15 @@ public class ViewManager {
         primaryStage.show();
     }
 
+    /**
+     * Accesses the main menu stage.
+     * @return stage that hosts the menu
+     */
     public Stage getPrimaryStage() {
         return primaryStage;
     }
 
+    /** Creates a fresh game stage ready for a round scene. */
     public void initGameStage() {
         gameStage = new Stage();
         gameStage.setTitle("Snake Game");
@@ -55,9 +67,17 @@ public class ViewManager {
         gameStage.setResizable(false);
     }
 
+    /**
+     * Accesses the current game stage.
+     * @return current game stage, or null before a round opens
+     */
     public Stage getGameStage() {
         return gameStage;
     }
 
+    /**
+     * Accesses the shared leaderboard.
+     * @return score store used by menus and rounds
+     */
     public HighScoreStore getHighScores() { return highScores; }
 }

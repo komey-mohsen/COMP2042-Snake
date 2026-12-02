@@ -2,6 +2,7 @@ package com.comp2042;
 
 import javafx.scene.paint.Color;
 
+/** Stores round rules, coin progress, and points for classic or campaign play. */
 public class Game {
     private Color color = Color.web("feffe4");
     private int width;
@@ -17,6 +18,10 @@ public class Game {
     private final ComboScoring combo;
     private Level level;
 
+    /**
+     * Creates a campaign round using the given level rules.
+     * @param level Campaign level to play
+     */
     public Game(Level level) {
         this(20, 20, false, 'N');
         this.level = java.util.Objects.requireNonNull(level);
@@ -24,13 +29,36 @@ public class Game {
         maxScore = level.target();
     }
 
+    /**
+     * Returns the campaign level for this round.
+     * @return The selected level, or null for classic play
+     */
     public Level getLevel() { return level; }
+    /**
+     * Returns progress measured in coins.
+     * @return Number of collected coins
+     */
     public int getCollected() { return score; }
 
+    /**
+     * Creates a classic round with the requested board and options.
+     * @param x Board columns
+     * @param y Board rows
+     * @param powerUp Whether power-ups are enabled
+     * @param difficulty Difficulty code
+     */
     public Game(int x, int y, boolean powerUp, char difficulty) {
         this(x, y, powerUp, difficulty, new ComboScoring());
     }
 
+    /**
+     * Creates a classic round with a supplied combo tracker.
+     * @param x board columns
+     * @param y board rows
+     * @param powerUp whether to enable power-ups
+     * @param difficulty uppercase E, N, or H
+     * @param combo clock and scoring state used for awards
+     */
     Game(int x, int y, boolean powerUp, char difficulty, ComboScoring combo) {
         int cells = BoardCells.validateGameSize(x, y);
         this.difficulty = difficulty;
@@ -58,27 +86,45 @@ public class Game {
         }
     }
 
+    /**
+     * Checks whether the round has reached its current coin target.
+     * @return Whether the round target has been met
+     */
     public boolean gameWon() {
         return score >= maxScore;
     }
 
+    /** Increments the collected coin count. */
     public void incScore() {
         score++;
     }
 
+    /**
+     * Adjusts the target after adding obstacles.
+     * @param num Number of cells occupied by the added obstacles
+     */
     public void decMaxScore(int num) {
         if (num < 0) throw new IllegalArgumentException("Obstacle count cannot be negative");
         this.maxScore = Math.max(0, maxScore - num);
     }
 
+    /**
+     * Returns the logical board width.
+     * @return Number of columns
+     */
     public int getWidth() {
         return width;
     }
 
+    /**
+     * Returns the logical board height.
+     * @return Number of rows
+     */
     public int getHeight() {
         return height;
     }
 
+    /** Clears progress and points and restores the initial target and combo state. */
     public void resetScore() {
         score = 0;
         scorePoints = 0;
@@ -86,40 +132,80 @@ public class Game {
         combo.reset();
     }
 
+    /**
+     * Returns the configured game colour.
+     * @return The JavaFX colour
+     */
     public Color getColor() {
         return color;
     }
 
+    /**
+     * Returns the default display scale.
+     * @return Pixels per cell
+     */
     public double getMultiplier() {
         return multiplier;
     }
 
+    /**
+     * Adds points to the round total.
+     * @param n Points to add
+     */
     public void addPoints(int n) {
         scorePoints += n;
     }
 
+    /**
+     * Returns the total awarded points for this round.
+     * @return Current points
+     */
     public int getScorePoints() {
         return scorePoints;
     }
 
-    /** Awards multiplied points without changing the number of occupied board cells. */
+    /**
+     * Adds a coin award after applying the current combo.
+     * @param basePoints Base coin value
+     * @return Points awarded after multiplying
+     */
     public int awardCoin(int basePoints) {
         int earned = combo.collect(basePoints);
         scorePoints = Math.addExact(scorePoints, earned);
         return earned;
     }
 
+    /**
+     * Provides access to the round combo state.
+     * @return The round scoring tracker
+     */
     public ComboScoring getCombo() { return combo; }
+    /**
+     * Builds a category key from the current classic round settings.
+     * @return Leaderboard category
+     */
     public ScoreMode getScoreMode() { return new ScoreMode(difficulty, powerUp, width, height); }
 
+    /**
+     * Checks whether power-up coins are enabled.
+     * @return Whether power-ups may spawn
+     */
     public boolean isPowerUp() {
         return powerUp;
     }
 
+    /**
+     * Returns the configured movement speed.
+     * @return Base movement ticks per second
+     */
     public double getSpeed() {
         return speed;
     }
 
+    /**
+     * Checks whether the round starts with wrapped movement.
+     * @return Whether the board edges wrap
+     */
     public boolean isNoBorder() {
         return noBorder;
     }

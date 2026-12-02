@@ -8,6 +8,7 @@ import java.util.Random;
 import java.util.Collections;
 import java.util.List;
 
+/** Places obstacles while keeping the remaining board traversable. */
 public class Obstacle {
     private Color color = Color.BLACK;
     private final ArrayList<Point> obstacles = new ArrayList<>();
@@ -15,17 +16,34 @@ public class Obstacle {
     private final int y;
     private final Random random;
 
+    /**
+     * Starts with an empty layout and a randomly seeded placement source.
+     * @param x board columns
+     * @param y board rows
+     */
     public Obstacle(int x, int y) {
        this(x, y, new Random());
     }
 
+    /**
+     * Starts with an empty layout using the supplied random source.
+     * @param x board columns
+     * @param y board rows
+     * @param random source for shuffling candidate cells
+     */
     Obstacle(int x, int y, Random random) {
        this.x = x;
        this.y = y;
        this.random = random;
     }
 
-    /** Places distinct in-bounds obstacles and returns the number actually added. */
+    /**
+     * Attempts to place obstacles while preserving accessible free cells.
+     * @param snek Snake to avoid
+     * @param coin Coin to keep accessible
+     * @param amount Number of obstacles requested
+     * @return Number of obstacles actually placed
+     */
     public int newObstacles(Snake snek, Coin coin, int amount) {
         if (amount < 0) throw new IllegalArgumentException("Obstacle amount cannot be negative");
         if (amount == 0 || obstacles.size() >= 50) return 0;
@@ -46,24 +64,42 @@ public class Obstacle {
         return added;
     }
 
+    /**
+     * Returns the obstacle drawing colour.
+     * @return Obstacle colour
+     */
     public Color getColor() {
         return color;
     }
 
+    /**
+     * Returns a copy of the current obstacle positions.
+     * @return Snapshot of occupied obstacle cells
+     */
     public ArrayList<Point> getObstacles() {
         ArrayList<Point> copy = new ArrayList<>();
         for (Point point : obstacles) copy.add(new Point(point));
         return copy;
     }
 
+    /**
+     * Checks membership without copying the obstacle list.
+     * @param position cell to check
+     * @return whether an obstacle occupies the cell
+     */
     boolean occupies(Point position) {
         return obstacles.contains(position);
     }
 
+    /**
+     * Counts current obstacles.
+     * @return number of blocked cells
+     */
     int count() {
         return obstacles.size();
     }
 
+    /** Clears all obstacles from the board. */
     public void reset() {
         obstacles.clear();
     }

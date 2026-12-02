@@ -4,7 +4,19 @@ import java.util.Objects;
 
 /** Per-round input and clock lifecycle, independent of JavaFX and other game windows. */
 public final class SessionControls implements AutoCloseable {
-    public enum State { READY, RUNNING, PAUSED, FINISHED, CLOSED }
+    /** Lifecycle states for one game window. */
+    public enum State {
+        /** Waiting for the first movement input. */
+        READY,
+        /** Movement and combo clocks are active. */
+        RUNNING,
+        /** Movement and combo timing are frozen until input resumes them. */
+        PAUSED,
+        /** The round ended and can be restarted. */
+        FINISHED,
+        /** The round was disposed and cannot be restarted. */
+        CLOSED
+    }
 
     private final Runnable startClock;
     private final Runnable stopClock;
@@ -13,12 +25,21 @@ public final class SessionControls implements AutoCloseable {
     private Direction previousDirection = Direction.LEFT;
     private boolean turnPending;
 
+    /**
+     * Creates a session in the ready state.
+     * @param startClock Callback that starts the round clock
+     * @param stopClock Callback that stops the round clock
+     */
     public SessionControls(Runnable startClock, Runnable stopClock) {
         this.startClock = Objects.requireNonNull(startClock);
         this.stopClock = Objects.requireNonNull(stopClock);
     }
 
-    /** Starts/resumes a live round and accepts at most one safe turn per movement tick. */
+    /**
+     * Queues at most one legal turn before the next tick and starts or resumes the clock when needed.
+     * @param requested Requested movement direction
+     * @return Whether the direction was accepted
+     */
     public boolean requestDirection(Direction requested) {
         if (requested == null || state == State.CLOSED || state == State.FINISHED) return false;
         if (state != State.RUNNING) {
@@ -69,7 +90,19 @@ public final class SessionControls implements AutoCloseable {
         }
     }
 
+    /**
+     * Returns the current round lifecycle state.
+     * @return The lifecycle state
+     */
     public State getState() { return state; }
+    /**
+     * Returns the direction queued for movement.
+     * @return The active movement direction
+     */
     public Direction getDirection() { return direction; }
+    /**
+     * Returns the direction used for the previous move.
+     * @return The previous direction
+     */
     public Direction getPreviousDirection() { return previousDirection; }
 }

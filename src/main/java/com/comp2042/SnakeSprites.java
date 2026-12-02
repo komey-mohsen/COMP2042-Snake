@@ -6,19 +6,45 @@ import java.util.List;
 
 /** Derives sprite orientation from one body snapshot, including neighbours across wrapped edges. */
 public final class SnakeSprites {
+    /** Visual forms for the head, segments, and tail. */
     public enum Kind {
-        HEAD("snakehead.png"), BODY("snakebody.png"), CORNER("snaketurnleft.png"), TAIL("snaketail.png");
+        /** Leading cell. */
+        HEAD("snakehead.png"),
+        /** Straight middle segment. */
+        BODY("snakebody.png"),
+        /** Turning middle segment. */
+        CORNER("snaketurnleft.png"),
+        /** Trailing cell. */
+        TAIL("snaketail.png");
         private final String file;
         Kind(String file) { this.file = file; }
+        /**
+         * Locates the corresponding bundled sprite.
+         * @return absolute resource path on the classpath
+         */
         public String resourcePath() { return "/resources/views/res/" + file; }
     }
 
-    /** Immutable drawing instruction; it does not expose mutable model points. */
+    /**
+     * An immutable drawing instruction for one segment.
+     * @param kind segment shape
+     * @param rotation clockwise angle in degrees
+     * @param x board column
+     * @param y board row
+     */
     public record Part(Kind kind, int rotation, int x, int y) { }
 
     private SnakeSprites() { }
 
-    /** Plans one linear pass over the tail-first body plus the head. */
+    /**
+     * Derives link directions from neighbouring cells, including wraparound.
+     * @param body body cells in tail-first order
+     * @param head head cell
+     * @param heading head rotation in degrees
+     * @param width board columns
+     * @param height board rows
+     * @return immutable drawing instructions with the head last
+     */
     public static List<Part> layout(List<Point> body, Point head, int heading, int width, int height) {
         List<Integer> links = new ArrayList<>(body.size());
         for (int index = 0; index < body.size(); index++) {
@@ -28,7 +54,15 @@ public final class SnakeSprites {
         return layout(body, head, heading, links);
     }
 
-    /** Uses recorded link directions on narrow boards where coordinates alone are ambiguous. */
+    /**
+     * Uses recorded link directions to disambiguate wrapped segments.
+     * @param body body cells in tail-first order
+     * @param head head cell
+     * @param heading head rotation in degrees
+     * @param links one rotation toward the head for each body cell
+     * @return immutable drawing instructions with the head last
+     * @throws IllegalArgumentException if the number of links differs from the number of body cells
+     */
     public static List<Part> layout(List<Point> body, Point head, int heading, List<Integer> links) {
         if (links.size() != body.size()) throw new IllegalArgumentException("Each body cell needs one direction");
         List<Part> parts = new ArrayList<>(body.size() + 1);

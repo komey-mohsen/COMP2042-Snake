@@ -1,72 +1,100 @@
-# COMP2042-Snake
+﻿# COMP2042 Snake
 
-A JavaFX desktop version of the classic Snake game, developed for the COMP2042 coursework project. Steer the snake, collect coins, and avoid collisions while exploring different difficulty levels and optional power-ups.
+[GitHub repository](https://github.com/komey-mohsen/COMP2042-Snake)
 
----
+This JavaFX project maintains and extends the [coursework starter](https://github.com/kooitt/CW2026). See the [class diagram](Design.pdf) for the main relationships and the [Javadoc index](Javadoc/index.html) for class and method contracts.
 
-## 🚀 Features
+## Compile, test, and run
 
-- **Main menu:** A dark gradient interface with Play, Settings, and Quit buttons.
-- **Difficulty settings:** Choose Easy, Normal, or Hard. Easy allows wrapping at the board edges, while Normal and Hard have walls; Hard also increases movement speed.
-- **Coins and power-ups:** Collect coins to earn points, with optional special coins that introduce effects such as border wrapping and obstacles.
-- **Restart and pause:** Pause a round or restart with a button or keyboard shortcut. Restart clears scores, obstacles, and active power-up effects.
-- **Simple Windows launcher:** Double-click `Run Game.cmd` to find Java automatically, build the project, and launch the game.
+Install JDK 25 and set `JAVA_HOME` to its installation directory. The Maven Wrapper downloads Maven and project dependencies on the first build.
 
----
+1. Clone the repository and open the root folder.
+2. On Windows, run `.\mvnw.cmd clean package`. On macOS or Linux, run `./mvnw clean package`.
+3. Run `java -jar target/snake-javafx.jar`. On Windows, `Run Game.cmd` also locates Java, builds the JAR, and starts the application.
 
-## 🛠️ Prerequisites
+The wrapper runs the JUnit suite during packaging. The nested `CW2026` checkout is separate from the application built by the root POM.
 
-Before you begin, ensure you have installed:
+If you opened this README from the submission folder, extract the project ZIP and open its copy of the README to follow the source and test links.
 
-- **Java Development Kit (JDK) 23 or newer.** The project uses JavaFX 25.0.1, so a Java 21 installation alone is insufficient. The launcher has been tested with JDK 25.
-- **Git**, if you want to clone the repository. Alternatively, download and extract the repository as a ZIP file.
-- **Windows with Windows PowerShell** for the double-click launcher.
+## Implemented and working properly
 
-**Build tool:** Maven 3.9.9 is downloaded automatically by the included Maven Wrapper; a separate Maven installation is unnecessary. Internet access is required on the first launch to download Maven and project dependencies.
+- **Classic and campaign play.** Use Play for the configured classic mode or Levels to select one of ten themed boards. Campaign levels increase the movement speed and coin target. Completing a level enables progression to the next one.
+- **Controls.** Use the arrow keys to steer and resume. Press P to pause, R or Tab to restart, and Escape to return to the menu. Settings control classic difficulty and optional power-ups.
+- **Combo scoring and local leaderboards.** Picking up coins within the combo window increases the multiplier. Pause freezes the window. Classic high scores are stored separately for each difficulty, power-up setting, and board size. Campaign rounds track coins toward the level target.
+- **Collision and spawning repairs.** Direction reversal is blocked consistently. Wrapped moves check their destination for collisions. Coins and obstacles use valid free cells, and obstacle placement preserves access to the board.
+- **Session and rendering repairs.** Leaving a round closes its timers, and restart restores the round rules. Board coordinates and sprite orientation are calculated separately from drawing, allowing the board to resize without changing game coordinates.
 
----
+## Implemented but not working properly
 
-## 📦 Installation
+No known failing feature was reproduced in the Windows verification runs described below. A storage failure may leave a score pending for a later write. The HUD reports that condition while gameplay continues.
 
-1. Clone the repository:
+## Features not implemented
 
-   ```bash
-   git clone https://github.com/komey-mohsen/COMP2042-Snake.git
-   ```
+The project stores leaderboard results locally and has no online leaderboard service. Levels can be selected directly and there is no persistent unlock system. This keeps play and assessment independent of accounts or a server.
 
-2. Open the project folder:
+## New Java classes
 
-   ```bash
-   cd COMP2042-Snake
-   ```
+All classes below are under `src/main/java/com/comp2042/`.
 
-3. Start the game on Windows by double-clicking **Run Game.cmd** in the project folder. You can also run it from PowerShell:
+| Class | Purpose |
+|---|---|
+| `BoardArtwork` | Draws coin and snake artwork on a JavaFX canvas. |
+| `BoardCells` | Supplies board-cell calculations used by placement and movement. |
+| `BoardLayout` | Converts cell coordinates to pixel bounds for the available viewport. |
+| `CoinType` | Selects and creates coin variants and defines their base scores. |
+| `ComboScoring` | Tracks a capped multiplier and a pause-aware collection window. |
+| `Direction` | Shares board movement, reversal checks, and sprite rotation. |
+| `GameKeys` | Maps JavaFX keys to movement and session actions. |
+| `HighScoreEntry` | Represents an individual recorded score and its metadata. |
+| `HighScoreStore` | Loads, ranks, and persists local scores with retries. |
+| `Launcher` | Provides a plain Java entry point for the packaged application. |
+| `Level` | Defines the campaign's targets, timing, and themes. |
+| `ScoreMode` | Identifies leaderboard categories. |
+| `SessionControls` | Manages ready, running, paused, finished, and closed states. |
+| `SnakeSprites` | Computes segment types and rotation from the snake's geometry. |
 
-   ```powershell
-   & ".\Run Game.cmd"
-   ```
+## Modified Java classes
 
-4. Select **Settings** to choose your difficulty and enable or disable power-ups, then select **Back** and **Play**. Press an arrow key to start moving.
+These classes are in the same package. The comparison uses the original coursework source in the initial history.
 
-The first launch may take longer while dependencies download. Keep the launcher window open while playing. If startup fails, it stays open so you can read the error message.
+| Class | Change and reason |
+|---|---|
+| `Game` | Separates coins collected from points earned and restores the correct target when restarting. |
+| `GameController` | Coordinates ticks, collisions, timed effects, round completion, and score recording. Delegates session state so clocks stop on pause or disposal. |
+| `GameView` | Delegates geometry and artwork, renders resized boards, and presents status, targets, combo timing, and save feedback. |
+| `Snake` | Uses explicit destination and body checks so wrapped and short-snake moves obey the same rules. |
+| `Obstacle` | Places obstacles in valid, reachable layouts to avoid uncollectable coins. |
+| `Coin` | Places a coin in a free cell and exposes the type and base value used by the round. |
+| `BlueCoin`, `GoldCoin`, `RainbowCoin`, `SilverCoin` | Supply each power-up variant through the shared coin model. |
+| `Main`, `ViewManager` | Share one leaderboard store and manage the JavaFX application and its stages. |
+| `MainMenuController` | Launches configured rounds, opens leaderboards and the level chooser, and wires the transitions between stages. |
 
-Use the launcher in the root project folder, which builds `src/main`. The separate `CW2026/` directory is not used by this launcher.
+## Design and unexpected problems
 
----
+- **Round lifetime.** Advancing a campaign level reuses the stage. A fullscreen listener on that stage used to retain and update the previous round. [MainMenuController](src/main/java/com/comp2042/MainMenuController.java) now removes the listener when the round closes or is replaced. [SessionControls](src/main/java/com/comp2042/SessionControls.java) owns state transitions and takes clock callbacks, so pause and disposal can be tested without a JavaFX window.
+- **Movement and placement.** [Direction](src/main/java/com/comp2042/Direction.java) supplies the same movement vector to [Snake](src/main/java/com/comp2042/Snake.java) and [BoardCells](src/main/java/com/comp2042/BoardCells.java). The snake checks the final wrapped destination. Obstacle membership queries avoid copying the obstacle list during movement, while callers that need coordinates still get a defensive copy.
+- **Coin identity and round completion.** [CoinType](src/main/java/com/comp2042/CoinType.java) gives spawning, scoring, effects, and rendering a common identity. [GameController](src/main/java/com/comp2042/GameController.java) applies an effect and awards points before checking completion. Wins and losses share the clock and HUD update path. A win skips spawning a new coin, which also handles the last free cell of a classic board.
+- **Rendering.** The canvas draws from a single body snapshot per frame. `BoardLayout` handles resizing, `SnakeSprites` handles orientation, and `BoardArtwork` handles drawing. These responsibilities can change independently.
+- **Score storage.** The leaderboard separates modes to keep comparisons fair. Pending records are retained on write failure, and round recording is guarded against duplicate saves.
+- **Packaged startup.** Running the shaded JAR directly through the JavaFX application class caused startup problems. The plain-Java `Launcher` provides the packaged entry point.
 
-## 🎮 Controls
+## Verification
 
-| Control | Action |
-| --- | --- |
-| Arrow keys | Start moving and steer; resume after pausing |
-| P | Pause the game |
-| Restart button, R, or Tab | Reset the round; press an arrow key to start again |
-| Escape | Return to the main menu |
+The game was verified on Windows with JDK 25 using `mvnw.cmd clean package`. All **102 JUnit tests** passed with zero failures, errors, or skips. Both desktop smoke checks passed. A second-computer test remains pending.
 
----
+| Scenario | Expected result | Where to verify |
+|---|---|---|
+| Reach a campaign target and restart | The round wins at the configured coin target. Restart restores the same target with zero progress. | [LevelTest](src/test/java/com/comp2042/LevelTest.java) |
+| Wrap at any edge with an obstacle at the destination | The round ends and the snake remains in its previous position. An empty wrapped destination remains playable. | [SnakeMovementTest](src/test/java/com/comp2042/SnakeMovementTest.java) |
+| Resolve each coin roll and spawn its variant | Only enabled variants appear. Coins report the expected type and base value and avoid the snake. | [CoinTypeTest](src/test/java/com/comp2042/CoinTypeTest.java) |
+| Advance to level 2 and toggle fullscreen | The game stage shows level 2 and only the active view receives the fullscreen change. | [GameUiSmokeCheck](src/test/java/com/comp2042/GameUiSmokeCheck.java) |
+| Collect the last coin or collide with a wall | The clock stops, the matching result is visible, and restart clears the result. A win spawns no extra coin. | [GameUiSmokeCheck](src/test/java/com/comp2042/GameUiSmokeCheck.java) |
+| Open the packaged application | The shaded JAR launches as its own process and stays running through startup. | [PackagedJarSmokeCheck](src/test/java/com/comp2042/PackagedJarSmokeCheck.java) |
 
-## 🔧 Troubleshooting
+Run the headless suite with `.\mvnw.cmd test` or `./mvnw test`. After packaging, run the desktop checks on Windows PowerShell from the project root:
 
-- **Java cannot be found:** Install JDK 23 or newer. The launcher checks `JAVA_HOME`, Java on `PATH`, and common installation folders. For a JDK installed elsewhere, set `JAVA_HOME` to its installation folder and try again.
-- **Downloads fail:** Check your internet connection and access to Maven Central, then rerun the launcher.
-- **Changes do not appear:** Close the game and run `Run Game.cmd` again to rebuild the latest source files.
+```powershell
+$gameClasspath = 'target/test-classes;target/snake-javafx.jar'
+java -cp $gameClasspath com.comp2042.GameUiSmokeCheck
+java -cp $gameClasspath com.comp2042.PackagedJarSmokeCheck
+```
