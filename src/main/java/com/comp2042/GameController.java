@@ -13,10 +13,10 @@ import java.util.Random;
 public class GameController {
     private Snake snek;
     private Coin coin;
-    private GameView gameView;
-    private Game game;
-    private Stage stage;
-    private Obstacle obstacle;
+    private final GameView gameView;
+    private final Game game;
+    private final Stage stage;
+    private final Obstacle obstacle;
 
     private final SessionControls controls;
     private final HighScoreStore highScores;
@@ -85,41 +85,27 @@ public class GameController {
 
     private void tick() {
         if (controls.getState() != SessionControls.State.RUNNING) return;
-        if (snek.getDead() || game.gameWon()) {
-            controls.finish();
-            recordRound();
-            return;
-        } else {
-
+        if (!snek.getDead() && !game.gameWon()) {
             boolean collected = snek.move(controls.getDirection(), coin.getPos());
             if (collected) {
                 powerCoin();
                 game.incScore();
-                if (game.gameWon()) {
-                    controls.finish();
-                    recordRound();
-                    gameView.showSessionState(controls.getState());
-                    coin = null;
-                    gameView.gameWon();
-                    refreshHud();
-                    gameView.drawGrid(coin, snek, obstacle);
-                    return;
-                }
-                newCoin();
+                if (!game.gameWon()) newCoin();
             }
-
             controls.tickCompleted();
-            if (snek.getDead()) { controls.finish(); recordRound(); }
-            gameView.showSessionState(controls.getState());
-
-            if (!snek.getDead() || snek.hitSelf()) {
-                gameView.drawGrid(coin, snek, obstacle);
-            }
-
-            gameView.gameWon();
-            gameView.gameOver(snek);
-            refreshHud();
         }
+
+        if (game.gameWon()) coin = null;
+        if (snek.getDead() || game.gameWon()) {
+            controls.finish();
+            recordRound();
+        }
+        if (!snek.getDead() || snek.hitSelf()) {
+            gameView.drawGrid(coin, snek, obstacle);
+        }
+        gameView.gameWon();
+        gameView.gameOver(snek);
+        refreshHud();
     }
 
     public void handle(KeyEvent event) {
@@ -177,7 +163,6 @@ public class GameController {
         gameView.gameOver(snek);
         refreshHud();
         gameView.updateEffects(null, obstacle);
-        gameView.showSessionState(controls.getState());
 
         gameView.drawGrid(coin, snek, obstacle);
     }

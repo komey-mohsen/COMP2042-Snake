@@ -161,6 +161,13 @@ public class GameUiSmokeCheck {
             check(clock.getStatus() == Animation.Status.STOPPED, "Won game resumed from input");
             controller.restart();
             check(!game.gameWon() && game.getScorePoints() == 0 && !view.gameWonLabel.isVisible(), "Won game did not restart cleanly");
+            key(scene, KeyCode.UP);
+            tick(controller);
+            check(view.gameOverLabel.isVisible() && !view.gameWonLabel.isVisible(), "Collision did not show the loss outcome");
+            check(clock.getStatus() == Animation.Status.STOPPED, "Collision did not stop the movement clock");
+            check(!view.statusLabel.isVisible(), "The ready/pause overlay covered a completed round");
+            controller.restart();
+            check(!view.gameOverLabel.isVisible() && view.statusLabel.isVisible(), "Restart did not clear the loss outcome");
         } finally { controller.close(); }
     }
 
