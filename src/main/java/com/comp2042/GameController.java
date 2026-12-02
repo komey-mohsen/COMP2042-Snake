@@ -60,6 +60,7 @@ public class GameController {
     }
 
     private void loadBest() {
+        if (game.getLevel() != null) return;
         var snapshot = highScores.snapshot(game.getScoreMode());
         bestAtStart = snapshot.entries().isEmpty() ? 0 : snapshot.entries().get(0).points();
         gameView.updateBestScore(bestAtStart, false);
@@ -74,6 +75,7 @@ public class GameController {
 
     /** Saves once per round; storage failures stay pending in the shared store and never end gameplay. */
     private void recordRound() {
+        if (game.getLevel() != null) return;
         if (roundRecorded || game.getScorePoints() == 0) return;
         boolean saved = highScores.record(game.getScoreMode(), game.getScorePoints(), game.getCombo().bestMultiplier());
         roundRecorded = true;
