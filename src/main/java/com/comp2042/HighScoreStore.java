@@ -31,10 +31,20 @@ public final class HighScoreStore {
     private List<HighScoreEntry> cached = List.of();
     private boolean available = true;
 
+    /**
+     * Reports a mode leaderboard and the state of persistence.
+     * @param entries Ranked leaderboard entries
+     * @param pending Whether changes await a write
+     * @param storageAvailable Whether storage is accessible
+     */
     public record Snapshot(List<HighScoreEntry> entries, boolean pending, boolean storageAvailable) {
         public Snapshot { entries = List.copyOf(entries); }
     }
 
+    /**
+     * Uses the supplied file for leaderboard persistence.
+     * @param file Leaderboard file path
+     */
     public HighScoreStore(Path file) { this(file, Clock.systemUTC()); }
 
     HighScoreStore(Path file, Clock clock) {
@@ -42,11 +52,21 @@ public final class HighScoreStore {
         this.clock = clock;
     }
 
+    /**
+     * Opens a store using the configured local score location.
+     * @return Local leaderboard store
+     */
     public static HighScoreStore local() {
         return new HighScoreStore(Path.of(System.getProperty("user.home"), ".comp2042-snake", "high-scores.properties"));
     }
 
-    /** Zero-point rounds are omitted; failed writes remain visible in memory for a later retry. */
+    /**
+     * Queues a round result and attempts to persist it.
+     * @param mode Leaderboard category
+     * @param points Final round points
+     * @param bestCombo Highest achieved multiplier
+     * @return Whether pending records were persisted
+     */
     public synchronized boolean record(ScoreMode mode, int points, int bestCombo) {
         if (points == 0) return true;
         HighScoreEntry entry = new HighScoreEntry(UUID.randomUUID(), mode, points, bestCombo, clock.instant());
@@ -54,6 +74,11 @@ public final class HighScoreStore {
         return flush();
     }
 
+    /**
+     * Reads ranked entries and includes pending results in the displayed data.
+     * @param mode Leaderboard category
+     * @return Entries and persistence status for the requested mode
+     */
     public synchronized Snapshot snapshot(ScoreMode mode) {
         try { cached = read(); available = true; }
         catch (IOException | SecurityException error) { available = false; }
@@ -61,7 +86,10 @@ public final class HighScoreStore {
                 !pending.isEmpty(), available);
     }
 
-    /** Re-reads under a file lock so other game instances' saved rounds are preserved. */
+    /**
+     * Retries recording pending results.
+     * @return Whether the pending queue was successfully written
+     */
     public synchronized boolean flush() {
         if (pending.isEmpty()) return true;
         try {

@@ -23,7 +23,11 @@ public final class SessionControls implements AutoCloseable {
         this.stopClock = Objects.requireNonNull(stopClock);
     }
 
-    /** Starts/resumes a live round and accepts at most one safe turn per movement tick. */
+    /**
+     * Queues at most one legal turn before the next tick and starts or resumes the clock when needed.
+     * @param requested Requested movement direction
+     * @return Whether the direction was accepted
+     */
     public boolean requestDirection(Direction requested) {
         if (requested == null || state == State.CLOSED || state == State.FINISHED) return false;
         if (state != State.RUNNING) {

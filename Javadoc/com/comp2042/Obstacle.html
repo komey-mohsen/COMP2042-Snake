@@ -120,20 +120,26 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.paint.Color</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getColor()" class="member-name-link">getColor</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the obstacle drawing colour.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html" title="class or interface in java.util" class="external-link">ArrayList</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getObstacles()" class="member-name-link">getObstacles</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns a copy of the current obstacle positions.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#newObstacles(com.comp2042.Snake,com.comp2042.Coin,int)" class="member-name-link">newObstacles</a><wbr>(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
  <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin,
  int&nbsp;amount)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Places distinct in-bounds obstacles and returns the number actually added.</div>
+<div class="block">Attempts to place obstacles while preserving accessible free cells.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reset()" class="member-name-link">reset</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Clears all obstacles from the board.</div>
+</div>
 </div>
 </div>
 </div>
@@ -185,7 +191,15 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">newObstacles</span><wbr><span class="parameters">(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
  <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin,
  int&nbsp;amount)</span></div>
-<div class="block">Places distinct in-bounds obstacles and returns the number actually added.</div>
+<div class="block">Attempts to place obstacles while preserving accessible free cells.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>snek</code> - Snake to avoid</dd>
+<dd><code>coin</code> - Coin to keep accessible</dd>
+<dd><code>amount</code> - Number of obstacles requested</dd>
+<dt>Returns:</dt>
+<dd>Number of obstacles actually placed</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -194,6 +208,11 @@ loadScripts(document, 'script');</script>
 <h3>getColor</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.paint.Color</span>&nbsp;<span class="element-name">getColor</span>()</div>
+<div class="block">Returns the obstacle drawing colour.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Obstacle colour</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -202,6 +221,11 @@ loadScripts(document, 'script');</script>
 <h3>getObstacles</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayList.html" title="class or interface in java.util" class="external-link">ArrayList</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&gt;</span>&nbsp;<span class="element-name">getObstacles</span>()</div>
+<div class="block">Returns a copy of the current obstacle positions.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Snapshot of occupied obstacle cells</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -210,6 +234,7 @@ loadScripts(document, 'script');</script>
 <h3>reset</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">reset</span>()</div>
+<div class="block">Clears all obstacles from the board.</div>
 </div>
 </section>
 </li>

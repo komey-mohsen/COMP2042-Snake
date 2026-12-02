@@ -2,7 +2,12 @@ package com.comp2042;
 
 import java.awt.Point;
 
-/** A single cell scale shared by snake sprites, coins, obstacles and board coordinates. */
+/**
+ * Describes a logical board and its display scale.
+ * @param columns Number of columns
+ * @param rows Number of rows
+ * @param cellSize Side length of a cell in pixels
+ */
 public record BoardLayout(int columns, int rows, double cellSize) {
     public BoardLayout {
         if (columns <= 0 || rows <= 0 || !Double.isFinite(cellSize) || cellSize <= 0) {
@@ -10,7 +15,12 @@ public record BoardLayout(int columns, int rows, double cellSize) {
         }
     }
 
-    /** Fits the board into the actual play area, which excludes the controls below it. */
+    /**
+     * Fits square cells into the available viewport.
+     * @param availableWidth Available width in pixels
+     * @param availableHeight Available height in pixels
+     * @return Board layout at the fitted scale
+     */
     public BoardLayout fitted(double availableWidth, double availableHeight) {
         if (!Double.isFinite(availableWidth) || !Double.isFinite(availableHeight)
                 || availableWidth <= 0 || availableHeight <= 0) {
@@ -19,13 +29,31 @@ public record BoardLayout(int columns, int rows, double cellSize) {
         return new BoardLayout(columns, rows, Math.min(availableWidth / columns, availableHeight / rows));
     }
 
+    /**
+     * Returns the displayed board width.
+     * @return Width in pixels
+     */
     public double width() { return columns * cellSize; }
+    /**
+     * Returns the displayed board height.
+     * @return Height in pixels
+     */
     public double height() { return rows * cellSize; }
 
-    /** Returns the same cell bounds for all kinds of board object. */
+    /**
+     * Maps a board coordinate to canvas bounds.
+     * @param position Logical cell coordinate
+     * @return Pixel bounds for the given cell
+     */
     public Cell bounds(Point position) {
         return new Cell(position.x * cellSize, position.y * cellSize, cellSize);
     }
 
+    /**
+     * Describes the square occupied by a board cell.
+     * @param x Left pixel coordinate
+     * @param y Top pixel coordinate
+     * @param size Side length in pixels
+     */
     public record Cell(double x, double y, double size) { }
 }

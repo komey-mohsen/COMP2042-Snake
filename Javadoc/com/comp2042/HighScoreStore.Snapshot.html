@@ -85,6 +85,12 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <dl class="notes">
+<dt>Record Components:</dt>
+<dd><code><span id="param-entries">entries</span></code> - Ranked leaderboard entries</dd>
+<dd><code><span id="param-pending">pending</span></code> - Whether changes await a write</dd>
+<dd><code><span id="param-storageAvailable">storageAvailable</span></code> - Whether storage is accessible</dd>
+</dl>
+<dl class="notes">
 <dt>Enclosing class:</dt>
 <dd><code><a href="HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a></code></dd>
 </dl>
@@ -92,6 +98,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">HighScoreStore.Snapshot</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="HighScoreEntry.html" title="class in com.comp2042">HighScoreEntry</a>&gt;&nbsp;entries, boolean&nbsp;pending, boolean&nbsp;storageAvailable)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
+<div class="block">Reports a mode leaderboard and the state of persistence.</div>
 </div>
 </section>
 <section class="summary">
@@ -127,7 +134,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="HighScoreEntry.html" title="class in com.comp2042">HighScoreEntry</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#entries()" class="member-name-link">entries</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>entries</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-entries"><code>entries</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
@@ -142,12 +149,12 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pending()" class="member-name-link">pending</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>pending</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-pending"><code>pending</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#storageAvailable()" class="member-name-link">storageAvailable</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>storageAvailable</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-storageAvailable"><code>storageAvailable</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
@@ -181,9 +188,9 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates an instance of a <code>Snapshot</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>entries</code> - the value for the <code>entries</code> record component</dd>
-<dd><code>pending</code> - the value for the <code>pending</code> record component</dd>
-<dd><code>storageAvailable</code> - the value for the <code>storageAvailable</code> record component</dd>
+<dd><code>entries</code> - the value for the <a href="#param-entries"><code>entries</code></a> record component</dd>
+<dd><code>pending</code> - the value for the <a href="#param-pending"><code>pending</code></a> record component</dd>
+<dd><code>storageAvailable</code> - the value for the <a href="#param-storageAvailable"><code>storageAvailable</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -248,10 +255,10 @@ loadScripts(document, 'script');</script>
 <h3>entries</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="HighScoreEntry.html" title="class in com.comp2042">HighScoreEntry</a>&gt;</span>&nbsp;<span class="element-name">entries</span>()</div>
-<div class="block">Returns the value of the <code>entries</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-entries"><code>entries</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>entries</code> record component</dd>
+<dd>the value of the <a href="#param-entries"><code>entries</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -261,10 +268,10 @@ loadScripts(document, 'script');</script>
 <h3>pending</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">pending</span>()</div>
-<div class="block">Returns the value of the <code>pending</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-pending"><code>pending</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>pending</code> record component</dd>
+<dd>the value of the <a href="#param-pending"><code>pending</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -274,10 +281,10 @@ loadScripts(document, 'script');</script>
 <h3>storageAvailable</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">storageAvailable</span>()</div>
-<div class="block">Returns the value of the <code>storageAvailable</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-storageAvailable"><code>storageAvailable</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>storageAvailable</code> record component</dd>
+<dd>the value of the <a href="#param-storageAvailable"><code>storageAvailable</code></a> record component</dd>
 </dl>
 </div>
 </section>

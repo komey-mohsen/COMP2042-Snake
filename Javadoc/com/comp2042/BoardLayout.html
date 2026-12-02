@@ -88,11 +88,17 @@ loadScripts(document, 'script');</script>
 </div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>Record Components:</dt>
+<dd><code><span id="param-columns">columns</span></code> - Number of columns</dd>
+<dd><code><span id="param-rows">rows</span></code> - Number of rows</dd>
+<dd><code><span id="param-cellSize">cellSize</span></code> - Side length of a cell in pixels</dd>
+</dl>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">BoardLayout</span>(int&nbsp;columns, int&nbsp;rows, double&nbsp;cellSize)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
-<div class="block">A single cell scale shared by snake sprites, coins, obstacles and board coordinates.</div>
+<div class="block">Describes a logical board and its display scale.</div>
 </div>
 </section>
 <section class="summary">
@@ -108,7 +114,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final record&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="BoardLayout.Cell.html" class="type-name-link" title="class in com.comp2042">BoardLayout.Cell</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Describes the square occupied by a board cell.</div>
+</div>
 </div>
 </section>
 </li>
@@ -143,17 +151,17 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BoardLayout.Cell.html" title="class in com.comp2042">BoardLayout.Cell</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#bounds(java.awt.Point)" class="member-name-link">bounds</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;position)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the same cell bounds for all kinds of board object.</div>
+<div class="block">Maps a board coordinate to canvas bounds.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#cellSize()" class="member-name-link">cellSize</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>cellSize</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-cellSize"><code>cellSize</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#columns()" class="member-name-link">columns</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>columns</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-columns"><code>columns</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
@@ -164,7 +172,7 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#fitted(double,double)" class="member-name-link">fitted</a><wbr>(double&nbsp;availableWidth,
  double&nbsp;availableHeight)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Fits the board into the actual play area, which excludes the controls below it.</div>
+<div class="block">Fits square cells into the available viewport.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
@@ -173,11 +181,13 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#height()" class="member-name-link">height</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the displayed board height.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rows()" class="member-name-link">rows</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>rows</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-rows"><code>rows</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
@@ -186,7 +196,9 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#width()" class="member-name-link">width</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the displayed board width.</div>
+</div>
 </div>
 </div>
 </div>
@@ -214,9 +226,9 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates an instance of a <code>BoardLayout</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>columns</code> - the value for the <code>columns</code> record component</dd>
-<dd><code>rows</code> - the value for the <code>rows</code> record component</dd>
-<dd><code>cellSize</code> - the value for the <code>cellSize</code> record component</dd>
+<dd><code>columns</code> - the value for the <a href="#param-columns"><code>columns</code></a> record component</dd>
+<dd><code>rows</code> - the value for the <a href="#param-rows"><code>rows</code></a> record component</dd>
+<dd><code>cellSize</code> - the value for the <a href="#param-cellSize"><code>cellSize</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -235,7 +247,14 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BoardLayout.html" title="class in com.comp2042">BoardLayout</a></span>&nbsp;<span class="element-name">fitted</span><wbr><span class="parameters">(double&nbsp;availableWidth,
  double&nbsp;availableHeight)</span></div>
-<div class="block">Fits the board into the actual play area, which excludes the controls below it.</div>
+<div class="block">Fits square cells into the available viewport.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>availableWidth</code> - Available width in pixels</dd>
+<dd><code>availableHeight</code> - Available height in pixels</dd>
+<dt>Returns:</dt>
+<dd>Board layout at the fitted scale</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -244,6 +263,11 @@ loadScripts(document, 'script');</script>
 <h3>width</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">width</span>()</div>
+<div class="block">Returns the displayed board width.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Width in pixels</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -252,6 +276,11 @@ loadScripts(document, 'script');</script>
 <h3>height</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">height</span>()</div>
+<div class="block">Returns the displayed board height.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Height in pixels</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -260,7 +289,13 @@ loadScripts(document, 'script');</script>
 <h3>bounds</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="BoardLayout.Cell.html" title="class in com.comp2042">BoardLayout.Cell</a></span>&nbsp;<span class="element-name">bounds</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;position)</span></div>
-<div class="block">Returns the same cell bounds for all kinds of board object.</div>
+<div class="block">Maps a board coordinate to canvas bounds.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>position</code> - Logical cell coordinate</dd>
+<dt>Returns:</dt>
+<dd>Pixel bounds for the given cell</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -316,10 +351,10 @@ loadScripts(document, 'script');</script>
 <h3>columns</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">columns</span>()</div>
-<div class="block">Returns the value of the <code>columns</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-columns"><code>columns</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>columns</code> record component</dd>
+<dd>the value of the <a href="#param-columns"><code>columns</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -329,10 +364,10 @@ loadScripts(document, 'script');</script>
 <h3>rows</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">rows</span>()</div>
-<div class="block">Returns the value of the <code>rows</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-rows"><code>rows</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>rows</code> record component</dd>
+<dd>the value of the <a href="#param-rows"><code>rows</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -342,10 +377,10 @@ loadScripts(document, 'script');</script>
 <h3>cellSize</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">cellSize</span>()</div>
-<div class="block">Returns the value of the <code>cellSize</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-cellSize"><code>cellSize</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>cellSize</code> record component</dd>
+<dd>the value of the <a href="#param-cellSize"><code>cellSize</code></a> record component</dd>
 </dl>
 </div>
 </section>

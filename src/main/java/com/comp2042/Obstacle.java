@@ -26,7 +26,13 @@ public class Obstacle {
        this.random = random;
     }
 
-    /** Places distinct in-bounds obstacles and returns the number actually added. */
+    /**
+     * Attempts to place obstacles while preserving accessible free cells.
+     * @param snek Snake to avoid
+     * @param coin Coin to keep accessible
+     * @param amount Number of obstacles requested
+     * @return Number of obstacles actually placed
+     */
     public int newObstacles(Snake snek, Coin coin, int amount) {
         if (amount < 0) throw new IllegalArgumentException("Obstacle amount cannot be negative");
         if (amount == 0 || obstacles.size() >= 50) return 0;
@@ -47,16 +53,25 @@ public class Obstacle {
         return added;
     }
 
+    /**
+     * Returns the obstacle drawing colour.
+     * @return Obstacle colour
+     */
     public Color getColor() {
         return color;
     }
 
+    /**
+     * Returns a copy of the current obstacle positions.
+     * @return Snapshot of occupied obstacle cells
+     */
     public ArrayList<Point> getObstacles() {
         ArrayList<Point> copy = new ArrayList<>();
         for (Point point : obstacles) copy.add(new Point(point));
         return copy;
     }
 
+    /** Clears all obstacles from the board. */
     public void reset() {
         obstacles.clear();
     }

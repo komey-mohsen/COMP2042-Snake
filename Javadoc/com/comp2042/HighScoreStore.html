@@ -107,7 +107,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final record&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="HighScoreStore.Snapshot.html" class="type-name-link" title="class in com.comp2042">HighScoreStore.Snapshot</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Reports a mode leaderboard and the state of persistence.</div>
+</div>
 </div>
 </section>
 </li>
@@ -135,7 +137,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.nio.file.Path)" class="member-name-link">HighScoreStore</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Uses the supplied file for leaderboard persistence.</div>
+</div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.nio.file.Path,java.time.Clock)" class="member-name-link">HighScoreStore</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Clock.html" title="class or interface in java.time" class="external-link">Clock</a>&nbsp;clock)</code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
@@ -156,21 +160,25 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#flush()" class="member-name-link">flush</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Re-reads under a file lock so other game instances' saved rounds are preserved.</div>
+<div class="block">Retries recording pending results.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#local()" class="member-name-link">local</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Opens a store using the configured local score location.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#record(com.comp2042.ScoreMode,int,int)" class="member-name-link">record</a><wbr>(<a href="ScoreMode.html" title="class in com.comp2042">ScoreMode</a>&nbsp;mode,
  int&nbsp;points,
  int&nbsp;bestCombo)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Zero-point rounds are omitted; failed writes remain visible in memory for a later retry.</div>
+<div class="block">Queues a round result and attempts to persist it.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="HighScoreStore.Snapshot.html" title="class in com.comp2042">HighScoreStore.Snapshot</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#snapshot(com.comp2042.ScoreMode)" class="member-name-link">snapshot</a><wbr>(<a href="ScoreMode.html" title="class in com.comp2042">ScoreMode</a>&nbsp;mode)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Reads ranked entries and includes pending results in the displayed data.</div>
+</div>
 </div>
 </div>
 </div>
@@ -217,6 +225,11 @@ loadScripts(document, 'script');</script>
 <h3>HighScoreStore</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">HighScoreStore</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file)</span></div>
+<div class="block">Uses the supplied file for leaderboard persistence.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>file</code> - Leaderboard file path</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -242,6 +255,11 @@ loadScripts(document, 'script');</script>
 <h3>local</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a></span>&nbsp;<span class="element-name">local</span>()</div>
+<div class="block">Opens a store using the configured local score location.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Local leaderboard store</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -252,7 +270,15 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">record</span><wbr><span class="parameters">(<a href="ScoreMode.html" title="class in com.comp2042">ScoreMode</a>&nbsp;mode,
  int&nbsp;points,
  int&nbsp;bestCombo)</span></div>
-<div class="block">Zero-point rounds are omitted; failed writes remain visible in memory for a later retry.</div>
+<div class="block">Queues a round result and attempts to persist it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>mode</code> - Leaderboard category</dd>
+<dd><code>points</code> - Final round points</dd>
+<dd><code>bestCombo</code> - Highest achieved multiplier</dd>
+<dt>Returns:</dt>
+<dd>Whether pending records were persisted</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -261,6 +287,13 @@ loadScripts(document, 'script');</script>
 <h3>snapshot</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="HighScoreStore.Snapshot.html" title="class in com.comp2042">HighScoreStore.Snapshot</a></span>&nbsp;<span class="element-name">snapshot</span><wbr><span class="parameters">(<a href="ScoreMode.html" title="class in com.comp2042">ScoreMode</a>&nbsp;mode)</span></div>
+<div class="block">Reads ranked entries and includes pending results in the displayed data.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>mode</code> - Leaderboard category</dd>
+<dt>Returns:</dt>
+<dd>Entries and persistence status for the requested mode</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -269,7 +302,11 @@ loadScripts(document, 'script');</script>
 <h3>flush</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">flush</span>()</div>
-<div class="block">Re-reads under a file lock so other game instances' saved rounds are preserved.</div>
+<div class="block">Retries recording pending results.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Whether the pending queue was successfully written</dd>
+</dl>
 </div>
 </section>
 </li>

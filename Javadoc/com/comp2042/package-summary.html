@@ -77,10 +77,12 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab4"><a href="BoardLayout.html" title="class in com.comp2042">BoardLayout</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab4">
-<div class="block">A single cell scale shared by snake sprites, coins, obstacles and board coordinates.</div>
+<div class="block">Describes a logical board and its display scale.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab4"><a href="BoardLayout.Cell.html" title="class in com.comp2042">BoardLayout.Cell</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab4">&nbsp;</div>
+<div class="col-last even-row-color class-summary class-summary-tab4">
+<div class="block">Describes the square occupied by a board cell.</div>
+</div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Coin.html" title="class in com.comp2042">Coin</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Represents a collectible and supplies the shared coin creation and placement logic.</div>
@@ -119,21 +121,23 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab4"><a href="HighScoreEntry.html" title="class in com.comp2042">HighScoreEntry</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab4">
-<div class="block">One completed or deliberately ended round; the ID prevents duplicate writes on retry.</div>
+<div class="block">Stores the result of a recorded round.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Local top-ten storage with atomic replacement, cross-process locking and retryable pending scores.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab4"><a href="HighScoreStore.Snapshot.html" title="class in com.comp2042">HighScoreStore.Snapshot</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab4">&nbsp;</div>
+<div class="col-last even-row-color class-summary class-summary-tab4">
+<div class="block">Reports a mode leaderboard and the state of persistence.</div>
+</div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Launcher.html" title="class in com.comp2042">Launcher</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Plain Java entry point for the shaded JAR; the existing JavaFX application remains Main.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab4"><a href="Level.html" title="class in com.comp2042">Level</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab4">
-<div class="block">Fixed campaign rules; collecting coins, rather than filling the board, wins a level.</div>
+<div class="block">Defines one campaign level's target, timing, and board colours.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Main.html" title="class in com.comp2042">Main</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
@@ -153,7 +157,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab4"><a href="ScoreMode.html" title="class in com.comp2042">ScoreMode</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab4">
-<div class="block">Separates scores for different difficulties, power-up rules and board sizes.</div>
+<div class="block">Identifies a leaderboard category by its round settings.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="SessionControls.html" title="class in com.comp2042">SessionControls</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">

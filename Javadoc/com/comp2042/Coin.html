@@ -104,7 +104,9 @@ loadScripts(document, 'script');</script>
  int&nbsp;y,
  <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
  <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Places a basic coin on a free board cell.</div>
+</div>
 </div>
 </section>
 </li>
@@ -121,17 +123,23 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.image.Image</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getImage()" class="member-name-link">getImage</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Loads the image associated with this coin on demand.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPoints()" class="member-name-link">getPoints</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the base points awarded for collecting this coin.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPos()" class="member-name-link">getPos</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the board position of the coin.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#imagePath()" class="member-name-link">imagePath</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Supplies the sprite only when the view first requests it.</div>
+<div class="block">Selects the image resource for this coin variant.</div>
 </div>
 </div>
 </div>
@@ -158,6 +166,14 @@ loadScripts(document, 'script');</script>
  int&nbsp;y,
  <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
  <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle)</span></div>
+<div class="block">Places a basic coin on a free board cell.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>x</code> - Board columns</dd>
+<dd><code>y</code> - Board rows</dd>
+<dd><code>snek</code> - Snake occupying board cells</dd>
+<dd><code>obstacle</code> - Current obstacle layout</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -174,6 +190,11 @@ loadScripts(document, 'script');</script>
 <h3>getPos</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a></span>&nbsp;<span class="element-name">getPos</span>()</div>
+<div class="block">Returns the board position of the coin.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Coin position</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -182,6 +203,11 @@ loadScripts(document, 'script');</script>
 <h3>getPoints</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getPoints</span>()</div>
+<div class="block">Returns the base points awarded for collecting this coin.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Coin value before combo scoring</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -190,6 +216,11 @@ loadScripts(document, 'script');</script>
 <h3>getImage</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.image.Image</span>&nbsp;<span class="element-name">getImage</span>()</div>
+<div class="block">Loads the image associated with this coin on demand.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Coin image</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -198,7 +229,11 @@ loadScripts(document, 'script');</script>
 <h3>imagePath</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">imagePath</span>()</div>
-<div class="block">Supplies the sprite only when the view first requests it.</div>
+<div class="block">Selects the image resource for this coin variant.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>Classpath resource path</dd>
+</dl>
 </div>
 </section>
 </li>

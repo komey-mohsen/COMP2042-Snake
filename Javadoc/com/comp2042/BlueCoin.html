@@ -117,11 +117,13 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPoints()" class="member-name-link">getPoints</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the base points awarded for collecting this coin.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#imagePath()" class="member-name-link">imagePath</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Supplies the sprite only when the view first requests it.</div>
+<div class="block">Selects the image resource for this coin variant.</div>
 </div>
 </div>
 </div>
@@ -167,9 +169,13 @@ loadScripts(document, 'script');</script>
 <h3>getPoints</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getPoints</span>()</div>
+<div class="block"><span class="description-from-type-label">Description copied from class:&nbsp;<code><a href="Coin.html#getPoints()">Coin</a></code></span></div>
+<div class="block">Returns the base points awarded for collecting this coin.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="Coin.html#getPoints()">getPoints</a></code>&nbsp;in class&nbsp;<code><a href="Coin.html" title="class in com.comp2042">Coin</a></code></dd>
+<dt>Returns:</dt>
+<dd>Coin value before combo scoring</dd>
 </dl>
 </div>
 </section>
@@ -180,10 +186,12 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">imagePath</span>()</div>
 <div class="block"><span class="description-from-type-label">Description copied from class:&nbsp;<code><a href="Coin.html#imagePath()">Coin</a></code></span></div>
-<div class="block">Supplies the sprite only when the view first requests it.</div>
+<div class="block">Selects the image resource for this coin variant.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="Coin.html#imagePath()">imagePath</a></code>&nbsp;in class&nbsp;<code><a href="Coin.html" title="class in com.comp2042">Coin</a></code></dd>
+<dt>Returns:</dt>
+<dd>Classpath resource path</dd>
 </dl>
 </div>
 </section>

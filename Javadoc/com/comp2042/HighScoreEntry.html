@@ -85,11 +85,19 @@ loadScripts(document, 'script');</script>
 </div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>Record Components:</dt>
+<dd><code><span id="param-id">id</span></code> - Unique record identifier</dd>
+<dd><code><span id="param-mode">mode</span></code> - Leaderboard category</dd>
+<dd><code><span id="param-points">points</span></code> - Final point total</dd>
+<dd><code><span id="param-bestCombo">bestCombo</span></code> - Best combo multiplier</dd>
+<dd><code><span id="param-recordedAt">recordedAt</span></code> - Time the round was recorded</dd>
+</dl>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">HighScoreEntry</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;id, <a href="ScoreMode.html" title="class in com.comp2042">ScoreMode</a>&nbsp;mode, int&nbsp;points, int&nbsp;bestCombo, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a>&nbsp;recordedAt)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
-<div class="block">One completed or deliberately ended round; the ID prevents duplicate writes on retry.</div>
+<div class="block">Stores the result of a recorded round.</div>
 </div>
 </section>
 <section class="summary">
@@ -127,7 +135,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#bestCombo()" class="member-name-link">bestCombo</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>bestCombo</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-bestCombo"><code>bestCombo</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
@@ -142,22 +150,22 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#id()" class="member-name-link">id</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>id</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-id"><code>id</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ScoreMode.html" title="class in com.comp2042">ScoreMode</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#mode()" class="member-name-link">mode</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>mode</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-mode"><code>mode</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#points()" class="member-name-link">points</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>points</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-points"><code>points</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#recordedAt()" class="member-name-link">recordedAt</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>recordedAt</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-recordedAt"><code>recordedAt</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
@@ -193,11 +201,11 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates an instance of a <code>HighScoreEntry</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>id</code> - the value for the <code>id</code> record component</dd>
-<dd><code>mode</code> - the value for the <code>mode</code> record component</dd>
-<dd><code>points</code> - the value for the <code>points</code> record component</dd>
-<dd><code>bestCombo</code> - the value for the <code>bestCombo</code> record component</dd>
-<dd><code>recordedAt</code> - the value for the <code>recordedAt</code> record component</dd>
+<dd><code>id</code> - the value for the <a href="#param-id"><code>id</code></a> record component</dd>
+<dd><code>mode</code> - the value for the <a href="#param-mode"><code>mode</code></a> record component</dd>
+<dd><code>points</code> - the value for the <a href="#param-points"><code>points</code></a> record component</dd>
+<dd><code>bestCombo</code> - the value for the <a href="#param-bestCombo"><code>bestCombo</code></a> record component</dd>
+<dd><code>recordedAt</code> - the value for the <a href="#param-recordedAt"><code>recordedAt</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -262,10 +270,10 @@ loadScripts(document, 'script');</script>
 <h3>id</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a></span>&nbsp;<span class="element-name">id</span>()</div>
-<div class="block">Returns the value of the <code>id</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-id"><code>id</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>id</code> record component</dd>
+<dd>the value of the <a href="#param-id"><code>id</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -275,10 +283,10 @@ loadScripts(document, 'script');</script>
 <h3>mode</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ScoreMode.html" title="class in com.comp2042">ScoreMode</a></span>&nbsp;<span class="element-name">mode</span>()</div>
-<div class="block">Returns the value of the <code>mode</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-mode"><code>mode</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>mode</code> record component</dd>
+<dd>the value of the <a href="#param-mode"><code>mode</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -288,10 +296,10 @@ loadScripts(document, 'script');</script>
 <h3>points</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">points</span>()</div>
-<div class="block">Returns the value of the <code>points</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-points"><code>points</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>points</code> record component</dd>
+<dd>the value of the <a href="#param-points"><code>points</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -301,10 +309,10 @@ loadScripts(document, 'script');</script>
 <h3>bestCombo</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">bestCombo</span>()</div>
-<div class="block">Returns the value of the <code>bestCombo</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-bestCombo"><code>bestCombo</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>bestCombo</code> record component</dd>
+<dd>the value of the <a href="#param-bestCombo"><code>bestCombo</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -314,10 +322,10 @@ loadScripts(document, 'script');</script>
 <h3>recordedAt</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Instant.html" title="class or interface in java.time" class="external-link">Instant</a></span>&nbsp;<span class="element-name">recordedAt</span>()</div>
-<div class="block">Returns the value of the <code>recordedAt</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-recordedAt"><code>recordedAt</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>recordedAt</code> record component</dd>
+<dd>the value of the <a href="#param-recordedAt"><code>recordedAt</code></a> record component</dd>
 </dl>
 </div>
 </section>
