@@ -44,6 +44,10 @@ public class Coin {
         return type().points();
     }
 
+    /**
+     * Identifies the variant used by the factory, scoring, and view.
+     * @return the type of this coin
+     */
     CoinType type() {
         return CoinType.NORMAL;
     }
