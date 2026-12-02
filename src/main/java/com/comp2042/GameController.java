@@ -90,7 +90,7 @@ public class GameController {
             return;
         } else {
 
-            boolean collected = snek.move(controls.getDirection().name().charAt(0), coin.getPos());
+            boolean collected = snek.move(controls.getDirection(), coin.getPos());
             if (collected) {
                 powerCoin();
                 game.incScore();
@@ -222,7 +222,7 @@ public class GameController {
     }
 
     private void newCoin() {
-        CoinType type = CoinType.fromRoll(new Random().nextInt(12), game.isPowerUp(), !obstacle.getObstacles().isEmpty());
+        CoinType type = CoinType.fromRoll(new Random().nextInt(12), game.isPowerUp(), obstacle.count() > 0);
         coin = switch (type) {
             case GOLD -> new GoldCoin(game.getWidth(), game.getHeight(), snek, obstacle);
             case RAINBOW -> new RainbowCoin(game.getWidth(), game.getHeight(), snek, obstacle);
