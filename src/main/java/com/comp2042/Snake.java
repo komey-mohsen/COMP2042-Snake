@@ -49,6 +49,12 @@ public class Snake {
         return !dead && move(Direction.fromCode(dir), food);
     }
 
+    /**
+     * Resolves a move and checks the final destination before mutating the body.
+     * @param direction direction to move
+     * @param food coin position, or null if absent
+     * @return whether a safe move collected the food
+     */
     boolean move(Direction direction, Point food) {
         if (dead) return false;
         Point destination = direction.destinationFrom(head);
@@ -106,15 +112,26 @@ public class Snake {
         return new Point(head);
     }
 
-    /** Keeps actual link direction when two wrapped routes have the same coordinates. */
+    /**
+     * Preserves the actual link directions when a wrapped route is ambiguous.
+     * @return immutable, tail-first link rotations toward the head
+     */
     public List<Integer> getBodyDirections() {
         return List.copyOf(bodyDirections);
     }
 
+    /**
+     * Returns the configured head colour.
+     * @return colour value for the head
+     */
     public Color getHeadColor() {
         return headColor;
     }
 
+    /**
+     * Returns the configured body colour.
+     * @return colour value for the body
+     */
     public Color getBodyColor() {
         return bodyColor;
     }

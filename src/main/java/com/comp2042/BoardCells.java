@@ -12,7 +12,13 @@ import java.util.ArrayDeque;
 final class BoardCells {
     private BoardCells() { }
 
-    /** Validates the horizontal two-cell start and leaves space for the first coin. */
+    /**
+     * Validates the horizontal two-cell start and leaves room for the first coin.
+     * @param width number of columns
+     * @param height number of rows
+     * @return total number of cells
+     * @throws IllegalArgumentException if the board is too small or the cell count overflows
+     */
     static int validateGameSize(int width, int height) {
         if (width < 3 || height < 1) throw new IllegalArgumentException("Game boards need at least 3 columns and 1 row");
         try {
@@ -22,6 +28,13 @@ final class BoardCells {
         }
     }
 
+    /**
+     * Lists unoccupied cells in row-major order.
+     * @param width number of columns
+     * @param height number of rows
+     * @param occupied coordinates to exclude
+     * @return a mutable list of free cells
+     */
     static List<Point> freeCells(int width, int height, Collection<Point> occupied) {
         if (width <= 0 || height <= 0) throw new IllegalArgumentException("Board dimensions must be positive");
         Set<Point> blocked = new HashSet<>(occupied);
@@ -35,7 +48,14 @@ final class BoardCells {
         return free;
     }
 
-    /** Ignores the moving body, but ensures fixed obstacles cannot isolate any playable cell. */
+    /**
+     * Checks connectivity using neighbouring cells without wrapping at walls.
+     * @param width number of columns
+     * @param height number of rows
+     * @param obstacles blocked cells within the board
+     * @param start cell from which to search
+     * @return whether the start can reach every unblocked cell
+     */
     static boolean allFreeCellsConnected(int width, int height, Collection<Point> obstacles, Point start) {
         Set<Point> blocked = new HashSet<>(obstacles);
         if (start.x < 0 || start.y < 0 || start.x >= width || start.y >= height || blocked.contains(start)) return false;

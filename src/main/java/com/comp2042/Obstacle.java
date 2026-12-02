@@ -16,10 +16,21 @@ public class Obstacle {
     private final int y;
     private final Random random;
 
+    /**
+     * Starts with an empty layout and a randomly seeded placement source.
+     * @param x board columns
+     * @param y board rows
+     */
     public Obstacle(int x, int y) {
        this(x, y, new Random());
     }
 
+    /**
+     * Starts with an empty layout using the supplied random source.
+     * @param x board columns
+     * @param y board rows
+     * @param random source for shuffling candidate cells
+     */
     Obstacle(int x, int y, Random random) {
        this.x = x;
        this.y = y;
@@ -71,10 +82,19 @@ public class Obstacle {
         return copy;
     }
 
+    /**
+     * Checks membership without copying the obstacle list.
+     * @param position cell to check
+     * @return whether an obstacle occupies the cell
+     */
     boolean occupies(Point position) {
         return obstacles.contains(position);
     }
 
+    /**
+     * Counts current obstacles.
+     * @return number of blocked cells
+     */
     int count() {
         return obstacles.size();
     }

@@ -9,6 +9,13 @@ import java.awt.Point;
  * @param cellSize Side length of a cell in pixels
  */
 public record BoardLayout(int columns, int rows, double cellSize) {
+    /**
+     * Creates a layout with positive dimensions and a finite cell scale.
+     * @param columns board columns
+     * @param rows board rows
+     * @param cellSize cell side length in pixels
+     * @throws IllegalArgumentException if a dimension or cell scale is invalid
+     */
     public BoardLayout {
         if (columns <= 0 || rows <= 0 || !Double.isFinite(cellSize) || cellSize <= 0) {
             throw new IllegalArgumentException("Board dimensions and cell size must be positive and finite");
