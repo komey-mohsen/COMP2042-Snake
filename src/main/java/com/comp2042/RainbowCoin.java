@@ -1,5 +1,6 @@
 package com.comp2042;
 
+/** Represents the rainbow collectible with a movement speed bonus. */
 public class RainbowCoin extends Coin {
 
     public RainbowCoin(int x, int y, Snake snek, Obstacle obstacle) {

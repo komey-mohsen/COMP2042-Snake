@@ -11,6 +11,7 @@ import java.awt.Point;
 
 import java.util.Locale;
 
+/** Draws the board and presents the current round state through JavaFX controls. */
 public class GameView {
 
     public Canvas gridCanvas;

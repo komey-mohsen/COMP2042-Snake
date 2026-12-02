@@ -1,5 +1,6 @@
 package com.comp2042;
 
+/** Represents the gold power-up collectible. */
 public class GoldCoin extends Coin {
 
     public GoldCoin(int x, int y, Snake snek, Obstacle obstacle) {

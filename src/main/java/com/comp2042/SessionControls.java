@@ -13,6 +13,11 @@ public final class SessionControls implements AutoCloseable {
     private Direction previousDirection = Direction.LEFT;
     private boolean turnPending;
 
+    /**
+     * Creates a session in the ready state.
+     * @param startClock Callback that starts the round clock
+     * @param stopClock Callback that stops the round clock
+     */
     public SessionControls(Runnable startClock, Runnable stopClock) {
         this.startClock = Objects.requireNonNull(startClock);
         this.stopClock = Objects.requireNonNull(stopClock);
@@ -69,7 +74,19 @@ public final class SessionControls implements AutoCloseable {
         }
     }
 
+    /**
+     * Returns the current round lifecycle state.
+     * @return The lifecycle state
+     */
     public State getState() { return state; }
+    /**
+     * Returns the direction queued for movement.
+     * @return The active movement direction
+     */
     public Direction getDirection() { return direction; }
+    /**
+     * Returns the direction used for the previous move.
+     * @return The previous direction
+     */
     public Direction getPreviousDirection() { return previousDirection; }
 }

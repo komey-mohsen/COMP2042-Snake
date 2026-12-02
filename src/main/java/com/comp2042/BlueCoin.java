@@ -1,5 +1,6 @@
 package com.comp2042;
 
+/** Represents the blue power-up collectible. */
 public class BlueCoin extends Coin {
 
     public BlueCoin(int x, int y, Snake snek, Obstacle obstacle) {

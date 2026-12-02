@@ -5,9 +5,15 @@ import javafx.scene.paint.*;
 import javafx.scene.shape.StrokeLineCap;
 
 /** Resolution-independent artwork in local coordinates spanning one unit cell. */
+/** Draws coins and oriented snake segments in cell-relative canvas coordinates. */
 final class BoardArtwork {
     private BoardArtwork() { }
 
+    /**
+     * Draws a snake segment around the current graphics origin.
+     * @param g Canvas graphics context
+     * @param kind Sprite segment kind
+     */
     static void snake(GraphicsContext g, SnakeSprites.Kind kind) {
         Color mint = Color.web("#65e8ba");
         g.setLineCap(StrokeLineCap.ROUND);
@@ -53,6 +59,11 @@ final class BoardArtwork {
         }
     }
 
+    /**
+     * Draws the given coin around the current graphics origin.
+     * @param g Canvas graphics context
+     * @param coin Coin whose appearance is drawn
+     */
     static void coin(GraphicsContext g, Coin coin) {
         Color color = Color.web(coin instanceof GoldCoin ? "#ffd166"
                 : coin instanceof BlueCoin ? "#69cfff" : coin instanceof SilverCoin ? "#cad5eb"

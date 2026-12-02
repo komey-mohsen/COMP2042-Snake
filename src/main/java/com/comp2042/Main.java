@@ -3,6 +3,7 @@ package com.comp2042;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
+/** Starts JavaFX and shares the application view manager. */
 public class Main extends Application {
 
     private static ViewManager viewManager;
