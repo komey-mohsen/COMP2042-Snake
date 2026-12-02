@@ -77,6 +77,8 @@ These classes are in the same package. The comparison uses the original coursewo
 
 ## Verification
 
+The integrated coursework branch built successfully on Windows with JDK 25 using `mvnw.cmd clean package`. All 100 JUnit tests passed with zero failures, errors, or skips. Both desktop smoke checks passed on the packaged build. A second-computer test remains pending.
+
 | Check | Coverage |
 |---|---|
 | Maven JUnit suite | Input and reversal, wrapped collisions, reachable spawning, board layout and segment rotation, session states, combo timing, score recovery, and campaign targets and restart. |
