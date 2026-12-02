@@ -236,8 +236,8 @@ public class GameView {
     public void updateEffects(Coin collected, Obstacle obstacle) {
         String effect;
         if (!game.isPowerUp()) effect = "Power-ups disabled";
-        else if (collected instanceof RainbowCoin) effect = "Speed boost until the next coin";
-        else if (collected instanceof BlueCoin) effect = "Edge wrapping until the next coin";
+        else if (collected != null && collected.type() == CoinType.RAINBOW) effect = "Speed boost until the next coin";
+        else if (collected != null && collected.type() == CoinType.BLUE) effect = "Edge wrapping until the next coin";
         else effect = "No temporary power-up";
         effectLabel.setText(effect + " | Obstacles: " + obstacle.count());
     }

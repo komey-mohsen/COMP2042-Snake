@@ -1,19 +1,19 @@
 package com.comp2042;
 
 public class RainbowCoin extends Coin {
+    static final double SPEED_BONUS = 5;
 
     public RainbowCoin(int x, int y, Snake snek, Obstacle obstacle) {
         super(x, y, snek, obstacle);
     }
 
-    public int getPoints() {
-        int points = 5;
-        return points;
+    @Override
+    CoinType type() {
+        return CoinType.RAINBOW;
     }
 
     public double getSpeedBonus() {
-        double speedBonus = 5;
-        return speedBonus;
+        return SPEED_BONUS;
     }
 
     protected String imagePath() {

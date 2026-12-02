@@ -25,8 +25,11 @@ public class Coin {
     }
 
     public int getPoints() {
-        int points = 5;
-        return points;
+        return type().points();
+    }
+
+    CoinType type() {
+        return CoinType.NORMAL;
     }
 
     public Image getImage() {
