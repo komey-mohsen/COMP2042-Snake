@@ -67,3 +67,6 @@
 #gameRoot .titled-pane > .title > .arrow-button .arrow { -fx-background-color: #ff7182; }
 #gameRoot .titled-pane > .content { -fx-background-color: #34223f; -fx-border-color: #80516c; }
 #gameRoot .titled-pane .label { -fx-text-fill: #c8a6bb; }
+.level-dialog { -fx-background-color: #281631; }
+.level-dialog .label { -fx-text-fill: #fff0f4; }
+.level-dialog .header-panel { -fx-background-color: #49304f; }

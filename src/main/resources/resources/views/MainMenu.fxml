@@ -13,6 +13,7 @@
             <Region prefHeight="24" />
             <VBox alignment="CENTER" spacing="12">
                 <Button text="Play" onAction="#handleStart" styleClass="menu-button" />
+                <Button text="Levels" onAction="#handleLevels" styleClass="menu-button" />
                 <Button text="High Scores" onAction="#handleHighScores" styleClass="menu-button" />
                 <Button text="Settings" onAction="#handleSettings" styleClass="menu-button" />
                 <Button text="Quit" onAction="#handleQuit" styleClass="menu-button" />
