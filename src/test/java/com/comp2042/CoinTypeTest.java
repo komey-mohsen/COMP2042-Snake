@@ -6,6 +6,19 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class CoinTypeTest {
     @Test
+    void spawnedCoinsReportTheTypeAndValueUsedByTheRound() {
+        Game game = new Game(8, 4, true, 'N');
+        Obstacle obstacles = new Obstacle(8, 4);
+        Snake snake = new Snake(8, 4, false, obstacles);
+        for (CoinType type : CoinType.values()) {
+            Coin coin = type.spawn(game, snake, obstacles);
+            assertSame(type, coin.type());
+            assertEquals(type == CoinType.GOLD ? 15 : 5, coin.getPoints());
+            assertNotEquals(snake.getHead(), coin.getPos());
+            assertFalse(snake.getBody().contains(coin.getPos()));
+        }
+    }
+    @Test
     void everyExistingCoinTypeIsReachable() {
         EnumSet<CoinType> reached = EnumSet.noneOf(CoinType.class);
         for (int roll = 0; roll < 12; roll++) reached.add(CoinType.fromRoll(roll, true, false));

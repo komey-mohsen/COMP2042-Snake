@@ -20,6 +20,7 @@ public class GameController {
 
     private final SessionControls controls;
     private final HighScoreStore highScores;
+    private final Random random = new Random();
     private boolean roundRecorded;
     private int bestAtStart;
 
@@ -204,31 +205,21 @@ public class GameController {
     }
 
     private void powerCoin() {
-        animation.setRate(game.getSpeed());
-        snek.ignoreBorders(false);
-        if (coin.getClass().equals(RainbowCoin.class)) {
-            RainbowCoin tempCoin = (RainbowCoin) coin;
-            animation.setRate(game.getSpeed() + tempCoin.getSpeedBonus());
-        } else if (coin.getClass().equals(SilverCoin.class)){
-            Random rnd = new Random();
+        CoinType type = coin.type();
+        double speedBonus = type == CoinType.RAINBOW ? RainbowCoin.SPEED_BONUS : 0;
+        animation.setRate(game.getSpeed() + speedBonus);
+        snek.ignoreBorders(type == CoinType.BLUE);
+        if (type == CoinType.SILVER) {
             int variation = Math.max(1, game.getWidth() * game.getHeight() / 20);
-            int added = obstacle.newObstacles(snek, coin, rnd.nextInt(variation) + 3);
+            int added = obstacle.newObstacles(snek, coin, random.nextInt(variation) + 3);
             game.decMaxScore(added);
-        } else if (coin.getClass().equals(BlueCoin.class)) {
-            snek.ignoreBorders(true);
         }
         game.awardCoin(coin.getPoints());
         gameView.updateEffects(coin, obstacle);
     }
 
     private void newCoin() {
-        CoinType type = CoinType.fromRoll(new Random().nextInt(12), game.isPowerUp(), obstacle.count() > 0);
-        coin = switch (type) {
-            case GOLD -> new GoldCoin(game.getWidth(), game.getHeight(), snek, obstacle);
-            case RAINBOW -> new RainbowCoin(game.getWidth(), game.getHeight(), snek, obstacle);
-            case BLUE -> new BlueCoin(game.getWidth(), game.getHeight(), snek, obstacle);
-            case SILVER -> new SilverCoin(game.getWidth(), game.getHeight(), snek, obstacle);
-            case NORMAL -> new Coin(game.getWidth(), game.getHeight(), snek, obstacle);
-        };
+        CoinType type = CoinType.fromRoll(random.nextInt(12), game.isPowerUp(), obstacle.count() > 0);
+        coin = type.spawn(game, snek, obstacle);
     }
 }

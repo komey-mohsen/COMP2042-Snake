@@ -10,8 +10,8 @@ public class GoldCoin extends Coin {
         return "resources/views/res/goldcoin.png";
     }
 
-    public int getPoints() {
-        int points = 15;
-        return points;
+    @Override
+    CoinType type() {
+        return CoinType.GOLD;
     }
 }

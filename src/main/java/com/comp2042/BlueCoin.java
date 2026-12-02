@@ -6,9 +6,9 @@ public class BlueCoin extends Coin {
         super(x, y, snek, obstacle);
     }
 
-    public int getPoints() {
-        int points = 5;
-        return points;
+    @Override
+    CoinType type() {
+        return CoinType.BLUE;
     }
 
     protected String imagePath() {
