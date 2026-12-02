@@ -51,6 +51,14 @@ public class Game {
         this(x, y, powerUp, difficulty, new ComboScoring());
     }
 
+    /**
+     * Creates a classic round with a supplied combo tracker.
+     * @param x board columns
+     * @param y board rows
+     * @param powerUp whether to enable power-ups
+     * @param difficulty uppercase E, N, or H
+     * @param combo clock and scoring state used for awards
+     */
     Game(int x, int y, boolean powerUp, char difficulty, ComboScoring combo) {
         int cells = BoardCells.validateGameSize(x, y);
         this.difficulty = difficulty;

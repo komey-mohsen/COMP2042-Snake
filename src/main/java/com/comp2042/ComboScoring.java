@@ -6,7 +6,9 @@ import java.util.function.LongSupplier;
 
 /** Scores consecutive coins against a monotonic clock that advances only during active play. */
 public final class ComboScoring {
+    /** Upper bound on the coin award multiplier. */
     public static final int MAX_MULTIPLIER = 5;
+    /** Maximum active play time between coins in the same combo. */
     public static final Duration WINDOW = Duration.ofSeconds(5);
     private final LongSupplier clock;
     private long accumulated;
@@ -20,6 +22,10 @@ public final class ComboScoring {
     /** Creates a combo tracker using a monotonic clock. */
     public ComboScoring() { this(System::nanoTime); }
 
+    /**
+     * Creates a tracker with an injectable time source.
+     * @param clock monotonic time source in nanoseconds
+     */
     ComboScoring(LongSupplier clock) { this.clock = Objects.requireNonNull(clock); }
 
     /** Resumes elapsed play time from the current clock reading. */

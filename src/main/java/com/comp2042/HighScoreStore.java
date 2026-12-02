@@ -22,6 +22,7 @@ import java.util.UUID;
 
 /** Local top-ten storage with atomic replacement, cross-process locking and retryable pending scores. */
 public final class HighScoreStore {
+    /** Maximum number of ranked scores kept for each mode. */
     public static final int LIMIT = 10;
     private static final Comparator<HighScoreEntry> ORDER = Comparator.comparingInt(HighScoreEntry::points)
             .reversed().thenComparing(HighScoreEntry::recordedAt).thenComparing(HighScoreEntry::id);
@@ -38,6 +39,12 @@ public final class HighScoreStore {
      * @param storageAvailable Whether storage is accessible
      */
     public record Snapshot(List<HighScoreEntry> entries, boolean pending, boolean storageAvailable) {
+        /**
+         * Copies the ranked entries so callers cannot change a snapshot.
+         * @param entries ranked scores to copy
+         * @param pending whether writes remain outstanding
+         * @param storageAvailable whether storage is accessible
+         */
         public Snapshot { entries = List.copyOf(entries); }
     }
 
@@ -47,6 +54,11 @@ public final class HighScoreStore {
      */
     public HighScoreStore(Path file) { this(file, Clock.systemUTC()); }
 
+    /**
+     * Creates a store with a supplied timestamp source.
+     * @param file local score path
+     * @param clock source of record timestamps
+     */
     HighScoreStore(Path file, Clock clock) {
         this.file = file.toAbsolutePath();
         this.clock = clock;
