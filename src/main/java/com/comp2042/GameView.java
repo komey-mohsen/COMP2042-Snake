@@ -3,12 +3,12 @@ package com.comp2042;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
+
 import javafx.scene.text.Font;
 
 import java.awt.Point;
-import java.util.EnumMap;
-import java.util.Map;
+
+
 import java.util.Locale;
 
 public class GameView {
@@ -36,7 +36,7 @@ public class GameView {
     private double viewportWidth;
     private double viewportHeight;
     private boolean fullsize = false;
-    private final Map<SnakeSprites.Kind, Image> spriteImages = new EnumMap<>(SnakeSprites.Kind.class);
+
 
     public GameView(Game game) {
         this.game = game;
@@ -57,7 +57,7 @@ public class GameView {
         gameOverLabel.getStylesheets().add(css);
         gameOverLabel.setVisible(false);
 
-        gameWonLabel = new Label("YOU WON!");
+        gameWonLabel = new Label(game.getLevel() == null ? "YOU WON!" : game.getLevel().number() == 10 ? "ALL 10 LEVELS COMPLETE!" : "LEVEL COMPLETE!");
         gameWonLabel.setId("gameWonLabel");
         gameWonLabel.getStylesheets().add(css);
         gameWonLabel.setVisible(false);
@@ -111,11 +111,12 @@ public class GameView {
     }
 
     public void drawGrid(Coin coin, Snake snek, Obstacle obstacle) {
-        gc.setFill(new javafx.scene.paint.LinearGradient(0.1, 0, 0.85, 1, true, javafx.scene.paint.CycleMethod.NO_CYCLE, new javafx.scene.paint.Stop(0, javafx.scene.paint.Color.web("#201b40")), new javafx.scene.paint.Stop(0.53, javafx.scene.paint.Color.web("#281631")), new javafx.scene.paint.Stop(1, javafx.scene.paint.Color.web("#57192f"))));
+        Level level = game.getLevel();
+        gc.setFill(new javafx.scene.paint.LinearGradient(0.1, 0, 0.85, 1, true, javafx.scene.paint.CycleMethod.NO_CYCLE, new javafx.scene.paint.Stop(0, javafx.scene.paint.Color.web(level == null ? "#201b40" : level.background())), new javafx.scene.paint.Stop(0.53, javafx.scene.paint.Color.web(level == null ? "#281631" : level.background())), new javafx.scene.paint.Stop(1, javafx.scene.paint.Color.web(level == null ? "#57192f" : level.endColor()))));
         gc.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
 
         // Draw cell boundaries beneath the snake and coins.
-        gc.setStroke(javafx.scene.paint.Color.web("#80374f", 0.65));
+        gc.setStroke(javafx.scene.paint.Color.web(level == null ? "#80374f" : level.accent(), level == null ? 0.65 : 0.30));
         gc.setLineWidth(1);
         double cellSize = boardLayout.cellSize();
         for (int x = 0; x <= game.getWidth(); x++) {
@@ -128,7 +129,12 @@ public class GameView {
         }
         if (coin != null) {
             BoardLayout.Cell cell = boardLayout.bounds(coin.getPos());
-            gc.drawImage(coin.getImage(), cell.x() + cell.size() * 0.075, cell.y() + cell.size() * 0.075, cell.size() * 0.85, cell.size() * 0.85);
+            gc.save();
+            try {
+                gc.translate(cell.x() + cell.size() / 2, cell.y() + cell.size() / 2);
+                gc.scale(cell.size(), cell.size());
+                BoardArtwork.coin(gc, coin);
+            } finally { gc.restore(); }
         }
 
         for (SnakeSprites.Part part : SnakeSprites.layout(snek.getBody(), snek.getHead(),
@@ -146,18 +152,14 @@ public class GameView {
     }
 
     private void drawPart(SnakeSprites.Part part) {
-        Image image = spriteImages.computeIfAbsent(part.kind(), kind -> {
-            var resource = Main.class.getResource(kind.resourcePath());
-            if (resource == null) throw new IllegalStateException("Missing snake sprite: " + kind.resourcePath());
-            return new Image(resource.toExternalForm());
-        });
         BoardLayout.Cell cell = boardLayout.bounds(new Point(part.x(), part.y()));
         // Rotate the drawing context; no per-segment ImageView or snapshot is allocated.
         gc.save();
         try {
             gc.translate(cell.x() + cell.size() / 2, cell.y() + cell.size() / 2);
             gc.rotate(part.rotation());
-            gc.drawImage(image, -cell.size() / 2, -cell.size() / 2, cell.size(), cell.size());
+            gc.scale(cell.size(), cell.size());
+            BoardArtwork.snake(gc, part.kind());
         } finally {
             gc.restore();
         }
@@ -184,7 +186,8 @@ public class GameView {
     }
 
     public void updateScoreLabel() {
-        scoreLabel.setText("Score: " + game.getScorePoints());
+        scoreLabel.setText(game.getLevel() == null ? "Score: " + game.getScorePoints()
+                : "Coins: " + game.getCollected() + " / " + game.getLevel().target());
         if (comboLabel == null) return;
         if (sessionState == SessionControls.State.FINISHED || sessionState == SessionControls.State.CLOSED) {
             comboLabel.setText("Round best combo: ×" + game.getCombo().bestMultiplier());
@@ -208,6 +211,7 @@ public class GameView {
 
     public void updateBestScore(int best, boolean newRecord) {
         displayedBest = best;
+        if (bestScoreLabel != null && game.getLevel() != null) { bestScoreLabel.setText(game.getLevel().toString()); return; }
         if (bestScoreLabel != null) bestScoreLabel.setText("Best: " + best + (newRecord ? " · new record!" : ""));
     }
 

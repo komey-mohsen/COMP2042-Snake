@@ -15,6 +15,17 @@ public class Game {
     private boolean noBorder;
     private final char difficulty;
     private final ComboScoring combo;
+    private Level level;
+
+    public Game(Level level) {
+        this(20, 20, false, 'N');
+        this.level = java.util.Objects.requireNonNull(level);
+        speed = level.speed();
+        maxScore = level.target();
+    }
+
+    public Level getLevel() { return level; }
+    public int getCollected() { return score; }
 
     public Game(int x, int y, boolean powerUp, char difficulty) {
         this(x, y, powerUp, difficulty, new ComboScoring());
@@ -71,7 +82,7 @@ public class Game {
     public void resetScore() {
         score = 0;
         scorePoints = 0;
-        maxScore = width * height - 2;
+        maxScore = level == null ? width * height - 2 : level.target();
         combo.reset();
     }
 

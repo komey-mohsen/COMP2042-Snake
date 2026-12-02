@@ -122,19 +122,33 @@ public class MainMenuController {
 
     private ViewManager viewManager = Main.getViewManager();
 
-    public void handleStart() {
+    @FXML
+    public void handleLevels() {
+        var chooser = new javafx.scene.control.ChoiceDialog<Level>(Level.ALL.get(0), Level.ALL);
+        chooser.initOwner(viewManager.getPrimaryStage());
+        chooser.setTitle("Levels");
+        chooser.setHeaderText("10 worlds. A faster challenge in every world.");
+        chooser.setContentText("Choose a level:");
+        chooser.getDialogPane().getStylesheets().add(Main.class.getResource("/resources/views/menu.css").toExternalForm());
+        chooser.getDialogPane().getStyleClass().add("level-dialog");
+        chooser.showAndWait().ifPresent(level -> startGame(level));
+    }
+
+    public void handleStart() { startGame(null); }
+
+    private void startGame(Level level) {
         viewManager.initGameStage();
 
         Stage gameStage = viewManager.getGameStage();
-        launchSnake(gameStage);
+        launchSnake(gameStage, level);
         gameStage.setScene(gameScene);
         viewManager.getPrimaryStage().close();
         gameStage.show();
     }
 
-    private void launchSnake(Stage gameStage) {
+    private void launchSnake(Stage gameStage, Level level) {
         char difficulty = difficultyChoice.getValue().charAt(0);
-        Game game = new Game(X_VALUE, Y_VALUE, powerUpsChoice.isSelected(), difficulty);
+        Game game = level == null ? new Game(X_VALUE, Y_VALUE, powerUpsChoice.isSelected(), difficulty) : new Game(level);
         Obstacle obstacle = new Obstacle(game.getWidth(), game.getHeight());
         Snake snek = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snek, obstacle);
@@ -153,6 +167,10 @@ public class MainMenuController {
         root.getStylesheets().add(Main.class.getResource("/resources/views/menu.css").toExternalForm());
         gameScene = new Scene(root, game.getWidth() * game.getMultiplier(), game.getHeight() * game.getMultiplier() + 300);
 
+        if (level != null) {
+            gameStage.setTitle("Snake - " + level);
+            root.setStyle("-fx-background-color: linear-gradient(to bottom right, " + level.background() + ", " + level.endColor() + ");");
+        }
         gameScene.setOnKeyPressed(controller::handle);
 
         gameView.makeScene(snek, coin);
@@ -196,6 +214,29 @@ public class MainMenuController {
                 gameView.effectLabel, gameView.scoreSaveLabel, help);
         footer.getStyleClass().add("game-footer"); footer.setAlignment(Pos.CENTER);
         footer.setPadding(new Insets(8));
+        if (level != null) {
+            Label mission = new Label(level + " | Collect " + level.target() + " coins | Walls enabled");
+            mission.setWrapText(true);
+            mission.setStyle("-fx-font-size: 14px; -fx-text-fill: " + level.accent() + "; -fx-padding: 12px;");
+            root.setTop(mission);
+            Button next = new Button(level.number() == 10 ? "Back to menu" : "Next level");
+            next.getStyleClass().add("game-button");
+            next.setFocusTraversable(false);
+            next.visibleProperty().bind(gameView.gameWonLabel.visibleProperty());
+            next.managedProperty().bind(next.visibleProperty());
+            next.setOnAction(event -> {
+                controller.close();
+                if (level.number() == 10) {
+                    viewManager.getPrimaryStage().show();
+                    gameStage.close();
+                } else {
+                    launchSnake(gameStage, Level.ALL.get(level.number()));
+                    gameStage.setScene(gameScene);
+                }
+            });
+            footer.getChildren().add(0, next);
+        }
+        if (level != null) footer.setStyle("-fx-background-color: " + level.background() + "; -fx-border-color: " + level.accent() + ";");
         root.setBottom(footer);
     }
 
