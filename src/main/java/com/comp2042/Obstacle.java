@@ -8,6 +8,7 @@ import java.util.Random;
 import java.util.Collections;
 import java.util.List;
 
+/** Places obstacles while keeping the remaining board traversable. */
 public class Obstacle {
     private Color color = Color.BLACK;
     private ArrayList<Point> obstacles = new ArrayList<>();

@@ -8,6 +8,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/** Creates the main menu and owns the active game stage. */
 public class ViewManager {
 
     private Stage primaryStage = new Stage();

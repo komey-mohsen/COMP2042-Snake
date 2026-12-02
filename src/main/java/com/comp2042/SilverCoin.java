@@ -1,5 +1,6 @@
 package com.comp2042;
 
+/** Represents the silver power-up collectible. */
 public class SilverCoin extends Coin {
 
     public SilverCoin(int x, int y, Snake snek, Obstacle obstacle) {

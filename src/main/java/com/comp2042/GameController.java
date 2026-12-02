@@ -10,6 +10,7 @@ import javafx.util.Duration;
 
 import java.util.Random;
 
+/** Coordinates input, timed movement, round completion, and leaderboard recording. */
 public class GameController {
     private Snake snek;
     private Coin coin;
@@ -121,6 +122,10 @@ public class GameController {
         }
     }
 
+    /**
+     * Routes a key press to movement or a round action.
+     * @param event JavaFX key event to process
+     */
     public void handle(KeyEvent event) {
         if (controls.getState() == SessionControls.State.CLOSED) return;
         boolean finished = snek.getDead() || game.gameWon();
@@ -156,6 +161,7 @@ public class GameController {
         }
     }
 
+    /** Resets entities, scoring, timers, and effects for another attempt. */
     public void restart() {
         if (controls.getState() == SessionControls.State.CLOSED) return;
         controls.reset();
@@ -193,12 +199,21 @@ public class GameController {
         recordRound();
     }
 
+    /**
+     * Updates board rendering for the available viewport.
+     * @param width Available width in pixels
+     * @param height Available height in pixels
+     */
     public void resizeBoard(double width, double height) {
         if (controls.getState() != SessionControls.State.CLOSED) {
             gameView.resizeBoard(width, height, obstacle, snek, coin);
         }
     }
 
+    /**
+     * Refreshes rendering for the new fullscreen state.
+     * @param fullscreen Whether the stage is now fullscreen
+     */
     public void fullscreenChanged(boolean fullscreen) {
         gameView.setFullscreen(fullscreen, obstacle, snek, coin);
     }

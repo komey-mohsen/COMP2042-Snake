@@ -6,6 +6,11 @@ import javafx.scene.input.KeyCode;
 public final class GameKeys {
     private GameKeys() { }
 
+    /**
+     * Maps standard or keypad arrow keys to movement directions.
+     * @param key Key to interpret
+     * @return The mapped direction, or null for a non-direction key
+     */
     public static Direction directionFor(KeyCode key) {
         if (key == null) return null;
         return switch (key) {
