@@ -4,7 +4,7 @@ A JavaFX desktop version of the classic Snake game, developed for the COMP2042 c
 
 ---
 
-## 🚀 Features
+## Features
 
 - **Main menu:** A dark gradient interface with Play, Settings, and Quit buttons.
 - **Difficulty settings:** Choose Easy, Normal, or Hard. Easy allows wrapping at the board edges, while Normal and Hard have walls; Hard also increases movement speed.
@@ -14,7 +14,7 @@ A JavaFX desktop version of the classic Snake game, developed for the COMP2042 c
 
 ---
 
-## 🛠️ Prerequisites
+##  Prerequisites
 
 Before you begin, ensure you have installed:
 
@@ -26,7 +26,7 @@ Before you begin, ensure you have installed:
 
 ---
 
-## 📦 Installation
+## Installation
 
 1. Clone the repository:
 
@@ -54,7 +54,7 @@ Use the launcher in the root project folder, which builds `src/main`. The separa
 
 ---
 
-## 🎮 Controls
+##  Controls
 
 | Control | Action |
 | --- | --- |
@@ -65,7 +65,7 @@ Use the launcher in the root project folder, which builds `src/main`. The separa
 
 ---
 
-## 🔧 Troubleshooting
+##  Troubleshooting
 
 - **Java cannot be found:** Install JDK 23 or newer. The launcher checks `JAVA_HOME`, Java on `PATH`, and common installation folders. For a JDK installed elsewhere, set `JAVA_HOME` to its installation folder and try again.
 - **Downloads fail:** Check your internet connection and access to Maven Central, then rerun the launcher.
