@@ -23,8 +23,8 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: maven
-      - name: Compile, test and package without a desktop
-        run: mvn --batch-mode --no-transfer-progress clean compile test package
+      - name: Build and test with the Maven Wrapper
+        run: ./mvnw --batch-mode --no-transfer-progress clean package
       - uses: actions/upload-artifact@v4
         if: always()
         with:
