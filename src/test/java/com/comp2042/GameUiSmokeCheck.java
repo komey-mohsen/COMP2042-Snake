@@ -225,12 +225,10 @@ public class GameUiSmokeCheck {
         GameView firstView = (GameView) field(first, "gameView");
         Game firstGame = (Game) field(first, "game");
         checkCampaignFocus(firstScene, first);
-        Snake snake = (Snake) field(first, "snek");
         key(firstScene, KeyCode.LEFT);
         for (int i = 0; i < firstGame.getLevel().target(); i++) {
-            Point next = Direction.LEFT.destinationFrom(snake.getHead());
-            setCoin(first, (Coin) field(first, "coin"), next);
-            tick(first);
+            collectAdjacentCampaignCoin(firstScene, first);
+            if (i == 0) check(firstView.effectLabel.getText().equals("Barriers: 2"), "The first coin did not spawn barriers");
         }
         check(firstView.scoreSaveLabel.getText().contains("Medal: Gold"), "A winning five-coin chain did not show Gold");
         check(views.getCampaignMedals().bestFor(firstGame.getLevel()) == CampaignMedals.Medal.GOLD,
@@ -254,6 +252,23 @@ public class GameUiSmokeCheck {
         check((boolean) field(field(second, "gameView"), "fullsize") == stage.isFullScreen(),
                 "The active level missed the fullscreen change");
         key(stage.getScene(), KeyCode.ESCAPE);
+    }
+
+    private static void collectAdjacentCampaignCoin(Scene scene, GameController controller) throws Exception {
+        Snake snake = (Snake) field(controller, "snek");
+        Obstacle obstacles = (Obstacle) field(controller, "obstacle");
+        SessionControls controls = (SessionControls) field(controller, "controls");
+        for (Direction direction : Direction.values()) {
+            if (!controls.getDirection().canTurnTo(direction)) continue;
+            Point next = direction.destinationFrom(snake.getHead());
+            if (next.x < 0 || next.x >= Level.SIZE || next.y < 0 || next.y >= Level.SIZE) continue;
+            if (obstacles.occupies(next) || snake.getBody().contains(next)) continue;
+            key(scene, KeyCode.valueOf(direction.name()));
+            setCoin(controller, (Coin) field(controller, "coin"), next);
+            tick(controller);
+            return;
+        }
+        throw new AssertionError("No safe move in the campaign smoke check");
     }
 
     static void checkCampaignFocus(Scene scene, GameController controller) throws Exception {

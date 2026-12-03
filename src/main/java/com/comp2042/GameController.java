@@ -12,6 +12,8 @@ import java.util.Random;
 
 /** Coordinates input, timed movement, round completion, and leaderboard recording. */
 public class GameController {
+    private static final int BARRIER_INTERVAL = 3;
+
     private Snake snek;
     private Coin coin;
     private final GameView gameView;
@@ -142,11 +144,7 @@ public class GameController {
         if (!snek.getDead() && !game.gameWon()) {
             boolean collected = snek.move(controls.getDirection(), coin.getPos());
             if (focus != null && focus.stepCompleted()) updateMovementRate();
-            if (collected) {
-                powerCoin();
-                game.incScore();
-                if (!game.gameWon()) newCoin();
-            }
+            if (collected) collectCoin();
             controls.tickCompleted();
         }
 
@@ -268,6 +266,17 @@ public class GameController {
         gameView.setFullscreen(fullscreen, obstacle, snek, coin);
     }
 
+    private void collectCoin() {
+        powerCoin();
+        game.incScore();
+        Level level = game.getLevel();
+        if (level != null && !game.gameWon() && game.getCollected() % BARRIER_INTERVAL == 1) {
+            obstacle.addCampaignBarriers(snek, null, level);
+        }
+        gameView.updateEffects(coin, obstacle);
+        if (!game.gameWon()) newCoin();
+    }
+
     private void powerCoin() {
         CoinType type = coin.type();
         coinSpeedBonus = type == CoinType.RAINBOW ? RainbowCoin.SPEED_BONUS : 0;
@@ -279,7 +288,6 @@ public class GameController {
             game.decMaxScore(added);
         }
         game.awardCoin(coin.getPoints());
-        gameView.updateEffects(coin, obstacle);
     }
 
     private void newCoin() {
