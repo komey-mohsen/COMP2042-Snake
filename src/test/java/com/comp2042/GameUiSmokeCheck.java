@@ -224,6 +224,7 @@ public class GameUiSmokeCheck {
         GameController first = controller(stage);
         GameView firstView = (GameView) field(first, "gameView");
         Game firstGame = (Game) field(first, "game");
+        checkCampaignFocus(firstScene, first);
         Snake snake = (Snake) field(first, "snek");
         Obstacle obstacles = (Obstacle) field(first, "obstacle");
         for (int i = 1; i < firstGame.getLevel().target(); i++) firstGame.incScore();
@@ -251,6 +252,31 @@ public class GameUiSmokeCheck {
         check((boolean) field(field(second, "gameView"), "fullsize") == stage.isFullScreen(),
                 "The active level missed the fullscreen change");
         key(stage.getScene(), KeyCode.ESCAPE);
+    }
+
+    static void checkCampaignFocus(Scene scene, GameController controller) throws Exception {
+        Game game = (Game) field(controller, "game");
+        GameView view = (GameView) field(controller, "gameView");
+        Timeline clock = (Timeline) field(controller, "animation");
+        setCoin(controller, (Coin) field(controller, "coin"), new Point(19, 19));
+        key(scene, KeyCode.SPACE);
+        check(view.bestScoreLabel.getText().contains("Focus ready"), "Space spent focus before the round started");
+        key(scene, KeyCode.LEFT);
+        key(scene, KeyCode.SPACE);
+        check(clock.getRate() == game.getSpeed() / 2, "Focus did not halve the game speed");
+        check(view.bestScoreLabel.getText().contains("8 moves"), "Focus counter did not start at eight");
+        key(scene, KeyCode.P);
+        tick(controller);
+        check(view.bestScoreLabel.getText().contains("8 moves"), "Pause consumed a focus step");
+        key(scene, KeyCode.LEFT);
+        for (int step = 0; step < 7; step++) tick(controller);
+        check(clock.getRate() == game.getSpeed() / 2, "Focus expired early");
+        tick(controller);
+        check(clock.getRate() == game.getSpeed(), "Focus did not expire after eight moves");
+        key(scene, KeyCode.SPACE);
+        check(clock.getRate() == game.getSpeed(), "Focus was reusable before restart");
+        controller.restart();
+        check(view.bestScoreLabel.getText().contains("Focus ready"), "Restart did not replenish focus");
     }
 
     private static Button button(Scene scene, String caption) {
