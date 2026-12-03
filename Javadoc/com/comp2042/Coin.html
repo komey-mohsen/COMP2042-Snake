@@ -62,6 +62,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
+<li><a href="#spawnExtra(int,int,com.comp2042.Snake,com.comp2042.Obstacle,java.awt.Point)" tabindex="0">spawnExtra(int, int, Snake, Obstacle, Point)</a></li>
 <li><a href="#getPos()" tabindex="0">getPos()</a></li>
 <li><a href="#getPoints()" tabindex="0">getPoints()</a></li>
 <li><a href="#type()" tabindex="0">type()</a></li>
@@ -116,7 +117,7 @@ loadScripts(document, 'script');</script>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -142,9 +143,18 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Selects the image resource for this coin variant.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) <a href="CoinType.html" title="enum class in com.comp2042">CoinType</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type()" class="member-name-link">type</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="Coin.html" title="class in com.comp2042">Coin</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#spawnExtra(int,int,com.comp2042.Snake,com.comp2042.Obstacle,java.awt.Point)" class="member-name-link">spawnExtra</a><wbr>(int&nbsp;x,
+ int&nbsp;y,
+ <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snake,
+ <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;firstCoin)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Spawns an extra campaign coin without displacing the one already on the board.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) <a href="CoinType.html" title="enum class in com.comp2042">CoinType</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type()" class="member-name-link">type</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Identifies the variant used by the factory, scoring, and view.</div>
 </div>
 </div>
@@ -191,6 +201,29 @@ loadScripts(document, 'script');</script>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="spawnExtra(int,int,com.comp2042.Snake,com.comp2042.Obstacle,java.awt.Point)">
+<h3>spawnExtra</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="Coin.html" title="class in com.comp2042">Coin</a></span>&nbsp;<span class="element-name">spawnExtra</span><wbr><span class="parameters">(int&nbsp;x,
+ int&nbsp;y,
+ <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snake,
+ <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;firstCoin)</span></div>
+<div class="block">Spawns an extra campaign coin without displacing the one already on the board.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>x</code> - board columns</dd>
+<dd><code>y</code> - board rows</dd>
+<dd><code>snake</code> - snake occupying the board</dd>
+<dd><code>obstacle</code> - current blocks</dd>
+<dd><code>firstCoin</code> - location of the existing coin</dd>
+<dt>Returns:</dt>
+<dd>extra coin, or null if every other cell is occupied</dd>
+</dl>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="getPos()">
 <h3>getPos</h3>

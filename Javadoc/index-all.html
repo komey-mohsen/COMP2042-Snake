@@ -60,6 +60,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Starts focus if the charge is still available.</div>
 </dd>
+<dt><a href="com/comp2042/Obstacle.html#addCampaignBarriers(com.comp2042.Snake,java.awt.Point,com.comp2042.Level)" class="member-name-link">addCampaignBarriers(Snake, Point, Level)</a> - Method in class com.comp2042.<a href="com/comp2042/Obstacle.html" title="class in com.comp2042">Obstacle</a></dt>
+<dd>
+<div class="block">Adds up to two campaign blocks away from the next two possible moves.</div>
+</dd>
 <dt><a href="com/comp2042/Game.html#addPoints(int)" class="member-name-link">addPoints(int)</a> - Method in class com.comp2042.<a href="com/comp2042/Game.html" title="class in com.comp2042">Game</a></dt>
 <dd>
 <div class="block">Adds points to the round total.</div>
@@ -282,6 +286,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/comp2042/Direction.html#DOWN" class="member-name-link">DOWN</a> - Enum constant in enum class com.comp2042.<a href="com/comp2042/Direction.html" title="enum class in com.comp2042">Direction</a></dt>
 <dd>
 <div class="block">Steps toward the bottom of the board.</div>
+</dd>
+<dt><a href="com/comp2042/GameView.html#drawGrid(com.comp2042.Coin,com.comp2042.Coin,com.comp2042.Snake,com.comp2042.Obstacle)" class="member-name-link">drawGrid(Coin, Coin, Snake, Obstacle)</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
+<dd>
+<div class="block">Draws a board that can contain two collectibles.</div>
 </dd>
 <dt><a href="com/comp2042/GameView.html#drawGrid(com.comp2042.Coin,com.comp2042.Snake,com.comp2042.Obstacle)" class="member-name-link">drawGrid(Coin, Snake, Obstacle)</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
 <dd>
@@ -861,6 +869,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Resolves a move and checks the final destination before mutating the body.</div>
 </dd>
+<dt><a href="com/comp2042/Snake.html#move(com.comp2042.Direction,java.awt.Point,java.awt.Point)" class="member-name-link">move(Direction, Point, Point)</a> - Method in class com.comp2042.<a href="com/comp2042/Snake.html" title="class in com.comp2042">Snake</a></dt>
+<dd>
+<div class="block">Moves toward either coin, using the same growth and collision rules for both.</div>
+</dd>
 <dt><a href="com/comp2042/ComboScoring.html#multiplier()" class="member-name-link">multiplier()</a> - Method in class com.comp2042.<a href="com/comp2042/ComboScoring.html" title="class in com.comp2042">ComboScoring</a></dt>
 <dd>
 <div class="block">Returns the multiplier now available to the player.</div>
@@ -1025,6 +1037,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Fits the board to the available viewport and redraws it.</div>
 </dd>
+<dt><a href="com/comp2042/GameView.html#resizeBoard(double,double,com.comp2042.Obstacle,com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Coin)" class="member-name-link">resizeBoard(double, double, Obstacle, Snake, Coin, Coin)</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
+<dd>
+<div class="block">Fits the board to the viewport without dropping an extra coin from the redraw.</div>
+</dd>
 <dt><a href="com/comp2042/SnakeSprites.Kind.html#resourcePath()" class="member-name-link">resourcePath()</a> - Method in enum class com.comp2042.<a href="com/comp2042/SnakeSprites.Kind.html" title="enum class in com.comp2042">SnakeSprites.Kind</a></dt>
 <dd>
 <div class="block">Locates the corresponding bundled sprite.</div>
@@ -1100,6 +1116,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Updates fullscreen rendering and redraws the board.</div>
 </dd>
+<dt><a href="com/comp2042/GameView.html#setFullscreen(boolean,com.comp2042.Obstacle,com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Coin)" class="member-name-link">setFullscreen(boolean, Obstacle, Snake, Coin, Coin)</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
+<dd>
+<div class="block">Updates fullscreen rendering with both active coin positions.</div>
+</dd>
 <dt><a href="com/comp2042/GameView.html#showCampaignMedal(com.comp2042.CampaignMedals.Result)" class="member-name-link">showCampaignMedal(CampaignMedals.Result)</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
 <dd>
 <div class="block">Shows the earned medal and whether the best result was saved.</div>
@@ -1173,6 +1193,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/comp2042/CoinType.html#spawn(com.comp2042.Game,com.comp2042.Snake,com.comp2042.Obstacle)" class="member-name-link">spawn(Game, Snake, Obstacle)</a> - Method in enum class com.comp2042.<a href="com/comp2042/CoinType.html" title="enum class in com.comp2042">CoinType</a></dt>
 <dd>
 <div class="block">Creates the selected variant in a free cell.</div>
+</dd>
+<dt><a href="com/comp2042/Coin.html#spawnExtra(int,int,com.comp2042.Snake,com.comp2042.Obstacle,java.awt.Point)" class="member-name-link">spawnExtra(int, int, Snake, Obstacle, Point)</a> - Static method in class com.comp2042.<a href="com/comp2042/Coin.html" title="class in com.comp2042">Coin</a></dt>
+<dd>
+<div class="block">Spawns an extra campaign coin without displacing the one already on the board.</div>
 </dd>
 <dt><a href="com/comp2042/Level.html#speed()" class="member-name-link">speed()</a> - Method in record class com.comp2042.<a href="com/comp2042/Level.html" title="class in com.comp2042">Level</a></dt>
 <dd>
