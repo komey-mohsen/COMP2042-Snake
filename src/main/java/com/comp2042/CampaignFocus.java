@@ -7,6 +7,9 @@ final class CampaignFocus {
     private boolean used;
     private int stepsRemaining;
 
+    /** Starts an attempt with a ready charge. */
+    CampaignFocus() { }
+
     /**
      * Starts focus if the charge is still available.
      * @return whether the slowdown just started
@@ -28,13 +31,13 @@ final class CampaignFocus {
         return stepsRemaining == 0;
     }
 
-    /** @return movement rate multiplier while the effect is active */
+    /** {@return movement rate multiplier for the current state} */
     double rateFactor() { return stepsRemaining > 0 ? SLOW_RATE : 1.0; }
 
-    /** @return remaining slowed steps */
+    /** {@return remaining slowed steps} */
     int stepsRemaining() { return stepsRemaining; }
 
-    /** @return whether the charge has already been used this attempt */
+    /** {@return whether the charge has already been used this attempt} */
     boolean used() { return used; }
 
     /** Replenishes the charge and clears any remaining slowdown. */

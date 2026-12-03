@@ -44,7 +44,7 @@ final class CampaignMedals {
         this.preferences = preferences;
     }
 
-    /** @return the campaign progress store for the current user */
+    /** {@return the campaign progress store for the current user} */
     static CampaignMedals local() {
         try {
             return new CampaignMedals(Preferences.userNodeForPackage(CampaignMedals.class).node("campaign"));
