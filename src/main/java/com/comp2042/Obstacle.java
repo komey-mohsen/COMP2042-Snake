@@ -50,6 +50,33 @@ public class Obstacle {
         return place(snek, List.of(coin.getPos()), Math.min(amount, 50 - obstacles.size()));
     }
 
+    /**
+     * Adds up to two campaign blocks away from the next two possible moves.
+     * @param snake snake to protect
+     * @param remainingCoin a coin still on the field, or null if absent
+     * @param level campaign rules, including the target and edge behaviour
+     * @return number of new blocks that fit safely
+     */
+    int addCampaignBarriers(Snake snake, Point remainingCoin, Level level) {
+        int capacity = x * y - obstacles.size() - 2 - level.target();
+        if (capacity <= 0) return 0;
+
+        Point head = snake.getHead();
+        List<Point> protectedCells = new ArrayList<>();
+        if (remainingCoin != null) protectedCells.add(remainingCoin);
+        for (int dx = -2; dx <= 2; dx++) {
+            int reach = 2 - Math.abs(dx);
+            for (int dy = -reach; dy <= reach; dy++) {
+                int column = head.x + dx;
+                int row = head.y + dy;
+                protectedCells.add(level.wraps()
+                        ? new Point(Math.floorMod(column, x), Math.floorMod(row, y))
+                        : new Point(column, row));
+            }
+        }
+        return place(snake, protectedCells, Math.min(2, capacity));
+    }
+
     private int place(Snake snake, List<Point> protectedCells, int amount) {
         Point head = snake.getHead();
         List<Point> occupied = snake.getBody();

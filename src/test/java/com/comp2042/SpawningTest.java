@@ -10,6 +10,41 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class SpawningTest {
     @Test
+    void campaignBarriersProtectTheWrapRouteAndExistingCoin() {
+        Level ocean = Level.ALL.get(1);
+        Obstacle obstacles = new Obstacle(Level.SIZE, Level.SIZE, new Random(42));
+        obstacles.reset(ocean);
+        Snake snake = new Snake(Level.SIZE, Level.SIZE, ocean.wraps(), obstacles);
+        for (int move = 0; move < Level.SIZE / 2; move++) snake.move(Direction.LEFT, null);
+        Point coin = new Point(7, 7);
+        var original = obstacles.getObstacles();
+        for (int release = 0; release < 4; release++) {
+            assertEquals(2, obstacles.addCampaignBarriers(snake, coin, ocean));
+        }
+        var additions = obstacles.getObstacles();
+        additions.removeAll(original);
+        for (Point block : additions) {
+            int dx = Math.abs(block.x - snake.getHead().x);
+            int dy = Math.abs(block.y - snake.getHead().y);
+            assertTrue(Math.min(dx, Level.SIZE - dx) + Math.min(dy, Level.SIZE - dy) > 2);
+            assertFalse(snake.getBody().contains(block));
+            assertNotEquals(coin, block);
+        }
+        assertTrue(BoardCells.allFreeCellsConnected(Level.SIZE, Level.SIZE, obstacles.getObstacles(), snake.getHead()));
+        obstacles.reset(ocean);
+        assertEquals(original, obstacles.getObstacles());
+    }
+
+    @Test
+    void campaignBarriersNeverConsumeSpaceNeededForTheCoinTarget() {
+        Level level = new Level(1, "Small board", 6, 4, "#000", "#111", "#fff");
+        Obstacle obstacles = new Obstacle(3, 2);
+        Snake snake = new Snake(3, 2, false, obstacles);
+        assertEquals(0, obstacles.addCampaignBarriers(snake, null, level));
+        assertEquals(0, obstacles.count());
+    }
+
+    @Test
     void freeCellEnumerationIncludesFirstAndLastColumns() {
         assertEquals(List.of(new Point(0, 0), new Point(2, 0)),
                 BoardCells.freeCells(3, 1, List.of(new Point(1, 0))));
