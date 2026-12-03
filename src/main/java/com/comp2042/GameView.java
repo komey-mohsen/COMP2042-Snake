@@ -326,6 +326,10 @@ public class GameView {
      * @param obstacle Current obstacles
      */
     public void updateEffects(Coin collected, Obstacle obstacle) {
+        if (game.getLevel() != null) {
+            effectLabel.setText("Barriers: " + obstacle.count());
+            return;
+        }
         String effect;
         if (!game.isPowerUp()) effect = "Power-ups disabled";
         else if (collected != null && collected.type() == CoinType.RAINBOW) effect = "Speed boost until the next coin";

@@ -219,7 +219,8 @@ public class MainMenuController {
                 + (level == null ? "" : "\nSpace: half speed for 8 moves, once per attempt"));
         controlsHelp.setWrapText(true);
         Label coinHelp = new Label(level != null
-                ? "Clear the coin target to earn Bronze. Reach a ×3 combo for Silver or ×5 for Gold."
+                ? "New barriers appear after the first coin, then every three coins.\n"
+                    + "Clear the coin target for Bronze. Reach a ×3 combo for Silver or ×5 for Gold."
                 : game.isPowerUp()
                 ? "Red: +5 | Gold: +15 | Other coins: +5\n"
                     + "Rainbow: faster movement | Blue: edge wrapping\n"
