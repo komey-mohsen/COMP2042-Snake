@@ -220,6 +220,7 @@ public class MainMenuController {
         controlsHelp.setWrapText(true);
         Label coinHelp = new Label(level != null
                 ? "New barriers appear after the first coin, then every three coins.\n"
+                    + "An extra coin sometimes appears. Collect either one.\n"
                     + "Clear the coin target for Bronze. Reach a ×3 combo for Silver or ×5 for Gold."
                 : game.isPowerUp()
                 ? "Red: +5 | Gold: +15 | Other coins: +5\n"

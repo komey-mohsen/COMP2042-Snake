@@ -68,8 +68,14 @@ public class GameUiSmokeCheck {
     }
 
     static void setCoin(GameController controller, Coin coin, Point position) throws Exception {
-        Field location = Coin.class.getDeclaredField("pos"); location.setAccessible(true); location.set(coin, position);
+        setCoinLocation(coin, position);
         Field current = GameController.class.getDeclaredField("coin"); current.setAccessible(true); current.set(controller, coin);
+    }
+
+    private static void setCoinLocation(Coin coin, Point position) throws Exception {
+        Field location = Coin.class.getDeclaredField("pos");
+        location.setAccessible(true);
+        location.set(coin, position);
     }
 
     static void tick(GameController controller) throws Exception {
@@ -226,10 +232,21 @@ public class GameUiSmokeCheck {
         Game firstGame = (Game) field(first, "game");
         checkCampaignFocus(firstScene, first);
         key(firstScene, KeyCode.LEFT);
-        for (int i = 0; i < firstGame.getLevel().target(); i++) {
-            collectAdjacentCampaignCoin(firstScene, first);
-            if (i == 0) check(firstView.effectLabel.getText().equals("Barriers: 2"), "The first coin did not spawn barriers");
+        collectAdjacentCampaignCoin(firstScene, first, (Coin) field(first, "coin"));
+        check(firstView.effectLabel.getText().equals("Barriers: 2"), "The first coin did not spawn barriers");
+        Coin original = (Coin) field(first, "coin");
+        Coin extra = (Coin) field(first, "extraCoin");
+        check(extra != null && !original.getPos().equals(extra.getPos()), "Two distinct coins did not spawn");
+        checkExtraCoinDrawing(first, firstView, original, extra);
+        Point originalPosition = original.getPos();
+        collectAdjacentCampaignCoin(firstScene, first, extra);
+        check(firstGame.getCollected() == 2, "The extra coin did not count toward the target");
+        check(field(first, "coin") == original && original.getPos().equals(originalPosition),
+                "Collecting the extra coin moved the original coin");
+        for (int collected = 2; collected < firstGame.getLevel().target(); collected++) {
+            collectAdjacentCampaignCoin(firstScene, first, (Coin) field(first, "coin"));
         }
+        check(field(first, "coin") == null && field(first, "extraCoin") == null, "A won level retained coins");
         check(firstView.scoreSaveLabel.getText().contains("Medal: Gold"), "A winning five-coin chain did not show Gold");
         check(views.getCampaignMedals().bestFor(firstGame.getLevel()) == CampaignMedals.Medal.GOLD,
                 "The level chooser store did not receive the earned medal");
@@ -241,7 +258,17 @@ public class GameUiSmokeCheck {
         check(secondGame.getLevel().number() == 2, "Next level did not open level 2");
         Obstacle reefs = (Obstacle) field(second, "obstacle");
         check(reefs.getObstacles().equals(secondGame.getLevel().wallCells()), "Level 2 reefs were not loaded");
+        Scene secondScene = stage.getScene();
+        key(secondScene, KeyCode.LEFT);
+        collectAdjacentCampaignCoin(secondScene, second, (Coin) field(second, "coin"));
+        Coin survivingExtra = (Coin) field(second, "extraCoin");
+        check(survivingExtra != null, "Level 2 did not receive an extra coin");
+        Point extraPosition = survivingExtra.getPos();
+        collectAdjacentCampaignCoin(secondScene, second, (Coin) field(second, "coin"));
+        check(field(second, "coin") == survivingExtra && survivingExtra.getPos().equals(extraPosition),
+                "Collecting the original coin moved the extra coin");
         second.restart();
+        check(field(second, "extraCoin") == null, "Restart retained an extra coin");
         check(reefs.getObstacles().equals(secondGame.getLevel().wallCells()), "Restart changed the authored layout");
         check(((SessionControls) field(first, "controls")).getState() == SessionControls.State.CLOSED,
                 "The previous level was not closed");
@@ -254,18 +281,40 @@ public class GameUiSmokeCheck {
         key(stage.getScene(), KeyCode.ESCAPE);
     }
 
-    private static void collectAdjacentCampaignCoin(Scene scene, GameController controller) throws Exception {
+    private static void checkExtraCoinDrawing(GameController controller, GameView view, Coin first, Coin extra)
+            throws Exception {
+        Snake snake = (Snake) field(controller, "snek");
+        Obstacle obstacles = (Obstacle) field(controller, "obstacle");
+        BoardLayout layout = (BoardLayout) field(view, "boardLayout");
+        BoardLayout.Cell cell = layout.bounds(extra.getPos());
+        int x = (int) (cell.x() + cell.size() / 2);
+        int y = (int) (cell.y() + cell.size() / 2);
+        int withExtra = view.gridCanvas.snapshot(null, null).getPixelReader().getArgb(x, y);
+        view.drawGrid(first, snake, obstacles);
+        int withoutExtra = view.gridCanvas.snapshot(null, null).getPixelReader().getArgb(x, y);
+        check(withExtra != withoutExtra, "The extra coin was not drawn");
+        controller.resizeBoard(view.gridCanvas.getWidth(), view.gridCanvas.getHeight());
+        int resized = view.gridCanvas.snapshot(null, null).getPixelReader().getArgb(x, y);
+        check(resized == withExtra, "Resizing dropped the extra coin");
+    }
+
+    private static void collectAdjacentCampaignCoin(Scene scene, GameController controller, Coin target) throws Exception {
         Snake snake = (Snake) field(controller, "snek");
         Obstacle obstacles = (Obstacle) field(controller, "obstacle");
         SessionControls controls = (SessionControls) field(controller, "controls");
+        Coin first = (Coin) field(controller, "coin");
+        Coin other = target == first ? (Coin) field(controller, "extraCoin") : first;
+        int before = ((Game) field(controller, "game")).getCollected();
         for (Direction direction : Direction.values()) {
             if (!controls.getDirection().canTurnTo(direction)) continue;
             Point next = direction.destinationFrom(snake.getHead());
             if (next.x < 0 || next.x >= Level.SIZE || next.y < 0 || next.y >= Level.SIZE) continue;
-            if (obstacles.occupies(next) || snake.getBody().contains(next)) continue;
+            if (obstacles.occupies(next) || snake.getBody().contains(next)
+                    || (other != null && next.equals(other.getPos()))) continue;
             key(scene, KeyCode.valueOf(direction.name()));
-            setCoin(controller, (Coin) field(controller, "coin"), next);
+            setCoinLocation(target, next);
             tick(controller);
+            check(((Game) field(controller, "game")).getCollected() == before + 1, "The adjacent coin was not collected");
             return;
         }
         throw new AssertionError("No safe move in the campaign smoke check");
@@ -374,7 +423,7 @@ public class GameUiSmokeCheck {
         secondStage.close();
         check(secondClock.getStatus() == Animation.Status.STOPPED, "Closing window left timeline active");
         check(((Timeline) field(second, "hud")).getStatus() == Animation.Status.STOPPED, "Closed HUD clock kept running");
-        System.out.println("PASS: campaign layouts, focus, medals and progression; classic gameplay, scoring and cleanup");
+        System.out.println("PASS: campaign barriers, extra coins, focus, medals and progression; classic gameplay and cleanup");
     }
     public static void main(String[] args) throws Exception {
         Platform.startup(() -> Platform.setImplicitExit(false));
