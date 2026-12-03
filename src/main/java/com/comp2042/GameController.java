@@ -13,9 +13,11 @@ import java.util.Random;
 /** Coordinates input, timed movement, round completion, and leaderboard recording. */
 public class GameController {
     private static final int BARRIER_INTERVAL = 3;
+    private static final int EXTRA_COIN_INTERVAL = 4;
 
     private Snake snek;
     private Coin coin;
+    private Coin extraCoin;
     private final GameView gameView;
     private final Game game;
     private final Stage stage;
@@ -142,19 +144,23 @@ public class GameController {
     private void tick() {
         if (controls.getState() != SessionControls.State.RUNNING) return;
         if (!snek.getDead() && !game.gameWon()) {
-            boolean collected = snek.move(controls.getDirection(), coin.getPos());
+            var extraPosition = extraCoin == null ? null : extraCoin.getPos();
+            boolean collected = snek.move(controls.getDirection(), coin.getPos(), extraPosition);
             if (focus != null && focus.stepCompleted()) updateMovementRate();
-            if (collected) collectCoin();
+            if (collected) collectCoin(snek.getHead().equals(extraPosition) ? extraCoin : coin);
             controls.tickCompleted();
         }
 
-        if (game.gameWon()) coin = null;
+        if (game.gameWon()) {
+            coin = null;
+            extraCoin = null;
+        }
         if (snek.getDead() || game.gameWon()) {
             controls.finish();
             recordRound();
         }
         if (!snek.getDead() || snek.hitSelf()) {
-            gameView.drawGrid(coin, snek, obstacle);
+            gameView.drawGrid(coin, extraCoin, snek, obstacle);
         }
         gameView.gameWon();
         gameView.gameOver(snek);
@@ -222,6 +228,7 @@ public class GameController {
         loadBest();
         snek = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         coin = new Coin(game.getWidth(), game.getHeight(), snek, obstacle);
+        extraCoin = null;
 
         coinSpeedBonus = 0;
         if (focus != null) focus.reset();
@@ -254,7 +261,7 @@ public class GameController {
      */
     public void resizeBoard(double width, double height) {
         if (controls.getState() != SessionControls.State.CLOSED) {
-            gameView.resizeBoard(width, height, obstacle, snek, coin);
+            gameView.resizeBoard(width, height, obstacle, snek, coin, extraCoin);
         }
     }
 
@@ -263,31 +270,41 @@ public class GameController {
      * @param fullscreen Whether the stage is now fullscreen
      */
     public void fullscreenChanged(boolean fullscreen) {
-        gameView.setFullscreen(fullscreen, obstacle, snek, coin);
+        gameView.setFullscreen(fullscreen, obstacle, snek, coin, extraCoin);
     }
 
-    private void collectCoin() {
-        powerCoin();
+    private void collectCoin(Coin collected) {
+        powerCoin(collected);
         game.incScore();
-        Level level = game.getLevel();
-        if (level != null && !game.gameWon() && game.getCollected() % BARRIER_INTERVAL == 1) {
-            obstacle.addCampaignBarriers(snek, null, level);
-        }
-        gameView.updateEffects(coin, obstacle);
-        if (!game.gameWon()) newCoin();
+        if (!game.gameWon()) refillBoard(collected);
+        gameView.updateEffects(collected, obstacle);
     }
 
-    private void powerCoin() {
-        CoinType type = coin.type();
+    private void refillBoard(Coin collected) {
+        if (collected == coin) coin = extraCoin;
+        extraCoin = null;
+
+        Level level = game.getLevel();
+        if (level != null && game.getCollected() % BARRIER_INTERVAL == 1) {
+            obstacle.addCampaignBarriers(snek, coin == null ? null : coin.getPos(), level);
+        }
+        if (coin == null) newCoin();
+        if (level != null && game.getCollected() % EXTRA_COIN_INTERVAL == 1) {
+            extraCoin = Coin.spawnExtra(game.getWidth(), game.getHeight(), snek, obstacle, coin.getPos());
+        }
+    }
+
+    private void powerCoin(Coin collected) {
+        CoinType type = collected.type();
         coinSpeedBonus = type == CoinType.RAINBOW ? RainbowCoin.SPEED_BONUS : 0;
         updateMovementRate();
         snek.ignoreBorders(type == CoinType.BLUE);
         if (type == CoinType.SILVER) {
             int variation = Math.max(1, game.getWidth() * game.getHeight() / 20);
-            int added = obstacle.newObstacles(snek, coin, random.nextInt(variation) + 3);
+            int added = obstacle.newObstacles(snek, collected, random.nextInt(variation) + 3);
             game.decMaxScore(added);
         }
-        game.awardCoin(coin.getPoints());
+        game.awardCoin(collected.getPoints());
     }
 
     private void newCoin() {
