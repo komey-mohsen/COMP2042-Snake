@@ -118,8 +118,20 @@ public class GameView {
      * @param coin Current coin
      */
     public void setFullscreen(boolean fullScreen, Obstacle obstacle, Snake snek, Coin coin) {
+        setFullscreen(fullScreen, obstacle, snek, coin, null);
+    }
+
+    /**
+     * Updates fullscreen rendering with both active coin positions.
+     * @param fullScreen whether fullscreen is enabled
+     * @param obstacle current obstacles
+     * @param snek current snake
+     * @param coin first coin, or null
+     * @param extraCoin second coin, or null
+     */
+    void setFullscreen(boolean fullScreen, Obstacle obstacle, Snake snek, Coin coin, Coin extraCoin) {
         fullsize = fullScreen;
-        resizeBoard(viewportWidth, viewportHeight, obstacle, snek, coin);
+        resizeBoard(viewportWidth, viewportHeight, obstacle, snek, coin, extraCoin);
     }
 
     /**
@@ -131,6 +143,19 @@ public class GameView {
      * @param coin Current coin
      */
     public void resizeBoard(double width, double height, Obstacle obstacle, Snake snek, Coin coin) {
+        resizeBoard(width, height, obstacle, snek, coin, null);
+    }
+
+    /**
+     * Fits the board to the viewport without dropping an extra coin from the redraw.
+     * @param width available width in pixels
+     * @param height available height in pixels
+     * @param obstacle current obstacles
+     * @param snek current snake
+     * @param coin first coin, or null
+     * @param extraCoin second coin, or null
+     */
+    void resizeBoard(double width, double height, Obstacle obstacle, Snake snek, Coin coin, Coin extraCoin) {
         if (width <= 0 || height <= 0) return;
         viewportWidth = width;
         viewportHeight = height;
@@ -141,7 +166,7 @@ public class GameView {
         double fullScale = boardLayout.cellSize() / baseLayout.cellSize();
         gameOverLabel.setFont(new Font("Segoe UI", 25 * fullScale));
         gameWonLabel.setFont(new Font("Segoe UI", 25 * fullScale));
-        drawGrid(coin, snek, obstacle);
+        drawGrid(coin, extraCoin, snek, obstacle);
     }
 
     /**
@@ -151,6 +176,17 @@ public class GameView {
      * @param obstacle Current obstacles
      */
     public void drawGrid(Coin coin, Snake snek, Obstacle obstacle) {
+        drawGrid(coin, null, snek, obstacle);
+    }
+
+    /**
+     * Draws a board that can contain two collectibles.
+     * @param coin first coin, or null
+     * @param extraCoin second coin, or null
+     * @param snek current snake
+     * @param obstacle current obstacles, or null
+     */
+    void drawGrid(Coin coin, Coin extraCoin, Snake snek, Obstacle obstacle) {
         Level level = game.getLevel();
         gc.setFill(new javafx.scene.paint.LinearGradient(0.1, 0, 0.85, 1, true, javafx.scene.paint.CycleMethod.NO_CYCLE, new javafx.scene.paint.Stop(0, javafx.scene.paint.Color.web(level == null ? "#201b40" : level.background())), new javafx.scene.paint.Stop(0.53, javafx.scene.paint.Color.web(level == null ? "#281631" : level.background())), new javafx.scene.paint.Stop(1, javafx.scene.paint.Color.web(level == null ? "#57192f" : level.endColor()))));
         gc.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
@@ -167,15 +203,8 @@ public class GameView {
             double line = Math.min(gridCanvas.getHeight() - 0.5, y * cellSize + 0.5);
             gc.strokeLine(0, line, gridCanvas.getWidth(), line);
         }
-        if (coin != null) {
-            BoardLayout.Cell cell = boardLayout.bounds(coin.getPos());
-            gc.save();
-            try {
-                gc.translate(cell.x() + cell.size() / 2, cell.y() + cell.size() / 2);
-                gc.scale(cell.size(), cell.size());
-                BoardArtwork.coin(gc, coin);
-            } finally { gc.restore(); }
-        }
+        drawCoin(coin);
+        drawCoin(extraCoin);
 
         for (SnakeSprites.Part part : SnakeSprites.layout(snek.getBody(), snek.getHead(),
                 snek.getSnakeDir(), snek.getBodyDirections())) {
@@ -188,6 +217,19 @@ public class GameView {
                 BoardLayout.Cell cell = boardLayout.bounds(point);
                 gc.fillRect(cell.x(), cell.y(), cell.size(), cell.size());
             }
+        }
+    }
+
+    private void drawCoin(Coin coin) {
+        if (coin == null) return;
+        BoardLayout.Cell cell = boardLayout.bounds(coin.getPos());
+        gc.save();
+        try {
+            gc.translate(cell.x() + cell.size() / 2, cell.y() + cell.size() / 2);
+            gc.scale(cell.size(), cell.size());
+            BoardArtwork.coin(gc, coin);
+        } finally {
+            gc.restore();
         }
     }
 
