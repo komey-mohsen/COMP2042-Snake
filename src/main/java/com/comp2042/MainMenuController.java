@@ -161,6 +161,8 @@ public class MainMenuController {
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snek, obstacle);
 
         GameView gameView = new GameView(game);
+        gameView.makeScene(snek, coin);
+        gameView.updateEffects(null, obstacle);
         GameController controller = new GameController(snek, coin, game, gameView, obstacle, gameStage, viewManager.getHighScores());
         StackPane gamePane = new StackPane();
         BorderPane root = new BorderPane(gamePane);
@@ -174,8 +176,6 @@ public class MainMenuController {
         }
         gameScene.setOnKeyPressed(controller::handle);
 
-        gameView.makeScene(snek, coin);
-        gameView.updateEffects(null, obstacle);
         gamePane.setMinSize(0, 0);
         gamePane.widthProperty().addListener((observable, before, after) ->
                 controller.resizeBoard(gamePane.getWidth(), gamePane.getHeight()));
@@ -206,7 +206,8 @@ public class MainMenuController {
         HBox buttons = new HBox(12, gameView.scoreLabel, restartButton, pauseButton);
         buttons.setAlignment(Pos.CENTER);
         Label controlsHelp = new Label("Arrows: move / resume | P: pause | R / Tab: restart\n"
-                + "Esc: menu | F11 or + / -: fullscreen");
+                + "Esc: menu | F11 or + / -: fullscreen"
+                + (level == null ? "" : "\nSpace: half speed for 8 moves, once per attempt"));
         controlsHelp.setWrapText(true);
         Label coinHelp = new Label(game.isPowerUp()
                 ? "Red: +5 | Gold: +15 | Other coins: +5\n"

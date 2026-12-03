@@ -31,7 +31,7 @@ public class GameView {
     public Label effectLabel;
     /** Combo multiplier and timing. */
     public Label comboLabel;
-    /** Best classic score or current campaign level. */
+    /** Best classic score or remaining campaign focus. */
     public Label bestScoreLabel;
     /** Status of the most recent classic score write. */
     public Label scoreSaveLabel;
@@ -265,8 +265,24 @@ public class GameView {
      */
     public void updateBestScore(int best, boolean newRecord) {
         displayedBest = best;
-        if (bestScoreLabel != null && game.getLevel() != null) { bestScoreLabel.setText(game.getLevel().toString()); return; }
+        if (game.getLevel() != null) return;
         if (bestScoreLabel != null) bestScoreLabel.setText("Best: " + best + (newRecord ? " · new record!" : ""));
+    }
+
+    /**
+     * Displays the available charge or the number of slowed moves left.
+     * @param focus campaign slowdown state
+     */
+    void showFocus(CampaignFocus focus) {
+        if (bestScoreLabel == null) return;
+        int remaining = focus.stepsRemaining();
+        if (sessionState == SessionControls.State.FINISHED) {
+            bestScoreLabel.setText(focus.used() ? "Focus used this attempt" : "Focus unused this attempt");
+        } else if (remaining > 0) {
+            bestScoreLabel.setText("Focus active | " + remaining + " moves left");
+        } else {
+            bestScoreLabel.setText(focus.used() ? "Focus spent" : "Focus ready | Press Space while moving");
+        }
     }
 
     /**

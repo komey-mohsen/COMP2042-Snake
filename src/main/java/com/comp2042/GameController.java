@@ -21,9 +21,11 @@ public class GameController {
 
     private final SessionControls controls;
     private final HighScoreStore highScores;
+    private final CampaignFocus focus;
     private final Random random = new Random();
     private boolean roundRecorded;
     private int bestAtStart;
+    private double coinSpeedBonus;
 
     /**
      * Creates a controller backed by the default local leaderboard.
@@ -58,11 +60,13 @@ public class GameController {
 
         this.obstacle = obstacle;
         this.highScores = highScores;
+        focus = game.getLevel() == null ? null : new CampaignFocus();
         controls = new SessionControls(this::startClock, this::stopClock);
         animation.setCycleCount(Animation.INDEFINITE);
         animation.setRate(game.getSpeed());
         hud.setCycleCount(Animation.INDEFINITE);
         loadBest();
+        if (focus != null) gameView.showFocus(focus);
     }
 
     private final Timeline animation = new Timeline(new KeyFrame(Duration.seconds(1), event -> tick()));
@@ -91,7 +95,11 @@ public class GameController {
     private void refreshHud() {
         gameView.showSessionState(controls.getState());
         gameView.updateScoreLabel();
-        gameView.updateBestScore(Math.max(bestAtStart, game.getScorePoints()), game.getScorePoints() > bestAtStart);
+        if (focus == null) {
+            gameView.updateBestScore(Math.max(bestAtStart, game.getScorePoints()), game.getScorePoints() > bestAtStart);
+        } else {
+            gameView.showFocus(focus);
+        }
     }
 
     /** Saves once per round; storage failures stay pending in the shared store and never end gameplay. */
@@ -107,6 +115,7 @@ public class GameController {
         if (controls.getState() != SessionControls.State.RUNNING) return;
         if (!snek.getDead() && !game.gameWon()) {
             boolean collected = snek.move(controls.getDirection(), coin.getPos());
+            if (focus != null && focus.stepCompleted()) updateMovementRate();
             if (collected) {
                 powerCoin();
                 game.incScore();
@@ -139,6 +148,14 @@ public class GameController {
         if (!finished && requested != null) {
             controls.requestDirection(requested);
             refreshHud();
+        }
+
+        if (focus != null && event.getCode() == KeyCode.SPACE) {
+            if (controls.getState() == SessionControls.State.RUNNING && focus.activate()) {
+                updateMovementRate();
+                refreshHud();
+            }
+            event.consume();
         }
 
         if (event.getCode().equals(KeyCode.P)) {
@@ -182,7 +199,9 @@ public class GameController {
         snek = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         coin = new Coin(game.getWidth(), game.getHeight(), snek, obstacle);
 
-        animation.setRate(game.getSpeed());
+        coinSpeedBonus = 0;
+        if (focus != null) focus.reset();
+        updateMovementRate();
 
         gameView.gameWon();
         gameView.gameOver(snek);
@@ -225,8 +244,8 @@ public class GameController {
 
     private void powerCoin() {
         CoinType type = coin.type();
-        double speedBonus = type == CoinType.RAINBOW ? RainbowCoin.SPEED_BONUS : 0;
-        animation.setRate(game.getSpeed() + speedBonus);
+        coinSpeedBonus = type == CoinType.RAINBOW ? RainbowCoin.SPEED_BONUS : 0;
+        updateMovementRate();
         snek.ignoreBorders(type == CoinType.BLUE);
         if (type == CoinType.SILVER) {
             int variation = Math.max(1, game.getWidth() * game.getHeight() / 20);
@@ -240,5 +259,10 @@ public class GameController {
     private void newCoin() {
         CoinType type = CoinType.fromRoll(random.nextInt(12), game.isPowerUp(), obstacle.count() > 0);
         coin = type.spawn(game, snek, obstacle);
+    }
+
+    private void updateMovementRate() {
+        double factor = focus == null ? 1.0 : focus.rateFactor();
+        animation.setRate((game.getSpeed() + coinSpeedBonus) * factor);
     }
 }
