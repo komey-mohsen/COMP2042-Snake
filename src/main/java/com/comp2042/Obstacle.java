@@ -47,16 +47,20 @@ public class Obstacle {
     public int newObstacles(Snake snek, Coin coin, int amount) {
         if (amount < 0) throw new IllegalArgumentException("Obstacle amount cannot be negative");
         if (amount == 0 || obstacles.size() >= 50) return 0;
-        List<Point> occupied = new ArrayList<>(snek.getBody());
-        occupied.add(snek.getHead());
-        occupied.add(coin.getPos());
+        return place(snek, List.of(coin.getPos()), Math.min(amount, 50 - obstacles.size()));
+    }
+
+    private int place(Snake snake, List<Point> protectedCells, int amount) {
+        Point head = snake.getHead();
+        List<Point> occupied = snake.getBody();
+        occupied.add(head);
+        occupied.addAll(protectedCells);
         occupied.addAll(obstacles);
         List<Point> free = BoardCells.freeCells(x, y, occupied);
         Collections.shuffle(free, random);
         int added = 0;
-        Point head = snek.getHead();
         for (Point candidate : free) {
-            if (added >= amount || obstacles.size() >= 50) break;
+            if (added >= amount) break;
             obstacles.add(candidate);
             if (BoardCells.allFreeCellsConnected(x, y, obstacles, head)) added++;
             else obstacles.remove(obstacles.size() - 1);
