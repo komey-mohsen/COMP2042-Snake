@@ -84,6 +84,6 @@ public class ViewManager {
      */
     public HighScoreStore getHighScores() { return highScores; }
 
-    /** @return campaign progress shared across menus and rounds */
+    /** {@return campaign progress shared across menus and rounds} */
     CampaignMedals getCampaignMedals() { return campaignMedals; }
 }

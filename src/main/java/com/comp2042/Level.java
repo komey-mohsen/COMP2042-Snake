@@ -84,7 +84,7 @@ public record Level(int number, String name, double speed, int target,
         walls = List.copyOf(walls);
     }
 
-    /** Returns fresh coordinates for a round's obstacle layout. */
+    /** {@return fresh coordinates for a round's obstacle layout} */
     List<Point> wallCells() {
         var cells = new ArrayList<Point>();
         for (Wall wall : walls) {
