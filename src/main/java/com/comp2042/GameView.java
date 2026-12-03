@@ -33,7 +33,7 @@ public class GameView {
     public Label comboLabel;
     /** Best classic score or remaining campaign focus. */
     public Label bestScoreLabel;
-    /** Status of the most recent classic score write. */
+    /** Classic save feedback or the campaign medal earned on completion. */
     public Label scoreSaveLabel;
     private int displayedBest;
     private Boolean scoreSaved;
@@ -77,7 +77,7 @@ public class GameView {
         gameOverLabel.getStylesheets().add(css);
         gameOverLabel.setVisible(false);
 
-        gameWonLabel = new Label(game.getLevel() == null ? "YOU WON!" : game.getLevel().number() == 10 ? "ALL 10 LEVELS COMPLETE!" : "LEVEL COMPLETE!");
+        gameWonLabel = new Label(game.getLevel() == null ? "YOU WON!" : "LEVEL COMPLETE!");
         gameWonLabel.setId("gameWonLabel");
         gameWonLabel.getStylesheets().add(css);
         gameWonLabel.setVisible(false);
@@ -291,9 +291,22 @@ public class GameView {
      */
     public void showScoreSave(boolean saved) {
         scoreSaved = saved;
-        if (scoreSaveLabel == null) return;
-        scoreSaveLabel.setText(saved ? "Local high scores updated."
+        showResultStatus(saved ? "Local high scores updated."
                 : "Score kept for this session. Open High Scores to retry local saving.");
+    }
+
+    /**
+     * Shows the earned medal and whether the best result was saved.
+     * @param result medal progress for the completed attempt
+     */
+    void showCampaignMedal(CampaignMedals.Result result) {
+        String status = "Medal: " + result.earned() + " | Best: " + result.best();
+        showResultStatus(result.saved() ? status : status + " | Save unavailable");
+    }
+
+    private void showResultStatus(String text) {
+        if (scoreSaveLabel == null) return;
+        scoreSaveLabel.setText(text);
         scoreSaveLabel.setManaged(true);
         scoreSaveLabel.setVisible(true);
     }

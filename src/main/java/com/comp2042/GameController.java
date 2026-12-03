@@ -21,6 +21,7 @@ public class GameController {
 
     private final SessionControls controls;
     private final HighScoreStore highScores;
+    private final CampaignMedals campaignMedals;
     private final CampaignFocus focus;
     private final Random random = new Random();
     private boolean roundRecorded;
@@ -52,6 +53,22 @@ public class GameController {
      */
     public GameController(Snake snek, Coin coin, Game game, GameView gameView, Obstacle obstacle, Stage stage,
             HighScoreStore highScores) {
+        this(snek, coin, game, gameView, obstacle, stage, highScores, new CampaignMedals(null));
+    }
+
+    /**
+     * Creates a controller with shared classic scores and campaign medals.
+     * @param snek current snake
+     * @param coin initial collectible
+     * @param game round rules and scoring state
+     * @param gameView view that draws the round
+     * @param obstacle current obstacle layout
+     * @param stage stage displaying the round
+     * @param highScores store used for classic round scores
+     * @param campaignMedals progress shared with the campaign chooser
+     */
+    GameController(Snake snek, Coin coin, Game game, GameView gameView, Obstacle obstacle, Stage stage,
+            HighScoreStore highScores, CampaignMedals campaignMedals) {
         this.snek = snek;
         this.coin = coin;
         this.gameView = gameView;
@@ -60,6 +77,7 @@ public class GameController {
 
         this.obstacle = obstacle;
         this.highScores = highScores;
+        this.campaignMedals = campaignMedals;
         focus = game.getLevel() == null ? null : new CampaignFocus();
         controls = new SessionControls(this::startClock, this::stopClock);
         animation.setCycleCount(Animation.INDEFINITE);
@@ -104,8 +122,16 @@ public class GameController {
 
     /** Saves once per round; storage failures stay pending in the shared store and never end gameplay. */
     private void recordRound() {
-        if (game.getLevel() != null) return;
-        if (roundRecorded || game.getScorePoints() == 0) return;
+        if (roundRecorded) return;
+        Level level = game.getLevel();
+        if (level != null) {
+            if (game.gameWon()) {
+                roundRecorded = true;
+                gameView.showCampaignMedal(campaignMedals.recordClear(level, game.getCombo().bestMultiplier()));
+            }
+            return;
+        }
+        if (game.getScorePoints() == 0) return;
         boolean saved = highScores.record(game.getScoreMode(), game.getScorePoints(), game.getCombo().bestMultiplier());
         roundRecorded = true;
         gameView.showScoreSave(saved);

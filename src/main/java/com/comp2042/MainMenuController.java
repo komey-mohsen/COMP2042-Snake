@@ -16,6 +16,7 @@ import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.beans.value.ChangeListener;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.LinkedHashMap;
 import javafx.fxml.FXML;
 import javafx.application.Platform;
 import javafx.scene.layout.Pane;
@@ -130,14 +131,21 @@ public class MainMenuController {
     /** Opens the campaign level chooser and starts the selected round. */
     @FXML
     public void handleLevels() {
-        var chooser = new javafx.scene.control.ChoiceDialog<Level>(Level.ALL.get(0), Level.ALL);
+        var choices = new LinkedHashMap<String, Level>();
+        int cleared = 0;
+        for (Level level : Level.ALL) {
+            CampaignMedals.Medal medal = viewManager.getCampaignMedals().bestFor(level);
+            if (medal != CampaignMedals.Medal.NONE) cleared++;
+            choices.put(level + "  |  " + medal, level);
+        }
+        var chooser = new javafx.scene.control.ChoiceDialog<>(choices.firstEntry().getKey(), choices.keySet());
         chooser.initOwner(viewManager.getPrimaryStage());
         chooser.setTitle("Levels");
-        chooser.setHeaderText("10 arenas with different routes and edge rules.");
+        chooser.setHeaderText("Cleared " + cleared + " of " + Level.ALL.size() + " arenas");
         chooser.setContentText("Choose a level:");
         chooser.getDialogPane().getStylesheets().add(Main.class.getResource("/resources/views/menu.css").toExternalForm());
         chooser.getDialogPane().getStyleClass().add("level-dialog");
-        chooser.showAndWait().ifPresent(level -> startGame(level));
+        chooser.showAndWait().ifPresent(choice -> startGame(choices.get(choice)));
     }
 
     /** Starts a classic round using the selected settings. */
@@ -163,7 +171,8 @@ public class MainMenuController {
         GameView gameView = new GameView(game);
         gameView.makeScene(snek, coin);
         gameView.updateEffects(null, obstacle);
-        GameController controller = new GameController(snek, coin, game, gameView, obstacle, gameStage, viewManager.getHighScores());
+        GameController controller = new GameController(snek, coin, game, gameView, obstacle, gameStage,
+                viewManager.getHighScores(), viewManager.getCampaignMedals());
         StackPane gamePane = new StackPane();
         BorderPane root = new BorderPane(gamePane);
         root.setId("gameRoot");
@@ -209,7 +218,9 @@ public class MainMenuController {
                 + "Esc: menu | F11 or + / -: fullscreen"
                 + (level == null ? "" : "\nSpace: half speed for 8 moves, once per attempt"));
         controlsHelp.setWrapText(true);
-        Label coinHelp = new Label(game.isPowerUp()
+        Label coinHelp = new Label(level != null
+                ? "Clear the coin target to earn Bronze. Reach a ×3 combo for Silver or ×5 for Gold."
+                : game.isPowerUp()
                 ? "Red: +5 | Gold: +15 | Other coins: +5\n"
                     + "Rainbow: faster movement | Blue: edge wrapping\n"
                     + "Rainbow and blue last until the next coin.\n"
@@ -234,14 +245,15 @@ public class MainMenuController {
             mission.setWrapText(true);
             mission.setStyle("-fx-font-size: 14px; -fx-text-fill: " + level.accent() + "; -fx-padding: 12px;");
             root.setTop(mission);
-            Button next = new Button(level.number() == 10 ? "Back to menu" : "Next level");
+            boolean lastLevel = level.number() == Level.ALL.size();
+            Button next = new Button(lastLevel ? "Back to menu" : "Next level");
             next.getStyleClass().add("game-button");
             next.setFocusTraversable(false);
             next.visibleProperty().bind(gameView.gameWonLabel.visibleProperty());
             next.managedProperty().bind(next.visibleProperty());
             next.setOnAction(event -> {
                 closeRound.run();
-                if (level.number() == 10) {
+                if (lastLevel) {
                     viewManager.getPrimaryStage().show();
                     gameStage.close();
                 } else {

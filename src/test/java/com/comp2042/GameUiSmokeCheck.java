@@ -226,13 +226,15 @@ public class GameUiSmokeCheck {
         Game firstGame = (Game) field(first, "game");
         checkCampaignFocus(firstScene, first);
         Snake snake = (Snake) field(first, "snek");
-        Obstacle obstacles = (Obstacle) field(first, "obstacle");
-        for (int i = 1; i < firstGame.getLevel().target(); i++) firstGame.incScore();
-        Point next = snake.getHead();
-        next.translate(-1, 0);
-        setCoin(first, new Coin(20, 20, snake, obstacles), next);
         key(firstScene, KeyCode.LEFT);
-        tick(first);
+        for (int i = 0; i < firstGame.getLevel().target(); i++) {
+            Point next = Direction.LEFT.destinationFrom(snake.getHead());
+            setCoin(first, (Coin) field(first, "coin"), next);
+            tick(first);
+        }
+        check(firstView.scoreSaveLabel.getText().contains("Medal: Gold"), "A winning five-coin chain did not show Gold");
+        check(views.getCampaignMedals().bestFor(firstGame.getLevel()) == CampaignMedals.Medal.GOLD,
+                "The level chooser store did not receive the earned medal");
         check(button(firstScene, "Next level").isVisible(), "Winning did not expose level progression");
         button(firstScene, "Next level").fire();
 
@@ -313,7 +315,7 @@ public class GameUiSmokeCheck {
         HighScoreStore menuScores = new HighScoreStore(java.nio.file.Files.createTempDirectory("snake-menu-scores-").resolve("scores.properties"));
         menuScores.record(new ScoreMode('N', true, 20, 20), 100, 2);
         menuScores.record(new ScoreMode('E', false, 20, 20), 200, 4);
-        new Main(menuScores).start(new Stage());
+        new Main(menuScores, new CampaignMedals(null)).start(new Stage());
         ViewManager views = Main.getViewManager();
         checkHighScoreMenu(views);
         checkCampaignTransition(views);
@@ -357,7 +359,7 @@ public class GameUiSmokeCheck {
         secondStage.close();
         check(secondClock.getStatus() == Animation.Status.STOPPED, "Closing window left timeline active");
         check(((Timeline) field(second, "hud")).getStatus() == Animation.Status.STOPPED, "Closed HUD clock kept running");
-        System.out.println("PASS: combo timing/pause/HUD, saved round deduplication, leaderboard filters, gameplay, rendering and cleanup");
+        System.out.println("PASS: campaign layouts, focus, medals and progression; classic gameplay, scoring and cleanup");
     }
     public static void main(String[] args) throws Exception {
         Platform.startup(() -> Platform.setImplicitExit(false));
