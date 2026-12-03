@@ -64,6 +64,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#move(char,java.awt.Point)" tabindex="0">move(char, Point)</a></li>
 <li><a href="#move(com.comp2042.Direction,java.awt.Point)" tabindex="0">move(Direction, Point)</a></li>
+<li><a href="#move(com.comp2042.Direction,java.awt.Point,java.awt.Point)" tabindex="0">move(Direction, Point, Point)</a></li>
 <li><a href="#hitSelf()" tabindex="0">hitSelf()</a></li>
 <li><a href="#getBody()" tabindex="0">getBody()</a></li>
 <li><a href="#getHead()" tabindex="0">getHead()</a></li>
@@ -181,6 +182,13 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Resolves a move and checks the final destination before mutating the body.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#move(com.comp2042.Direction,java.awt.Point,java.awt.Point)" class="member-name-link">move</a><wbr>(<a href="Direction.html" title="enum class in com.comp2042">Direction</a>&nbsp;direction,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;food,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;extraFood)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Moves toward either coin, using the same growth and collision rules for both.</div>
+</div>
 </div>
 </div>
 </div>
@@ -255,6 +263,25 @@ loadScripts(document, 'script');</script>
 <dd><code>food</code> - coin position, or null if absent</dd>
 <dt>Returns:</dt>
 <dd>whether a safe move collected the food</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="move(com.comp2042.Direction,java.awt.Point,java.awt.Point)">
+<h3>move</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">move</span><wbr><span class="parameters">(<a href="Direction.html" title="enum class in com.comp2042">Direction</a>&nbsp;direction,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;food,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;extraFood)</span></div>
+<div class="block">Moves toward either coin, using the same growth and collision rules for both.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>direction</code> - direction to move</dd>
+<dd><code>food</code> - first coin position, or null</dd>
+<dd><code>extraFood</code> - second coin position, or null</dd>
+<dt>Returns:</dt>
+<dd>whether a safe move collected a coin</dd>
 </dl>
 </div>
 </section>
