@@ -56,6 +56,17 @@ public class Snake {
      * @return whether a safe move collected the food
      */
     boolean move(Direction direction, Point food) {
+        return move(direction, food, null);
+    }
+
+    /**
+     * Moves toward either coin, using the same growth and collision rules for both.
+     * @param direction direction to move
+     * @param food first coin position, or null
+     * @param extraFood second coin position, or null
+     * @return whether a safe move collected a coin
+     */
+    boolean move(Direction direction, Point food, Point extraFood) {
         if (dead) return false;
         Point destination = direction.destinationFrom(head);
         if (ignoreBorders || noBorder) {
@@ -67,7 +78,7 @@ public class Snake {
         // Wrapping along a one-cell axis does not advance into another cell.
         if (destination.equals(head)) return false;
 
-        boolean grows = destination.equals(food);
+        boolean grows = destination.equals(food) || destination.equals(extraFood);
         // A tail cell is free only if it moves away on this non-growing tick.
         int firstOccupied = grows ? 0 : 1;
         boolean hitsBody = body.subList(firstOccupied, body.size()).contains(destination);
