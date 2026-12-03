@@ -133,7 +133,7 @@ public class MainMenuController {
         var chooser = new javafx.scene.control.ChoiceDialog<Level>(Level.ALL.get(0), Level.ALL);
         chooser.initOwner(viewManager.getPrimaryStage());
         chooser.setTitle("Levels");
-        chooser.setHeaderText("10 worlds. A faster challenge in every world.");
+        chooser.setHeaderText("10 arenas with different routes and edge rules.");
         chooser.setContentText("Choose a level:");
         chooser.getDialogPane().getStylesheets().add(Main.class.getResource("/resources/views/menu.css").toExternalForm());
         chooser.getDialogPane().getStyleClass().add("level-dialog");
@@ -156,6 +156,7 @@ public class MainMenuController {
         char difficulty = difficultyChoice.getValue().charAt(0);
         Game game = level == null ? new Game(X_VALUE, Y_VALUE, powerUpsChoice.isSelected(), difficulty) : new Game(level);
         Obstacle obstacle = new Obstacle(game.getWidth(), game.getHeight());
+        obstacle.reset(level);
         Snake snek = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacle);
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snek, obstacle);
 
@@ -174,6 +175,7 @@ public class MainMenuController {
         gameScene.setOnKeyPressed(controller::handle);
 
         gameView.makeScene(snek, coin);
+        gameView.updateEffects(null, obstacle);
         gamePane.setMinSize(0, 0);
         gamePane.widthProperty().addListener((observable, before, after) ->
                 controller.resizeBoard(gamePane.getWidth(), gamePane.getHeight()));
@@ -226,7 +228,8 @@ public class MainMenuController {
         footer.getStyleClass().add("game-footer"); footer.setAlignment(Pos.CENTER);
         footer.setPadding(new Insets(8));
         if (level != null) {
-            Label mission = new Label(level + " | Collect " + level.target() + " coins | Walls enabled");
+            String edges = level.wraps() ? "Edges wrap" : "Solid edges";
+            Label mission = new Label(level + "\n" + level.arena() + " | " + edges);
             mission.setWrapText(true);
             mission.setStyle("-fx-font-size: 14px; -fx-text-fill: " + level.accent() + "; -fx-padding: 12px;");
             root.setTop(mission);

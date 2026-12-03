@@ -82,6 +82,7 @@ public class GameUiSmokeCheck {
 
     static GameController round(Game game, HighScoreStore scores) throws Exception {
         Obstacle obstacles = new Obstacle(game.getWidth(), game.getHeight());
+        obstacles.reset(game.getLevel());
         Snake snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacles);
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacles);
         GameView view = new GameView(game);
@@ -237,6 +238,10 @@ public class GameUiSmokeCheck {
         GameController second = controller(stage);
         Game secondGame = (Game) field(second, "game");
         check(secondGame.getLevel().number() == 2, "Next level did not open level 2");
+        Obstacle reefs = (Obstacle) field(second, "obstacle");
+        check(reefs.getObstacles().equals(secondGame.getLevel().wallCells()), "Level 2 reefs were not loaded");
+        second.restart();
+        check(reefs.getObstacles().equals(secondGame.getLevel().wallCells()), "Restart changed the authored layout");
         check(((SessionControls) field(first, "controls")).getState() == SessionControls.State.CLOSED,
                 "The previous level was not closed");
         boolean oldFullscreen = (boolean) field(firstView, "fullsize");

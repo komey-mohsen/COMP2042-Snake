@@ -183,7 +183,7 @@ public class GameView {
         }
 
         if (obstacle != null) {
-            gc.setFill(javafx.scene.paint.Color.web("#b05b78"));
+            gc.setFill(javafx.scene.paint.Color.web(level == null ? "#b05b78" : level.accent()));
             for (Point point : obstacle.getObstacles()) {
                 BoardLayout.Cell cell = boardLayout.bounds(point);
                 gc.fillRect(cell.x(), cell.y(), cell.size(), cell.size());
