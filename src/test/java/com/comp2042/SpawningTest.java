@@ -45,6 +45,24 @@ class SpawningTest {
     }
 
     @Test
+    void extraCoinUsesTheOtherFreeCellAndIsSkippedWhenThereIsNoRoom() {
+        Obstacle obstacles = new Obstacle(3, 2, new Random(42));
+        Snake snake = new Snake(3, 2, false, obstacles);
+        Coin first = new Coin(3, 2, snake, obstacles) {
+            @Override public Point getPos() { return new Point(0, 1); }
+        };
+        assertEquals(2, obstacles.newObstacles(snake, first, 2));
+        Coin extra = Coin.spawnExtra(3, 2, snake, obstacles, first.getPos());
+        assertNotNull(extra);
+        assertNotEquals(first.getPos(), extra.getPos());
+        assertNotEquals(snake.getHead(), extra.getPos());
+        assertFalse(snake.getBody().contains(extra.getPos()));
+        assertFalse(obstacles.occupies(extra.getPos()));
+        assertEquals(1, obstacles.newObstacles(snake, first, 1));
+        assertNull(Coin.spawnExtra(3, 2, snake, obstacles, first.getPos()));
+    }
+
+    @Test
     void freeCellEnumerationIncludesFirstAndLastColumns() {
         assertEquals(List.of(new Point(0, 0), new Point(2, 0)),
                 BoardCells.freeCells(3, 1, List.of(new Point(1, 0))));
