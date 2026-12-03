@@ -16,20 +16,23 @@ public class ViewManager {
 
     private Stage gameStage;
     private final HighScoreStore highScores;
+    private final CampaignMedals campaignMedals;
 
     private Image snakeLogo = new Image("resources/views/res/SnakeLogoWhite.png");
 
     /** Creates the stage manager using the default local leaderboard. */
     public ViewManager() {
-        this(HighScoreStore.local());
+        this(HighScoreStore.local(), CampaignMedals.local());
     }
 
     /**
      * Creates the stage manager with a shared leaderboard.
      * @param highScores score store for the menu and rounds
+     * @param campaignMedals campaign progress for the menu and rounds
      */
-    ViewManager(HighScoreStore highScores) {
+    ViewManager(HighScoreStore highScores, CampaignMedals campaignMedals) {
         this.highScores = java.util.Objects.requireNonNull(highScores);
+        this.campaignMedals = java.util.Objects.requireNonNull(campaignMedals);
     }
 
     /** Loads the main menu from FXML and shows its stage. */
@@ -80,4 +83,7 @@ public class ViewManager {
      * @return score store used by menus and rounds
      */
     public HighScoreStore getHighScores() { return highScores; }
+
+    /** @return campaign progress shared across menus and rounds */
+    CampaignMedals getCampaignMedals() { return campaignMedals; }
 }
