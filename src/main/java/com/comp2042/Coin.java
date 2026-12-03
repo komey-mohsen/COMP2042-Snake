@@ -20,12 +20,35 @@ public class Coin {
      * @param obstacle Current obstacle layout
      */
     public Coin(int x, int y, Snake snek, Obstacle obstacle) {
-        List<Point> occupied = new ArrayList<>(snek.getBody());
-        occupied.add(snek.getHead());
+        this(freePosition(x, y, snek, obstacle, null));
+    }
+
+    private Coin(Point position) {
+        if (position == null) throw new IllegalStateException("Cannot spawn a coin on a full board");
+        pos = position;
+    }
+
+    /**
+     * Spawns an extra campaign coin without displacing the one already on the board.
+     * @param x board columns
+     * @param y board rows
+     * @param snake snake occupying the board
+     * @param obstacle current blocks
+     * @param firstCoin location of the existing coin
+     * @return extra coin, or null if every other cell is occupied
+     */
+    static Coin spawnExtra(int x, int y, Snake snake, Obstacle obstacle, Point firstCoin) {
+        Point position = freePosition(x, y, snake, obstacle, firstCoin);
+        return position == null ? null : new Coin(position);
+    }
+
+    private static Point freePosition(int x, int y, Snake snake, Obstacle obstacle, Point firstCoin) {
+        List<Point> occupied = new ArrayList<>(snake.getBody());
+        occupied.add(snake.getHead());
         occupied.addAll(obstacle.getObstacles());
+        if (firstCoin != null) occupied.add(firstCoin);
         List<Point> free = BoardCells.freeCells(x, y, occupied);
-        if (free.isEmpty()) throw new IllegalStateException("Cannot spawn a coin on a full board");
-        pos = free.get(new Random().nextInt(free.size()));
+        return free.isEmpty() ? null : free.get(new Random().nextInt(free.size()));
     }
 
     /**
