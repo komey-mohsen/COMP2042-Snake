@@ -59,6 +59,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Game,com.comp2042.GameView,com.comp2042.Obstacle,javafx.stage.Stage)" tabindex="0">GameController(Snake, Coin, Game, GameView, Obstacle, Stage)</a></li>
 <li><a href="#%3Cinit%3E(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Game,com.comp2042.GameView,com.comp2042.Obstacle,javafx.stage.Stage,com.comp2042.HighScoreStore)" tabindex="0">GameController(Snake, Coin, Game, GameView, Obstacle, Stage, HighScoreStore)</a></li>
+<li><a href="#%3Cinit%3E(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Game,com.comp2042.GameView,com.comp2042.Obstacle,javafx.stage.Stage,com.comp2042.HighScoreStore,com.comp2042.CampaignMedals)" tabindex="0">GameController(Snake, Coin, Game, GameView, Obstacle, Stage, HighScoreStore, CampaignMedals)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -117,6 +118,17 @@ loadScripts(document, 'script');</script>
  <a href="HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a>&nbsp;highScores)</code></div>
 <div class="col-last odd-row-color">
 <div class="block">Creates a controller that shares the supplied leaderboard with the menu.</div>
+</div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Game,com.comp2042.GameView,com.comp2042.Obstacle,javafx.stage.Stage,com.comp2042.HighScoreStore,com.comp2042.CampaignMedals)" class="member-name-link">GameController</a><wbr>(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
+ <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin,
+ <a href="Game.html" title="class in com.comp2042">Game</a>&nbsp;game,
+ <a href="GameView.html" title="class in com.comp2042">GameView</a>&nbsp;gameView,
+ <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle,
+ javafx.stage.Stage&nbsp;stage,
+ <a href="HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a>&nbsp;highScores,
+ <a href="CampaignMedals.html" title="class in com.comp2042">CampaignMedals</a>&nbsp;campaignMedals)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates a controller with shared classic scores and campaign medals.</div>
 </div>
 </div>
 </section>
@@ -224,6 +236,33 @@ loadScripts(document, 'script');</script>
 <dd><code>obstacle</code> - current obstacle layout</dd>
 <dd><code>stage</code> - stage displaying the round</dd>
 <dd><code>highScores</code> - store used for classic round scores</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Game,com.comp2042.GameView,com.comp2042.Obstacle,javafx.stage.Stage,com.comp2042.HighScoreStore,com.comp2042.CampaignMedals)">
+<h3>GameController</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="element-name">GameController</span><wbr><span class="parameters">(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
+ <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin,
+ <a href="Game.html" title="class in com.comp2042">Game</a>&nbsp;game,
+ <a href="GameView.html" title="class in com.comp2042">GameView</a>&nbsp;gameView,
+ <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle,
+ javafx.stage.Stage&nbsp;stage,
+ <a href="HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a>&nbsp;highScores,
+ <a href="CampaignMedals.html" title="class in com.comp2042">CampaignMedals</a>&nbsp;campaignMedals)</span></div>
+<div class="block">Creates a controller with shared classic scores and campaign medals.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>snek</code> - current snake</dd>
+<dd><code>coin</code> - initial collectible</dd>
+<dd><code>game</code> - round rules and scoring state</dd>
+<dd><code>gameView</code> - view that draws the round</dd>
+<dd><code>obstacle</code> - current obstacle layout</dd>
+<dd><code>stage</code> - stage displaying the round</dd>
+<dd><code>highScores</code> - store used for classic round scores</dd>
+<dd><code>campaignMedals</code> - progress shared with the campaign chooser</dd>
 </dl>
 </div>
 </section>

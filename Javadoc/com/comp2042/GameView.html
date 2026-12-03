@@ -86,7 +86,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#updateScoreLabel()" tabindex="0">updateScoreLabel()</a></li>
 <li><a href="#showSessionState(com.comp2042.SessionControls.State)" tabindex="0">showSessionState(SessionControls.State)</a></li>
 <li><a href="#updateBestScore(int,boolean)" tabindex="0">updateBestScore(int, boolean)</a></li>
+<li><a href="#showFocus(com.comp2042.CampaignFocus)" tabindex="0">showFocus(CampaignFocus)</a></li>
 <li><a href="#showScoreSave(boolean)" tabindex="0">showScoreSave(boolean)</a></li>
+<li><a href="#showCampaignMedal(com.comp2042.CampaignMedals.Result)" tabindex="0">showCampaignMedal(CampaignMedals.Result)</a></li>
 <li><a href="#clearScoreSave()" tabindex="0">clearScoreSave()</a></li>
 <li><a href="#updateEffects(com.comp2042.Coin,com.comp2042.Obstacle)" tabindex="0">updateEffects(Coin, Obstacle)</a></li>
 </ol>
@@ -123,7 +125,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>javafx.scene.control.Label</code></div>
 <div class="col-second even-row-color"><code><a href="#bestScoreLabel" class="member-name-link">bestScoreLabel</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Best classic score or current campaign level.</div>
+<div class="block">Best classic score or remaining campaign focus.</div>
 </div>
 <div class="col-first odd-row-color"><code>javafx.scene.control.Label</code></div>
 <div class="col-second odd-row-color"><code><a href="#comboLabel" class="member-name-link">comboLabel</a></code></div>
@@ -163,7 +165,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>javafx.scene.control.Label</code></div>
 <div class="col-second even-row-color"><code><a href="#scoreSaveLabel" class="member-name-link">scoreSaveLabel</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Status of the most recent classic score write.</div>
+<div class="block">Classic save feedback or the campaign medal earned on completion.</div>
 </div>
 <div class="col-first odd-row-color"><code>javafx.scene.control.Label</code></div>
 <div class="col-second odd-row-color"><code><a href="#statusLabel" class="member-name-link">statusLabel</a></code></div>
@@ -243,6 +245,16 @@ loadScripts(document, 'script');</script>
  <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Updates fullscreen rendering and redraws the board.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showCampaignMedal(com.comp2042.CampaignMedals.Result)" class="member-name-link">showCampaignMedal</a><wbr>(<a href="CampaignMedals.Result.html" title="class in com.comp2042">CampaignMedals.Result</a>&nbsp;result)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Shows the earned medal and whether the best result was saved.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showFocus(com.comp2042.CampaignFocus)" class="member-name-link">showFocus</a><wbr>(<a href="CampaignFocus.html" title="class in com.comp2042">CampaignFocus</a>&nbsp;focus)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Displays the available charge or the number of slowed moves left.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showScoreSave(boolean)" class="member-name-link">showScoreSave</a><wbr>(boolean&nbsp;saved)</code></div>
@@ -365,7 +377,7 @@ loadScripts(document, 'script');</script>
 <h3>bestScoreLabel</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">bestScoreLabel</span></div>
-<div class="block">Best classic score or current campaign level.</div>
+<div class="block">Best classic score or remaining campaign focus.</div>
 </div>
 </section>
 </li>
@@ -374,7 +386,7 @@ loadScripts(document, 'script');</script>
 <h3>scoreSaveLabel</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">scoreSaveLabel</span></div>
-<div class="block">Status of the most recent classic score write.</div>
+<div class="block">Classic save feedback or the campaign medal earned on completion.</div>
 </div>
 </section>
 </li>
@@ -539,6 +551,19 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="showFocus(com.comp2042.CampaignFocus)">
+<h3>showFocus</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">showFocus</span><wbr><span class="parameters">(<a href="CampaignFocus.html" title="class in com.comp2042">CampaignFocus</a>&nbsp;focus)</span></div>
+<div class="block">Displays the available charge or the number of slowed moves left.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>focus</code> - campaign slowdown state</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="showScoreSave(boolean)">
 <h3>showScoreSave</h3>
 <div class="horizontal-scroll">
@@ -547,6 +572,19 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>saved</code> - Whether the score was saved</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="showCampaignMedal(com.comp2042.CampaignMedals.Result)">
+<h3>showCampaignMedal</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">showCampaignMedal</span><wbr><span class="parameters">(<a href="CampaignMedals.Result.html" title="class in com.comp2042">CampaignMedals.Result</a>&nbsp;result)</span></div>
+<div class="block">Shows the earned medal and whether the best result was saved.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>result</code> - medal progress for the completed attempt</dd>
 </dl>
 </div>
 </section>
