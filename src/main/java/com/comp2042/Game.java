@@ -23,10 +23,11 @@ public class Game {
      * @param level Campaign level to play
      */
     public Game(Level level) {
-        this(20, 20, false, 'N');
+        this(Level.SIZE, Level.SIZE, false, 'N');
         this.level = java.util.Objects.requireNonNull(level);
         speed = level.speed();
         maxScore = level.target();
+        noBorder = level.wraps();
     }
 
     /**

@@ -103,4 +103,13 @@ public class Obstacle {
     public void reset() {
         obstacles.clear();
     }
+
+    /**
+     * Restores a round's starting obstacle layout.
+     * @param level campaign layout, or null for an empty classic board
+     */
+    void reset(Level level) {
+        reset();
+        if (level != null) obstacles.addAll(level.wallCells());
+    }
 }

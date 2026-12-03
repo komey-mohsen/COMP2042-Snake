@@ -174,7 +174,7 @@ public class GameController {
         recordRound();
         animation.jumpTo(Duration.ZERO);
 
-        obstacle.reset();
+        obstacle.reset(game.getLevel());
         game.resetScore();
         roundRecorded = false;
         gameView.clearScoreSave();
