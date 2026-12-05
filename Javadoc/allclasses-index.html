@@ -61,11 +61,11 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/BoardArtwork.html" title="class in com.comp2042">BoardArtwork</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Draws coins and oriented snake segments in cell-relative canvas coordinates.</div>
+<div class="block">Draws coins and snake segments in unit-cell coordinates so they scale with the board.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/BoardCells.html" title="class in com.comp2042">BoardCells</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Enumerates free board cells so spawning always terminates, including on a full board.</div>
+<div class="block">Finds free cells for spawning and checks whether blocks cut off part of the board.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab4"><a href="com/comp2042/BoardLayout.html" title="class in com.comp2042">BoardLayout</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab4">
@@ -77,11 +77,11 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/CampaignFocus.html" title="class in com.comp2042">CampaignFocus</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">A one-use campaign slowdown measured in movement steps.</div>
+<div class="block">Gives the player eight moves at half speed, once per campaign attempt.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/CampaignMedals.html" title="class in com.comp2042">CampaignMedals</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Keeps campaign awards separate from classic scores and retains the best medal per arena.</div>
+<div class="block">Keeps the best medal for each campaign level.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="com/comp2042/CampaignMedals.Medal.html" title="enum class in com.comp2042">CampaignMedals.Medal</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
@@ -89,15 +89,15 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab4"><a href="com/comp2042/CampaignMedals.Result.html" title="class in com.comp2042">CampaignMedals.Result</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab4">
-<div class="block">The award for a clear and the best result known for that arena.</div>
+<div class="block">The medal earned on this attempt and the best one earned on the level.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/Coin.html" title="class in com.comp2042">Coin</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Represents a collectible and supplies the shared coin creation and placement logic.</div>
+<div class="block">A collectible that spawns in a free cell.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="com/comp2042/CoinType.html" title="enum class in com.comp2042">CoinType</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab3">
-<div class="block">Testable mapping of the twelve random outcomes to existing coin types.</div>
+<div class="block">The coin types and the random rolls that select them.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/ComboScoring.html" title="class in com.comp2042">ComboScoring</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
@@ -113,7 +113,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/GameController.html" title="class in com.comp2042">GameController</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Coordinates input, timed movement, round completion, and leaderboard recording.</div>
+<div class="block">Runs the movement clock, handles player input, and records round results.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/GameKeys.html" title="class in com.comp2042">GameKeys</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
@@ -121,7 +121,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Draws the board and presents the current round state through JavaFX controls.</div>
+<div class="block">Draws the board and updates the round's labels and overlays.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/GoldCoin.html" title="class in com.comp2042">GoldCoin</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
@@ -133,7 +133,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Local top-ten storage with atomic replacement, cross-process locking and retryable pending scores.</div>
+<div class="block">Keeps the best ten local scores for each mode and retries failed saves.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab4"><a href="com/comp2042/HighScoreStore.Snapshot.html" title="class in com.comp2042">HighScoreStore.Snapshot</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab4">
@@ -161,7 +161,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/Obstacle.html" title="class in com.comp2042">Obstacle</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Places obstacles while keeping the remaining board traversable.</div>
+<div class="block">Places blocks without cutting off any part of the board.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/RainbowCoin.html" title="class in com.comp2042">RainbowCoin</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
@@ -173,11 +173,11 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/SessionControls.html" title="class in com.comp2042">SessionControls</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Per-round input and clock lifecycle, independent of JavaFX and other game windows.</div>
+<div class="block">Tracks turns and starts or stops the clocks for one round.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="com/comp2042/SessionControls.State.html" title="enum class in com.comp2042">SessionControls.State</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab3">
-<div class="block">Lifecycle states for one game window.</div>
+<div class="block">The states a round can be in.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/comp2042/SilverCoin.html" title="class in com.comp2042">SilverCoin</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">

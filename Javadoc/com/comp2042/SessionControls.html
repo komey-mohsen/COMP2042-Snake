@@ -94,7 +94,7 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">SessionControls</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link">AutoCloseable</a></span></div>
-<div class="block">Per-round input and clock lifecycle, independent of JavaFX and other game windows.</div>
+<div class="block">Tracks turns and starts or stops the clocks for one round.</div>
 </div>
 </section>
 <section class="summary">
@@ -111,7 +111,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base
 <div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="SessionControls.State.html" class="type-name-link" title="enum class in com.comp2042">SessionControls.State</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Lifecycle states for one game window.</div>
+<div class="block">The states a round can be in.</div>
 </div>
 </div>
 </section>
@@ -146,12 +146,12 @@ implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#close()" class="member-name-link">close</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Disposes a hidden/closed game window; subsequent inputs cannot resume it.</div>
+<div class="block">Stops the clocks when the round's window closes and ignores later input.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#finish()" class="member-name-link">finish</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Stops a won/lost round and prevents arrow keys from restarting its clock.</div>
+<div class="block">Stops the clocks after a win or loss.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Direction.html" title="enum class in com.comp2042">Direction</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDirection()" class="member-name-link">getDirection</a>()</code></div>
@@ -176,7 +176,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#requestDirection(com.comp2042.Direction)" class="member-name-link">requestDirection</a><wbr>(<a href="Direction.html" title="enum class in com.comp2042">Direction</a>&nbsp;requested)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Queues at most one legal turn before the next tick and starts or resumes the clock when needed.</div>
+<div class="block">Starts or resumes play and accepts at most one valid turn before the next move.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reset()" class="member-name-link">reset</a>()</code></div>
@@ -186,7 +186,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tickCompleted()" class="member-name-link">tickCompleted</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Releases the input lock after a movement tick.</div>
+<div class="block">Allows another turn after the snake has moved.</div>
 </div>
 </div>
 </div>
@@ -233,7 +233,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base
 <h3>requestDirection</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">requestDirection</span><wbr><span class="parameters">(<a href="Direction.html" title="enum class in com.comp2042">Direction</a>&nbsp;requested)</span></div>
-<div class="block">Queues at most one legal turn before the next tick and starts or resumes the clock when needed.</div>
+<div class="block">Starts or resumes play and accepts at most one valid turn before the next move.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>requested</code> - Requested movement direction</dd>
@@ -248,7 +248,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base
 <h3>tickCompleted</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">tickCompleted</span>()</div>
-<div class="block">Releases the input lock after a movement tick.</div>
+<div class="block">Allows another turn after the snake has moved.</div>
 </div>
 </section>
 </li>
@@ -266,7 +266,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base
 <h3>finish</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">finish</span>()</div>
-<div class="block">Stops a won/lost round and prevents arrow keys from restarting its clock.</div>
+<div class="block">Stops the clocks after a win or loss.</div>
 </div>
 </section>
 </li>
@@ -284,7 +284,7 @@ implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base
 <h3>close</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">close</span>()</div>
-<div class="block">Disposes a hidden/closed game window; subsequent inputs cannot resume it.</div>
+<div class="block">Stops the clocks when the round's window closes and ignores later input.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AutoCloseable.html#close()" title="class or interface in java.lang" class="external-link">close</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link">AutoCloseable</a></code></dd>

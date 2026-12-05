@@ -83,7 +83,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">final class </span><span class="element-name type-name-label">CampaignMedals</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Keeps campaign awards separate from classic scores and retains the best medal per arena.</div>
+<div class="block">Keeps the best medal for each campaign level.</div>
 </div>
 </section>
 <section class="summary">
@@ -105,7 +105,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color"><code>(package private) static final record&nbsp;</code></div>
 <div class="col-second odd-row-color"><code><a href="CampaignMedals.Result.html" class="type-name-link" title="class in com.comp2042">CampaignMedals.Result</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">The award for a clear and the best result known for that arena.</div>
+<div class="block">The medal earned on this attempt and the best one earned on the level.</div>
 </div>
 </div>
 </section>
@@ -120,7 +120,7 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.util.prefs.Preferences)" class="member-name-link">CampaignMedals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.prefs/java/util/prefs/Preferences.html" title="class or interface in java.util.prefs" class="external-link">Preferences</a>&nbsp;preferences)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates campaign progress using a supplied store.</div>
+<div class="block">Uses the supplied preferences to read and save medals.</div>
 </div>
 </div>
 </section>
@@ -139,7 +139,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) <a href="CampaignMedals.Medal.html" title="enum class in com.comp2042">CampaignMedals.Medal</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#bestFor(com.comp2042.Level)" class="member-name-link">bestFor</a><wbr>(<a href="Level.html" title="class in com.comp2042">Level</a>&nbsp;level)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the highest award visible in this session or in local storage.</div>
+<div class="block">Checks the medals earned this session and the ones saved on this computer.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="CampaignMedals.html" title="class in com.comp2042">CampaignMedals</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#local()" class="member-name-link">local</a>()</code></div>
@@ -150,7 +150,7 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#recordClear(com.comp2042.Level,int)" class="member-name-link">recordClear</a><wbr>(<a href="Level.html" title="class in com.comp2042">Level</a>&nbsp;level,
  int&nbsp;bestCombo)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Awards and attempts to persist a medal for a completed campaign round.</div>
+<div class="block">Awards a medal for clearing the level and tries to save the best result.</div>
 </div>
 </div>
 </div>
@@ -174,7 +174,7 @@ loadScripts(document, 'script');</script>
 <h3>CampaignMedals</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="element-name">CampaignMedals</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.prefs/java/util/prefs/Preferences.html" title="class or interface in java.util.prefs" class="external-link">Preferences</a>&nbsp;preferences)</span></div>
-<div class="block">Creates campaign progress using a supplied store.</div>
+<div class="block">Uses the supplied preferences to read and save medals.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>preferences</code> - local storage, or null for session-only tracking</dd>
@@ -208,7 +208,7 @@ loadScripts(document, 'script');</script>
 <h3>bestFor</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="CampaignMedals.Medal.html" title="enum class in com.comp2042">CampaignMedals.Medal</a></span>&nbsp;<span class="element-name">bestFor</span><wbr><span class="parameters">(<a href="Level.html" title="class in com.comp2042">Level</a>&nbsp;level)</span></div>
-<div class="block">Returns the highest award visible in this session or in local storage.</div>
+<div class="block">Checks the medals earned this session and the ones saved on this computer.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>level</code> - campaign arena to look up</dd>
@@ -224,7 +224,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="CampaignMedals.Result.html" title="class in com.comp2042">CampaignMedals.Result</a></span>&nbsp;<span class="element-name">recordClear</span><wbr><span class="parameters">(<a href="Level.html" title="class in com.comp2042">Level</a>&nbsp;level,
  int&nbsp;bestCombo)</span></div>
-<div class="block">Awards and attempts to persist a medal for a completed campaign round.</div>
+<div class="block">Awards a medal for clearing the level and tries to save the best result.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>level</code> - completed arena</dd>

@@ -85,11 +85,11 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Coin.html" title="class in com.comp2042">Coin</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">Represents a collectible and supplies the shared coin creation and placement logic.</div>
+<div class="block">A collectible that spawns in a free cell.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab3"><a href="CoinType.html" title="enum class in com.comp2042">CoinType</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab3">
-<div class="block">Testable mapping of the twelve random outcomes to existing coin types.</div>
+<div class="block">The coin types and the random rolls that select them.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ComboScoring.html" title="class in com.comp2042">ComboScoring</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
@@ -105,7 +105,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="GameController.html" title="class in com.comp2042">GameController</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Coordinates input, timed movement, round completion, and leaderboard recording.</div>
+<div class="block">Runs the movement clock, handles player input, and records round results.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="GameKeys.html" title="class in com.comp2042">GameKeys</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
@@ -113,7 +113,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="GameView.html" title="class in com.comp2042">GameView</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Draws the board and presents the current round state through JavaFX controls.</div>
+<div class="block">Draws the board and updates the round's labels and overlays.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="GoldCoin.html" title="class in com.comp2042">GoldCoin</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
@@ -125,7 +125,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">Local top-ten storage with atomic replacement, cross-process locking and retryable pending scores.</div>
+<div class="block">Keeps the best ten local scores for each mode and retries failed saves.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab4"><a href="HighScoreStore.Snapshot.html" title="class in com.comp2042">HighScoreStore.Snapshot</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab4">
@@ -153,7 +153,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="Obstacle.html" title="class in com.comp2042">Obstacle</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Places obstacles while keeping the remaining board traversable.</div>
+<div class="block">Places blocks without cutting off any part of the board.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="RainbowCoin.html" title="class in com.comp2042">RainbowCoin</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
@@ -165,11 +165,11 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="SessionControls.html" title="class in com.comp2042">SessionControls</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">Per-round input and clock lifecycle, independent of JavaFX and other game windows.</div>
+<div class="block">Tracks turns and starts or stops the clocks for one round.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab3"><a href="SessionControls.State.html" title="enum class in com.comp2042">SessionControls.State</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab3">
-<div class="block">Lifecycle states for one game window.</div>
+<div class="block">The states a round can be in.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="SilverCoin.html" title="class in com.comp2042">SilverCoin</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">

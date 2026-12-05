@@ -111,7 +111,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">GameView</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Draws the board and presents the current round state through JavaFX controls.</div>
+<div class="block">Draws the board and updates the round's labels and overlays.</div>
 </div>
 </section>
 <section class="summary">
@@ -207,7 +207,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clearScoreSave()" class="member-name-link">clearScoreSave</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Clears the displayed score persistence outcome.</div>
+<div class="block">Hides the previous round's save or medal message.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#drawGrid(com.comp2042.Coin,com.comp2042.Coin,com.comp2042.Snake,com.comp2042.Obstacle)" class="member-name-link">drawGrid</a><wbr>(<a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin,
@@ -227,12 +227,12 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#gameOver(com.comp2042.Snake)" class="member-name-link">gameOver</a><wbr>(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Presents the collision outcome.</div>
+<div class="block">Shows the loss message after a collision and clears it on restart.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#gameWon()" class="member-name-link">gameWon</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Presents the round completion outcome.</div>
+<div class="block">Shows the win message once the coin target is met.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#makeScene(com.comp2042.Snake,com.comp2042.Coin)" class="member-name-link">makeScene</a><wbr>(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
@@ -257,7 +257,7 @@ loadScripts(document, 'script');</script>
  <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin,
  <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;extraCoin)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Fits the board to the viewport without dropping an extra coin from the redraw.</div>
+<div class="block">Fits the board to the window and redraws both coins when present.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setFullscreen(boolean,com.comp2042.Obstacle,com.comp2042.Snake,com.comp2042.Coin)" class="member-name-link">setFullscreen</a><wbr>(boolean&nbsp;fullScreen,
@@ -289,18 +289,18 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showScoreSave(boolean)" class="member-name-link">showScoreSave</a><wbr>(boolean&nbsp;saved)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Reports the latest score persistence outcome.</div>
+<div class="block">Shows whether the classic score was saved.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showSessionState(com.comp2042.SessionControls.State)" class="member-name-link">showSessionState</a><wbr>(<a href="SessionControls.State.html" title="enum class in com.comp2042">SessionControls.State</a>&nbsp;state)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Updates the visible state and refreshes scoring labels.</div>
+<div class="block">Shows the ready or paused prompt and hides it in other states.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateBestScore(int,boolean)" class="member-name-link">updateBestScore</a><wbr>(int&nbsp;best,
  boolean&nbsp;newRecord)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Updates the best-score or campaign level label.</div>
+<div class="block">Updates the best-score label in classic mode.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateEffects(com.comp2042.Coin,com.comp2042.Obstacle)" class="member-name-link">updateEffects</a><wbr>(<a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;collected,
@@ -535,7 +535,7 @@ loadScripts(document, 'script');</script>
  <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
  <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin,
  <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;extraCoin)</span></div>
-<div class="block">Fits the board to the viewport without dropping an extra coin from the redraw.</div>
+<div class="block">Fits the board to the window and redraws both coins when present.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>width</code> - available width in pixels</dd>
@@ -589,7 +589,7 @@ loadScripts(document, 'script');</script>
 <h3>gameOver</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">gameOver</span><wbr><span class="parameters">(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek)</span></div>
-<div class="block">Presents the collision outcome.</div>
+<div class="block">Shows the loss message after a collision and clears it on restart.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>snek</code> - Snake involved in the collision</dd>
@@ -602,7 +602,7 @@ loadScripts(document, 'script');</script>
 <h3>gameWon</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">gameWon</span>()</div>
-<div class="block">Presents the round completion outcome.</div>
+<div class="block">Shows the win message once the coin target is met.</div>
 </div>
 </section>
 </li>
@@ -620,7 +620,7 @@ loadScripts(document, 'script');</script>
 <h3>showSessionState</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">showSessionState</span><wbr><span class="parameters">(<a href="SessionControls.State.html" title="enum class in com.comp2042">SessionControls.State</a>&nbsp;state)</span></div>
-<div class="block">Updates the visible state and refreshes scoring labels.</div>
+<div class="block">Shows the ready or paused prompt and hides it in other states.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>state</code> - Current round state</dd>
@@ -634,7 +634,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">updateBestScore</span><wbr><span class="parameters">(int&nbsp;best,
  boolean&nbsp;newRecord)</span></div>
-<div class="block">Updates the best-score or campaign level label.</div>
+<div class="block">Updates the best-score label in classic mode.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>best</code> - Best points for this mode</dd>
@@ -661,7 +661,7 @@ loadScripts(document, 'script');</script>
 <h3>showScoreSave</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">showScoreSave</span><wbr><span class="parameters">(boolean&nbsp;saved)</span></div>
-<div class="block">Reports the latest score persistence outcome.</div>
+<div class="block">Shows whether the classic score was saved.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>saved</code> - Whether the score was saved</dd>
@@ -687,7 +687,7 @@ loadScripts(document, 'script');</script>
 <h3>clearScoreSave</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">clearScoreSave</span>()</div>
-<div class="block">Clears the displayed score persistence outcome.</div>
+<div class="block">Hides the previous round's save or medal message.</div>
 </div>
 </section>
 </li>
