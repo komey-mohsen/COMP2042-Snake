@@ -8,7 +8,7 @@ import java.util.Random;
 import java.util.Collections;
 import java.util.List;
 
-/** Places obstacles while keeping the remaining board traversable. */
+/** Places blocks without cutting off any part of the board. */
 public class Obstacle {
     private Color color = Color.BLACK;
     private final ArrayList<Point> obstacles = new ArrayList<>();
@@ -38,7 +38,7 @@ public class Obstacle {
     }
 
     /**
-     * Attempts to place obstacles while preserving accessible free cells.
+     * Adds blocks for a silver coin while keeping the open cells connected.
      * @param snek Snake to avoid
      * @param coin Coin to keep accessible
      * @param amount Number of obstacles requested
@@ -51,7 +51,7 @@ public class Obstacle {
     }
 
     /**
-     * Adds up to two campaign blocks away from the next two possible moves.
+     * Adds up to two blocks outside the cells the snake can reach in its next two moves.
      * @param snake snake to protect
      * @param remainingCoin a coin still on the field, or null if absent
      * @param level campaign rules, including the target and edge behaviour
@@ -114,7 +114,7 @@ public class Obstacle {
     }
 
     /**
-     * Checks membership without copying the obstacle list.
+     * Checks whether a cell contains a block without copying the whole layout.
      * @param position cell to check
      * @return whether an obstacle occupies the cell
      */

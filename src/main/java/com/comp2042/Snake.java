@@ -50,7 +50,7 @@ public class Snake {
     }
 
     /**
-     * Resolves a move and checks the final destination before mutating the body.
+     * Checks the destination for a collision before moving the snake.
      * @param direction direction to move
      * @param food coin position, or null if absent
      * @return whether a safe move collected the food
@@ -60,7 +60,7 @@ public class Snake {
     }
 
     /**
-     * Moves toward either coin, using the same growth and collision rules for both.
+     * Moves one cell and grows if the snake safely lands on either coin.
      * @param direction direction to move
      * @param food first coin position, or null
      * @param extraFood second coin position, or null
@@ -75,11 +75,11 @@ public class Snake {
             dead = true;
             return false;
         }
-        // Wrapping along a one-cell axis does not advance into another cell.
+        // On a one-cell axis, wrapping leads back to the same cell.
         if (destination.equals(head)) return false;
 
         boolean grows = destination.equals(food) || destination.equals(extraFood);
-        // A tail cell is free only if it moves away on this non-growing tick.
+        // The tail moves out of the way unless the snake eats a coin.
         int firstOccupied = grows ? 0 : 1;
         boolean hitsBody = body.subList(firstOccupied, body.size()).contains(destination);
         if (obstacle.occupies(destination) || hitsBody) {

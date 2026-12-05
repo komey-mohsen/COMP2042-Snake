@@ -1,6 +1,6 @@
 package com.comp2042;
 
-/** Testable mapping of the twelve random outcomes to existing coin types. */
+/** The coin types and the random rolls that select them. */
 public enum CoinType {
     /** Standard collectible with no temporary effect. */
     NORMAL(5),

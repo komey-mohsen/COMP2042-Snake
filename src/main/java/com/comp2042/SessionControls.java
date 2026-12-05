@@ -2,9 +2,9 @@ package com.comp2042;
 
 import java.util.Objects;
 
-/** Per-round input and clock lifecycle, independent of JavaFX and other game windows. */
+/** Tracks turns and starts or stops the clocks for one round. */
 public final class SessionControls implements AutoCloseable {
-    /** Lifecycle states for one game window. */
+    /** The states a round can be in. */
     public enum State {
         /** Waiting for the first movement input. */
         READY,
@@ -36,7 +36,7 @@ public final class SessionControls implements AutoCloseable {
     }
 
     /**
-     * Queues at most one legal turn before the next tick and starts or resumes the clock when needed.
+     * Starts or resumes play and accepts at most one valid turn before the next move.
      * @param requested Requested movement direction
      * @return Whether the direction was accepted
      */
@@ -53,7 +53,7 @@ public final class SessionControls implements AutoCloseable {
         return true;
     }
 
-    /** Releases the input lock after a movement tick. */
+    /** Allows another turn after the snake has moved. */
     public void tickCompleted() { turnPending = false; }
 
     /** Pauses movement until the player presses an arrow key. */
@@ -64,7 +64,7 @@ public final class SessionControls implements AutoCloseable {
         }
     }
 
-    /** Stops a won/lost round and prevents arrow keys from restarting its clock. */
+    /** Stops the clocks after a win or loss. */
     public void finish() {
         if (state != State.CLOSED && state != State.FINISHED) {
             state = State.FINISHED;
@@ -81,7 +81,7 @@ public final class SessionControls implements AutoCloseable {
         state = State.READY;
     }
 
-    /** Disposes a hidden/closed game window; subsequent inputs cannot resume it. */
+    /** Stops the clocks when the round's window closes and ignores later input. */
     @Override public void close() {
         if (state != State.CLOSED) {
             state = State.CLOSED;

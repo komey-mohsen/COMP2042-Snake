@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
 
-/** Keeps campaign awards separate from classic scores and retains the best medal per arena. */
+/** Keeps the best medal for each campaign level. */
 final class CampaignMedals {
     /** Medals in ascending rank. */
     enum Medal {
@@ -26,10 +26,10 @@ final class CampaignMedals {
     }
 
     /**
-     * The award for a clear and the best result known for that arena.
+     * The medal earned on this attempt and the best one earned on the level.
      * @param earned medal for this clear
      * @param best highest medal recorded
-     * @param saved whether the award was flushed to local storage
+     * @param saved whether the best medal was saved
      */
     record Result(Medal earned, Medal best, boolean saved) { }
 
@@ -37,7 +37,7 @@ final class CampaignMedals {
     private final Map<Integer, Medal> sessionBests = new HashMap<>();
 
     /**
-     * Creates campaign progress using a supplied store.
+     * Uses the supplied preferences to read and save medals.
      * @param preferences local storage, or null for session-only tracking
      */
     CampaignMedals(Preferences preferences) {
@@ -54,7 +54,7 @@ final class CampaignMedals {
     }
 
     /**
-     * Returns the highest award visible in this session or in local storage.
+     * Checks the medals earned this session and the ones saved on this computer.
      * @param level campaign arena to look up
      * @return best medal for the arena
      */
@@ -66,13 +66,13 @@ final class CampaignMedals {
                 if (medal.compareTo(best) > 0 && preferences.getBoolean(key(level, medal), false)) best = medal;
             }
         } catch (SecurityException | IllegalStateException unavailable) {
-            // Session results are still available if local preferences cannot be read.
+            // Keep showing medals earned this session if loading fails.
         }
         return best;
     }
 
     /**
-     * Awards and attempts to persist a medal for a completed campaign round.
+     * Awards a medal for clearing the level and tries to save the best result.
      * @param level completed arena
      * @param bestCombo highest combo multiplier reached during the attempt
      * @return earned medal, best medal, and save status
@@ -88,7 +88,7 @@ final class CampaignMedals {
     private boolean save(Level level, Medal medal) {
         if (preferences == null) return false;
         try {
-            // Each rank has its own key, so a lower award can never overwrite a higher one.
+            // Give each rank its own key so a lower medal can't overwrite a higher one.
             preferences.putBoolean(key(level, medal), true);
             preferences.flush();
             return true;

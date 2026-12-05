@@ -10,7 +10,7 @@ import javafx.util.Duration;
 
 import java.util.Random;
 
-/** Coordinates input, timed movement, round completion, and leaderboard recording. */
+/** Runs the movement clock, handles player input, and records round results. */
 public class GameController {
     private static final int BARRIER_INTERVAL = 3;
     private static final int EXTRA_COIN_INTERVAL = 4;
@@ -124,7 +124,7 @@ public class GameController {
         }
     }
 
-    /** Saves once per round; storage failures stay pending in the shared store and never end gameplay. */
+    // A round can finish, then be restarted or closed. Record its result only once.
     private void recordRound() {
         if (roundRecorded) return;
         Level level = game.getLevel();
@@ -214,7 +214,7 @@ public class GameController {
         }
     }
 
-    /** Resets entities, scoring, timers, and effects for another attempt. */
+    /** Restores the starting board, score, and timers for another attempt. */
     public void restart() {
         if (controls.getState() == SessionControls.State.CLOSED) return;
         controls.reset();

@@ -8,12 +8,12 @@ import java.util.List;
 import java.util.Set;
 import java.util.ArrayDeque;
 
-/** Enumerates free board cells so spawning always terminates, including on a full board. */
+/** Finds free cells for spawning and checks whether blocks cut off part of the board. */
 final class BoardCells {
     private BoardCells() { }
 
     /**
-     * Validates the horizontal two-cell start and leaves room for the first coin.
+     * Checks that the board has room for the two-cell snake and its first coin.
      * @param width number of columns
      * @param height number of rows
      * @return total number of cells
@@ -49,7 +49,7 @@ final class BoardCells {
     }
 
     /**
-     * Checks connectivity using neighbouring cells without wrapping at walls.
+     * Tests whether every open cell can be reached from the start without crossing a board edge.
      * @param width number of columns
      * @param height number of rows
      * @param obstacles blocked cells within the board

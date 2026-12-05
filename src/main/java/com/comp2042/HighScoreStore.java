@@ -20,7 +20,7 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.UUID;
 
-/** Local top-ten storage with atomic replacement, cross-process locking and retryable pending scores. */
+/** Keeps the best ten local scores for each mode and retries failed saves. */
 public final class HighScoreStore {
     /** Maximum number of ranked scores kept for each mode. */
     public static final int LIMIT = 10;
