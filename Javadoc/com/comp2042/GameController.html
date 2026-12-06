@@ -59,7 +59,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Game,com.comp2042.GameView,com.comp2042.Obstacle,javafx.stage.Stage)" tabindex="0">GameController(Snake, Coin, Game, GameView, Obstacle, Stage)</a></li>
 <li><a href="#%3Cinit%3E(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Game,com.comp2042.GameView,com.comp2042.Obstacle,javafx.stage.Stage,com.comp2042.HighScoreStore)" tabindex="0">GameController(Snake, Coin, Game, GameView, Obstacle, Stage, HighScoreStore)</a></li>
-<li><a href="#%3Cinit%3E(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Game,com.comp2042.GameView,com.comp2042.Obstacle,javafx.stage.Stage,com.comp2042.HighScoreStore,com.comp2042.CampaignMedals)" tabindex="0">GameController(Snake, Coin, Game, GameView, Obstacle, Stage, HighScoreStore, CampaignMedals)</a></li>
+<li><a href="#%3Cinit%3E(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Game,com.comp2042.GameView,com.comp2042.Obstacle,javafx.stage.Stage,com.comp2042.HighScoreStore,com.comp2042.CampaignMedals,com.comp2042.GameSounds)" tabindex="0">GameController(Snake, Coin, Game, GameView, Obstacle, Stage, HighScoreStore, CampaignMedals, GameSounds)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -70,6 +70,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#close()" tabindex="0">close()</a></li>
 <li><a href="#resizeBoard(double,double)" tabindex="0">resizeBoard(double, double)</a></li>
 <li><a href="#fullscreenChanged(boolean)" tabindex="0">fullscreenChanged(boolean)</a></li>
+<li><a href="#toggleFullscreen()" tabindex="0">toggleFullscreen()</a></li>
 </ol>
 </li>
 </ol>
@@ -119,16 +120,17 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">Creates a controller that shares the supplied leaderboard with the menu.</div>
 </div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Game,com.comp2042.GameView,com.comp2042.Obstacle,javafx.stage.Stage,com.comp2042.HighScoreStore,com.comp2042.CampaignMedals)" class="member-name-link">GameController</a><wbr>(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Game,com.comp2042.GameView,com.comp2042.Obstacle,javafx.stage.Stage,com.comp2042.HighScoreStore,com.comp2042.CampaignMedals,com.comp2042.GameSounds)" class="member-name-link">GameController</a><wbr>(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
  <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin,
  <a href="Game.html" title="class in com.comp2042">Game</a>&nbsp;game,
  <a href="GameView.html" title="class in com.comp2042">GameView</a>&nbsp;gameView,
  <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle,
  javafx.stage.Stage&nbsp;stage,
  <a href="HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a>&nbsp;highScores,
- <a href="CampaignMedals.html" title="class in com.comp2042">CampaignMedals</a>&nbsp;campaignMedals)</code></div>
+ <a href="CampaignMedals.html" title="class in com.comp2042">CampaignMedals</a>&nbsp;campaignMedals,
+ <a href="GameSounds.html" title="class in com.comp2042">GameSounds</a>&nbsp;sounds)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates a controller with shared classic scores and campaign medals.</div>
+<div class="block">Creates a controller with shared scores, medals, and sound settings.</div>
 </div>
 </div>
 </section>
@@ -174,6 +176,11 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#restart()" class="member-name-link">restart</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Restores the starting board, score, and timers for another attempt.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toggleFullscreen()" class="member-name-link">toggleFullscreen</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Switches between the fullscreen and windowed views of this round.</div>
 </div>
 </div>
 </div>
@@ -241,7 +248,7 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="&lt;init&gt;(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Game,com.comp2042.GameView,com.comp2042.Obstacle,javafx.stage.Stage,com.comp2042.HighScoreStore,com.comp2042.CampaignMedals)">
+<section class="detail" id="&lt;init&gt;(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Game,com.comp2042.GameView,com.comp2042.Obstacle,javafx.stage.Stage,com.comp2042.HighScoreStore,com.comp2042.CampaignMedals,com.comp2042.GameSounds)">
 <h3>GameController</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="element-name">GameController</span><wbr><span class="parameters">(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
@@ -251,8 +258,9 @@ loadScripts(document, 'script');</script>
  <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle,
  javafx.stage.Stage&nbsp;stage,
  <a href="HighScoreStore.html" title="class in com.comp2042">HighScoreStore</a>&nbsp;highScores,
- <a href="CampaignMedals.html" title="class in com.comp2042">CampaignMedals</a>&nbsp;campaignMedals)</span></div>
-<div class="block">Creates a controller with shared classic scores and campaign medals.</div>
+ <a href="CampaignMedals.html" title="class in com.comp2042">CampaignMedals</a>&nbsp;campaignMedals,
+ <a href="GameSounds.html" title="class in com.comp2042">GameSounds</a>&nbsp;sounds)</span></div>
+<div class="block">Creates a controller with shared scores, medals, and sound settings.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>snek</code> - current snake</dd>
@@ -263,6 +271,7 @@ loadScripts(document, 'script');</script>
 <dd><code>stage</code> - stage displaying the round</dd>
 <dd><code>highScores</code> - store used for classic round scores</dd>
 <dd><code>campaignMedals</code> - progress shared with the campaign chooser</dd>
+<dd><code>sounds</code> - sound settings and playback for this round</dd>
 </dl>
 </div>
 </section>
@@ -340,6 +349,15 @@ loadScripts(document, 'script');</script>
 <dt>Parameters:</dt>
 <dd><code>fullscreen</code> - Whether the stage is now fullscreen</dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="toggleFullscreen()">
+<h3>toggleFullscreen</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">toggleFullscreen</span>()</div>
+<div class="block">Switches between the fullscreen and windowed views of this round.</div>
 </div>
 </section>
 </li>

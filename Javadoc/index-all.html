@@ -194,6 +194,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./com/comp2042/BoardLayout.html#param-cellSize"><code>cellSize</code></a> record component.</div>
 </dd>
+<dt><a href="com/comp2042/GameSounds.Cue.html#CLEAR" class="member-name-link">CLEAR</a> - Enum constant in enum class com.comp2042.<a href="com/comp2042/GameSounds.Cue.html" title="enum class in com.comp2042">GameSounds.Cue</a></dt>
+<dd>
+<div class="block">The round was won.</div>
+</dd>
 <dt><a href="com/comp2042/GameView.html#clearScoreSave()" class="member-name-link">clearScoreSave()</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
 <dd>
 <div class="block">Hides the previous round's save or medal message.</div>
@@ -260,6 +264,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Counts current obstacles.</div>
 </dd>
+<dt><a href="com/comp2042/GameSounds.Cue.html#CRASH" class="member-name-link">CRASH</a> - Enum constant in enum class com.comp2042.<a href="com/comp2042/GameSounds.Cue.html" title="enum class in com.comp2042">GameSounds.Cue</a></dt>
+<dd>
+<div class="block">The snake hit a wall, block, or its own body.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:D">D</h2>
 <dl class="index">
@@ -305,6 +313,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/comp2042/GameView.html#effectLabel" class="member-name-link">effectLabel</a> - Variable in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
 <dd>
 <div class="block">Active power-up and obstacle summary.</div>
+</dd>
+<dt><a href="com/comp2042/GameSounds.html#enabledProperty()" class="member-name-link">enabledProperty()</a> - Method in class com.comp2042.<a href="com/comp2042/GameSounds.html" title="class in com.comp2042">GameSounds</a></dt>
+<dd>
+<div class="block">Returns whether sound is enabled.</div>
 </dd>
 <dt><a href="com/comp2042/Level.html#endColor()" class="member-name-link">endColor()</a> - Method in record class com.comp2042.<a href="com/comp2042/Level.html" title="class in com.comp2042">Level</a></dt>
 <dd>
@@ -416,9 +428,9 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Creates a controller that shares the supplied leaderboard with the menu.</div>
 </dd>
-<dt><a href="com/comp2042/GameController.html#%3Cinit%3E(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Game,com.comp2042.GameView,com.comp2042.Obstacle,javafx.stage.Stage,com.comp2042.HighScoreStore,com.comp2042.CampaignMedals)" class="member-name-link">GameController(Snake, Coin, Game, GameView, Obstacle, Stage, HighScoreStore, CampaignMedals)</a> - Constructor for class com.comp2042.<a href="com/comp2042/GameController.html" title="class in com.comp2042">GameController</a></dt>
+<dt><a href="com/comp2042/GameController.html#%3Cinit%3E(com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Game,com.comp2042.GameView,com.comp2042.Obstacle,javafx.stage.Stage,com.comp2042.HighScoreStore,com.comp2042.CampaignMedals,com.comp2042.GameSounds)" class="member-name-link">GameController(Snake, Coin, Game, GameView, Obstacle, Stage, HighScoreStore, CampaignMedals, GameSounds)</a> - Constructor for class com.comp2042.<a href="com/comp2042/GameController.html" title="class in com.comp2042">GameController</a></dt>
 <dd>
-<div class="block">Creates a controller with shared classic scores and campaign medals.</div>
+<div class="block">Creates a controller with shared scores, medals, and sound settings.</div>
 </dd>
 <dt><a href="com/comp2042/GameKeys.html" class="type-name-link" title="class in com.comp2042">GameKeys</a> - Class in <a href="com/comp2042/package-summary.html">com.comp2042</a></dt>
 <dd>
@@ -431,6 +443,22 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/comp2042/GameView.html#gameOverLabel" class="member-name-link">gameOverLabel</a> - Variable in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
 <dd>
 <div class="block">Result overlay for losses.</div>
+</dd>
+<dt><a href="com/comp2042/GameSounds.html" class="type-name-link" title="class in com.comp2042">GameSounds</a> - Class in <a href="com/comp2042/package-summary.html">com.comp2042</a></dt>
+<dd>
+<div class="block">Plays short game sounds and shares the mute setting across rounds.</div>
+</dd>
+<dt><a href="com/comp2042/GameSounds.html#%3Cinit%3E()" class="member-name-link">GameSounds()</a> - Constructor for class com.comp2042.<a href="com/comp2042/GameSounds.html" title="class in com.comp2042">GameSounds</a></dt>
+<dd>
+<div class="block">Uses JavaFX to play the packaged sounds.</div>
+</dd>
+<dt><a href="com/comp2042/GameSounds.html#%3Cinit%3E(java.util.function.Consumer)" class="member-name-link">GameSounds(Consumer)</a> - Constructor for class com.comp2042.<a href="com/comp2042/GameSounds.html" title="class in com.comp2042">GameSounds</a></dt>
+<dd>
+<div class="block">Uses a supplied player so cue timing can be checked without a sound device.</div>
+</dd>
+<dt><a href="com/comp2042/GameSounds.Cue.html" class="type-name-link" title="enum class in com.comp2042">GameSounds.Cue</a> - Enum Class in <a href="com/comp2042/package-summary.html">com.comp2042</a></dt>
+<dd>
+<div class="block">The events that have their own sound.</div>
 </dd>
 <dt><a href="com/comp2042/GameView.html" class="type-name-link" title="class in com.comp2042">GameView</a> - Class in <a href="com/comp2042/package-summary.html">com.comp2042</a></dt>
 <dd>
@@ -495,6 +523,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/comp2042/SessionControls.html#getDirection()" class="member-name-link">getDirection()</a> - Method in class com.comp2042.<a href="com/comp2042/SessionControls.html" title="class in com.comp2042">SessionControls</a></dt>
 <dd>
 <div class="block">Returns the direction queued for movement.</div>
+</dd>
+<dt><a href="com/comp2042/ViewManager.html#getGameSounds()" class="member-name-link">getGameSounds()</a> - Method in class com.comp2042.<a href="com/comp2042/ViewManager.html" title="class in com.comp2042">ViewManager</a></dt>
+<dd>
+<div class="block">Returns game audio shared by classic and campaign rounds.</div>
 </dd>
 <dt><a href="com/comp2042/ViewManager.html#getGameStage()" class="member-name-link">getGameStage()</a> - Method in class com.comp2042.<a href="com/comp2042/ViewManager.html" title="class in com.comp2042">ViewManager</a></dt>
 <dd>
@@ -946,6 +978,14 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the value of the <a href="./com/comp2042/HighScoreStore.Snapshot.html#param-pending"><code>pending</code></a> record component.</div>
 </dd>
+<dt><a href="com/comp2042/GameSounds.Cue.html#PICKUP" class="member-name-link">PICKUP</a> - Enum constant in enum class com.comp2042.<a href="com/comp2042/GameSounds.Cue.html" title="enum class in com.comp2042">GameSounds.Cue</a></dt>
+<dd>
+<div class="block">A coin was collected.</div>
+</dd>
+<dt><a href="com/comp2042/GameSounds.html#play(com.comp2042.GameSounds.Cue)" class="member-name-link">play(GameSounds.Cue)</a> - Method in class com.comp2042.<a href="com/comp2042/GameSounds.html" title="class in com.comp2042">GameSounds</a></dt>
+<dd>
+<div class="block">Plays the cue if sound is enabled.</div>
+</dd>
 <dt><a href="com/comp2042/CoinType.html#points()" class="member-name-link">points()</a> - Method in enum class com.comp2042.<a href="com/comp2042/CoinType.html" title="enum class in com.comp2042">CoinType</a></dt>
 <dd>
 <div class="block">Returns the score value associated with the variant.</div>
@@ -1040,6 +1080,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/comp2042/GameView.html#resizeBoard(double,double,com.comp2042.Obstacle,com.comp2042.Snake,com.comp2042.Coin,com.comp2042.Coin)" class="member-name-link">resizeBoard(double, double, Obstacle, Snake, Coin, Coin)</a> - Method in class com.comp2042.<a href="com/comp2042/GameView.html" title="class in com.comp2042">GameView</a></dt>
 <dd>
 <div class="block">Fits the board to the window and redraws both coins when present.</div>
+</dd>
+<dt><a href="com/comp2042/GameSounds.Cue.html#resource()" class="member-name-link">resource()</a> - Method in enum class com.comp2042.<a href="com/comp2042/GameSounds.Cue.html" title="enum class in com.comp2042">GameSounds.Cue</a></dt>
+<dd>
+<div class="block">Returns the packaged audio resource.</div>
 </dd>
 <dt><a href="com/comp2042/SnakeSprites.Kind.html#resourcePath()" class="member-name-link">resourcePath()</a> - Method in enum class com.comp2042.<a href="com/comp2042/SnakeSprites.Kind.html" title="enum class in com.comp2042">SnakeSprites.Kind</a></dt>
 <dd>
@@ -1239,6 +1283,14 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Allows another turn after the snake has moved.</div>
 </dd>
+<dt><a href="com/comp2042/GameSounds.html#toggle()" class="member-name-link">toggle()</a> - Method in class com.comp2042.<a href="com/comp2042/GameSounds.html" title="class in com.comp2042">GameSounds</a></dt>
+<dd>
+<div class="block">Toggles sound and stops any clip still playing when muted.</div>
+</dd>
+<dt><a href="com/comp2042/GameController.html#toggleFullscreen()" class="member-name-link">toggleFullscreen()</a> - Method in class com.comp2042.<a href="com/comp2042/GameController.html" title="class in com.comp2042">GameController</a></dt>
+<dd>
+<div class="block">Switches between the fullscreen and windowed views of this round.</div>
+</dd>
 <dt><a href="com/comp2042/BoardLayout.Cell.html#toString()" class="member-name-link">toString()</a> - Method in record class com.comp2042.<a href="com/comp2042/BoardLayout.Cell.html" title="class in com.comp2042">BoardLayout.Cell</a></dt>
 <dd>
 <div class="block">Returns a string representation of this record class.</div>
@@ -1331,6 +1383,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </dd>
+<dt><a href="com/comp2042/GameSounds.Cue.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class com.comp2042.<a href="com/comp2042/GameSounds.Cue.html" title="enum class in com.comp2042">GameSounds.Cue</a></dt>
+<dd>
+<div class="block">Returns the enum constant of this class with the specified name.</div>
+</dd>
 <dt><a href="com/comp2042/SessionControls.State.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class com.comp2042.<a href="com/comp2042/SessionControls.State.html" title="enum class in com.comp2042">SessionControls.State</a></dt>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
@@ -1350,6 +1406,11 @@ the order they are declared.</div>
 the order they are declared.</div>
 </dd>
 <dt><a href="com/comp2042/Direction.html#values()" class="member-name-link">values()</a> - Static method in enum class com.comp2042.<a href="com/comp2042/Direction.html" title="enum class in com.comp2042">Direction</a></dt>
+<dd>
+<div class="block">Returns an array containing the constants of this enum class, in
+the order they are declared.</div>
+</dd>
+<dt><a href="com/comp2042/GameSounds.Cue.html#values()" class="member-name-link">values()</a> - Static method in enum class com.comp2042.<a href="com/comp2042/GameSounds.Cue.html" title="enum class in com.comp2042">GameSounds.Cue</a></dt>
 <dd>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
