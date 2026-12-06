@@ -75,7 +75,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">final class </span><span class="element-name type-name-label">BoardArtwork</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Draws coins and oriented snake segments in cell-relative canvas coordinates.</div>
+<div class="block">Draws coins and snake segments in unit-cell coordinates so they scale with the board.</div>
 </div>
 </section>
 <section class="summary">
@@ -95,13 +95,13 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#coin(javafx.scene.canvas.GraphicsContext,com.comp2042.Coin)" class="member-name-link">coin</a><wbr>(javafx.scene.canvas.GraphicsContext&nbsp;g,
  <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Draws the given coin around the current graphics origin.</div>
+<div class="block">Draws a coin centred on the current drawing origin.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#snake(javafx.scene.canvas.GraphicsContext,com.comp2042.SnakeSprites.Kind)" class="member-name-link">snake</a><wbr>(javafx.scene.canvas.GraphicsContext&nbsp;g,
  <a href="SnakeSprites.Kind.html" title="enum class in com.comp2042">SnakeSprites.Kind</a>&nbsp;kind)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Draws a snake segment around the current graphics origin.</div>
+<div class="block">Draws a snake segment centred on the current drawing origin.</div>
 </div>
 </div>
 </div>
@@ -126,7 +126,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">snake</span><wbr><span class="parameters">(javafx.scene.canvas.GraphicsContext&nbsp;g,
  <a href="SnakeSprites.Kind.html" title="enum class in com.comp2042">SnakeSprites.Kind</a>&nbsp;kind)</span></div>
-<div class="block">Draws a snake segment around the current graphics origin.</div>
+<div class="block">Draws a snake segment centred on the current drawing origin.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>g</code> - Canvas graphics context</dd>
@@ -141,7 +141,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">coin</span><wbr><span class="parameters">(javafx.scene.canvas.GraphicsContext&nbsp;g,
  <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin)</span></div>
-<div class="block">Draws the given coin around the current graphics origin.</div>
+<div class="block">Draws a coin centred on the current drawing origin.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>g</code> - Canvas graphics context</dd>

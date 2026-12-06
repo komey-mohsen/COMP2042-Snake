@@ -22,7 +22,8 @@ If you opened this README from the submission folder, extract the project ZIP an
 - **Campaign blocks and extra coins.** New blocks appear after the first coin and every three coins after that. An extra coin can appear after the first coin and every four coins thereafter. Either coin advances the target, and the other stays where it was. Restart restores the arena's starting layout.
 - **Campaign focus.** Press Space while moving to halve the snake's speed for eight moves. Each attempt starts with one charge. Pause preserves any remaining moves. Focus gives you time to steer, while the combo clock still advances during play.
 - **Campaign medals.** Clear an arena for Bronze, reach a ×3 combo during the clear for Silver, or reach ×5 for Gold. The level chooser shows your best local medal for each arena and how many arenas you have cleared.
-- **Controls.** Use the arrow keys to steer and resume. Press P to pause, R or Tab to restart, and Escape to return to the menu. Settings control classic difficulty and optional power-ups.
+- **Controls.** Use the arrow keys to steer and resume. Press P to pause, R or Tab to restart, and Escape to return to the menu. Click Fullscreen or press F11 to switch views during a round. Settings control classic difficulty and optional power-ups.
+- **Sound effects.** Coin pickups, wins, and crashes have different sounds. The Sound on/off button applies to both game modes for the current session.
 - **Combo scoring and local leaderboards.** Picking up coins within the combo window increases the multiplier. Pause freezes the window. Classic high scores are stored separately for each difficulty, power-up setting, and board size. Campaign rounds track coins toward the level target.
 - **Collision and spawning repairs.** Direction reversal is blocked consistently. Wrapped moves check their destination for collisions. Coins and obstacles use valid free cells, and obstacle placement preserves access to the board.
 - **Session and rendering repairs.** Leaving a round closes its timers, and restart restores the round rules. Board coordinates and sprite orientation are calculated separately from drawing, allowing the board to resize without changing game coordinates.
@@ -50,6 +51,7 @@ All classes below are under `src/main/java/com/comp2042/`.
 | `ComboScoring` | Tracks a capped multiplier and a pause-aware collection window. |
 | `Direction` | Shares board movement, reversal checks, and sprite rotation. |
 | `GameKeys` | Maps JavaFX keys to movement and session actions. |
+| `GameSounds` | Plays the round's sound effects and shares the mute setting between levels. |
 | `HighScoreEntry` | Represents an individual recorded score and its metadata. |
 | `HighScoreStore` | Loads, ranks, and persists local scores with retries. |
 | `Launcher` | Provides a plain Java entry point for the packaged application. |
@@ -86,7 +88,7 @@ These classes are in the same package. The comparison uses the original coursewo
 
 ## Verification
 
-The game was verified on Windows with JDK 25 using `mvnw.cmd clean package`. All **109 JUnit tests** passed with zero failures, errors, or skips. Both desktop smoke checks passed. A second-computer test remains pending.
+The game was verified on Windows with JDK 25 using `mvnw.cmd clean package`. All **110 JUnit tests** passed with zero failures, errors, or skips. Both desktop smoke checks passed. A second-computer test remains pending.
 
 | Scenario | Expected result | Where to verify |
 |---|---|---|
@@ -98,6 +100,7 @@ The game was verified on Windows with JDK 25 using `mvnw.cmd clean package`. All
 | Wrap at any edge with an obstacle at the destination | The round ends and the snake remains in its previous position. An empty wrapped destination remains playable. | [SnakeMovementTest](src/test/java/com/comp2042/SnakeMovementTest.java) |
 | Resolve each coin roll and spawn its variant | Only enabled variants appear. Coins report the expected type and base value and avoid the snake. | [CoinTypeTest](src/test/java/com/comp2042/CoinTypeTest.java) |
 | Advance to level 2 and toggle fullscreen | The game stage shows level 2 and only the active view receives the fullscreen change. | [GameUiSmokeCheck](src/test/java/com/comp2042/GameUiSmokeCheck.java) |
+| Collect a coin, win, or crash | Each event requests its sound once. Muting suppresses later sounds and stays in effect after advancing. | [ResourceTest](src/test/java/com/comp2042/ResourceTest.java), [GameUiSmokeCheck](src/test/java/com/comp2042/GameUiSmokeCheck.java) |
 | Collect the last coin or collide with a wall | The clock stops, the matching result is visible, and restart clears the result. A win spawns no extra coin. | [GameUiSmokeCheck](src/test/java/com/comp2042/GameUiSmokeCheck.java) |
 | Open the packaged application | The shaded JAR launches as its own process and stays running through startup. | [PackagedJarSmokeCheck](src/test/java/com/comp2042/PackagedJarSmokeCheck.java) |
 

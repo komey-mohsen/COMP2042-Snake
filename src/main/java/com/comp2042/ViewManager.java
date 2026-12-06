@@ -17,6 +17,7 @@ public class ViewManager {
     private Stage gameStage;
     private final HighScoreStore highScores;
     private final CampaignMedals campaignMedals;
+    private final GameSounds gameSounds = new GameSounds();
 
     private Image snakeLogo = new Image("resources/views/res/SnakeLogoWhite.png");
 
@@ -68,6 +69,7 @@ public class ViewManager {
         gameStage.setTitle("Snake Game");
         gameStage.getIcons().add(snakeLogo);
         gameStage.setResizable(false);
+        gameStage.setFullScreenExitHint("Press F11 to return to windowed mode");
     }
 
     /**
@@ -86,4 +88,7 @@ public class ViewManager {
 
     /** {@return campaign progress shared across menus and rounds} */
     CampaignMedals getCampaignMedals() { return campaignMedals; }
+
+    /** {@return game audio shared by classic and campaign rounds} */
+    GameSounds getGameSounds() { return gameSounds; }
 }

@@ -88,7 +88,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">Obstacle</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Places obstacles while keeping the remaining board traversable.</div>
+<div class="block">Places blocks without cutting off any part of the board.</div>
 </div>
 </section>
 <section class="summary">
@@ -131,7 +131,7 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;remainingCoin,
  <a href="Level.html" title="class in com.comp2042">Level</a>&nbsp;level)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Adds up to two campaign blocks away from the next two possible moves.</div>
+<div class="block">Adds up to two blocks outside the cells the snake can reach in its next two moves.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#count()" class="member-name-link">count</a>()</code></div>
@@ -153,12 +153,12 @@ loadScripts(document, 'script');</script>
  <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin,
  int&nbsp;amount)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Attempts to place obstacles while preserving accessible free cells.</div>
+<div class="block">Adds blocks for a silver coin while keeping the open cells connected.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#occupies(java.awt.Point)" class="member-name-link">occupies</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;position)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Checks membership without copying the obstacle list.</div>
+<div class="block">Checks whether a cell contains a block without copying the whole layout.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reset()" class="member-name-link">reset</a>()</code></div>
@@ -234,7 +234,7 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">newObstacles</span><wbr><span class="parameters">(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snek,
  <a href="Coin.html" title="class in com.comp2042">Coin</a>&nbsp;coin,
  int&nbsp;amount)</span></div>
-<div class="block">Attempts to place obstacles while preserving accessible free cells.</div>
+<div class="block">Adds blocks for a silver coin while keeping the open cells connected.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>snek</code> - Snake to avoid</dd>
@@ -253,7 +253,7 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name">addCampaignBarriers</span><wbr><span class="parameters">(<a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snake,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;remainingCoin,
  <a href="Level.html" title="class in com.comp2042">Level</a>&nbsp;level)</span></div>
-<div class="block">Adds up to two campaign blocks away from the next two possible moves.</div>
+<div class="block">Adds up to two blocks outside the cells the snake can reach in its next two moves.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>snake</code> - snake to protect</dd>
@@ -296,7 +296,7 @@ loadScripts(document, 'script');</script>
 <h3>occupies</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">occupies</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;position)</span></div>
-<div class="block">Checks membership without copying the obstacle list.</div>
+<div class="block">Checks whether a cell contains a block without copying the whole layout.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>position</code> - cell to check</dd>

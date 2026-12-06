@@ -76,7 +76,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">final class </span><span class="element-name type-name-label">BoardCells</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Enumerates free board cells so spawning always terminates, including on a full board.</div>
+<div class="block">Finds free cells for spawning and checks whether blocks cut off part of the board.</div>
 </div>
 </section>
 <section class="summary">
@@ -98,7 +98,7 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&gt;&nbsp;obstacles,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;start)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Checks connectivity using neighbouring cells without wrapping at walls.</div>
+<div class="block">Tests whether every open cell can be reached from the start without crossing a board edge.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#freeCells(int,int,java.util.Collection)" class="member-name-link">freeCells</a><wbr>(int&nbsp;width,
@@ -111,7 +111,7 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#validateGameSize(int,int)" class="member-name-link">validateGameSize</a><wbr>(int&nbsp;width,
  int&nbsp;height)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Validates the horizontal two-cell start and leaves room for the first coin.</div>
+<div class="block">Checks that the board has room for the two-cell snake and its first coin.</div>
 </div>
 </div>
 </div>
@@ -136,7 +136,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">validateGameSize</span><wbr><span class="parameters">(int&nbsp;width,
  int&nbsp;height)</span></div>
-<div class="block">Validates the horizontal two-cell start and leaves room for the first coin.</div>
+<div class="block">Checks that the board has room for the two-cell snake and its first coin.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>width</code> - number of columns</dd>
@@ -176,7 +176,7 @@ loadScripts(document, 'script');</script>
  int&nbsp;height,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&gt;&nbsp;obstacles,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;start)</span></div>
-<div class="block">Checks connectivity using neighbouring cells without wrapping at walls.</div>
+<div class="block">Tests whether every open cell can be reached from the start without crossing a board edge.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>width</code> - number of columns</dd>

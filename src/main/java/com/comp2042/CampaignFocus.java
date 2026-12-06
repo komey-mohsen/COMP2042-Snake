@@ -1,18 +1,18 @@
 package com.comp2042;
 
-/** A one-use campaign slowdown measured in movement steps. */
+/** Gives the player eight moves at half speed, once per campaign attempt. */
 final class CampaignFocus {
     private static final int STEPS = 8;
     private static final double SLOW_RATE = 0.5;
     private boolean used;
     private int stepsRemaining;
 
-    /** Starts an attempt with a ready charge. */
+    /** Starts with one Focus charge. */
     CampaignFocus() { }
 
     /**
-     * Starts focus if the charge is still available.
-     * @return whether the slowdown just started
+     * Uses the charge to start the slowdown.
+     * @return true if the charge was available
      */
     boolean activate() {
         if (used) return false;
@@ -22,8 +22,8 @@ final class CampaignFocus {
     }
 
     /**
-     * Consumes one active movement step.
-     * @return whether the movement rate should return to normal
+     * Counts one move while Focus is active.
+     * @return true when the last slowed move is complete
      */
     boolean stepCompleted() {
         if (stepsRemaining == 0) return false;
@@ -40,7 +40,7 @@ final class CampaignFocus {
     /** {@return whether the charge has already been used this attempt} */
     boolean used() { return used; }
 
-    /** Replenishes the charge and clears any remaining slowdown. */
+    /** Restores the charge for the next attempt. */
     void reset() {
         used = false;
         stepsRemaining = 0;

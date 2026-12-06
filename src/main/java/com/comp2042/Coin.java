@@ -7,7 +7,7 @@ import java.util.Random;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Represents a collectible and supplies the shared coin creation and placement logic. */
+/** A collectible that spawns in a free cell. */
 public class Coin {
     private Point pos;
     private Image image;
@@ -29,7 +29,7 @@ public class Coin {
     }
 
     /**
-     * Spawns an extra campaign coin without displacing the one already on the board.
+     * Adds a second campaign coin when another cell is free.
      * @param x board columns
      * @param y board rows
      * @param snake snake occupying the board
@@ -68,7 +68,7 @@ public class Coin {
     }
 
     /**
-     * Identifies the variant used by the factory, scoring, and view.
+     * Identifies the coin's rules and appearance.
      * @return the type of this coin
      */
     CoinType type() {

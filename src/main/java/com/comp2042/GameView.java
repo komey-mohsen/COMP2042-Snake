@@ -11,7 +11,7 @@ import java.awt.Point;
 
 import java.util.Locale;
 
-/** Draws the board and presents the current round state through JavaFX controls. */
+/** Draws the board and updates the round's labels and overlays. */
 public class GameView {
 
     /** Surface that draws the board and game pieces. */
@@ -147,7 +147,7 @@ public class GameView {
     }
 
     /**
-     * Fits the board to the viewport without dropping an extra coin from the redraw.
+     * Fits the board to the window and redraws both coins when present.
      * @param width available width in pixels
      * @param height available height in pixels
      * @param obstacle current obstacles
@@ -191,7 +191,6 @@ public class GameView {
         gc.setFill(new javafx.scene.paint.LinearGradient(0.1, 0, 0.85, 1, true, javafx.scene.paint.CycleMethod.NO_CYCLE, new javafx.scene.paint.Stop(0, javafx.scene.paint.Color.web(level == null ? "#201b40" : level.background())), new javafx.scene.paint.Stop(0.53, javafx.scene.paint.Color.web(level == null ? "#281631" : level.background())), new javafx.scene.paint.Stop(1, javafx.scene.paint.Color.web(level == null ? "#57192f" : level.endColor()))));
         gc.fillRect(0, 0, gridCanvas.getWidth(), gridCanvas.getHeight());
 
-        // Draw cell boundaries beneath the snake and coins.
         gc.setStroke(javafx.scene.paint.Color.web(level == null ? "#80374f" : level.accent(), level == null ? 0.65 : 0.30));
         gc.setLineWidth(1);
         double cellSize = boardLayout.cellSize();
@@ -235,7 +234,7 @@ public class GameView {
 
     private void drawPart(SnakeSprites.Part part) {
         BoardLayout.Cell cell = boardLayout.bounds(new Point(part.x(), part.y()));
-        // Rotate the drawing context; no per-segment ImageView or snapshot is allocated.
+        // Restore the canvas after this segment so its rotation stays local.
         gc.save();
         try {
             gc.translate(cell.x() + cell.size() / 2, cell.y() + cell.size() / 2);
@@ -248,7 +247,7 @@ public class GameView {
     }
 
     /**
-     * Presents the collision outcome.
+     * Shows the loss message after a collision and clears it on restart.
      * @param snek Snake involved in the collision
      */
     public void gameOver(Snake snek) {
@@ -261,7 +260,7 @@ public class GameView {
         }
     }
 
-    /** Presents the round completion outcome. */
+    /** Shows the win message once the coin target is met. */
     public void gameWon() {
         if (game.gameWon() && !gameWonVis) {
             gameWonVis = true;
@@ -289,7 +288,7 @@ public class GameView {
     }
 
     /**
-     * Updates the visible state and refreshes scoring labels.
+     * Shows the ready or paused prompt and hides it in other states.
      * @param state Current round state
      */
     public void showSessionState(SessionControls.State state) {
@@ -301,7 +300,7 @@ public class GameView {
     }
 
     /**
-     * Updates the best-score or campaign level label.
+     * Updates the best-score label in classic mode.
      * @param best Best points for this mode
      * @param newRecord Whether this round set a record
      */
@@ -328,7 +327,7 @@ public class GameView {
     }
 
     /**
-     * Reports the latest score persistence outcome.
+     * Shows whether the classic score was saved.
      * @param saved Whether the score was saved
      */
     public void showScoreSave(boolean saved) {
@@ -353,7 +352,7 @@ public class GameView {
         scoreSaveLabel.setVisible(true);
     }
 
-    /** Clears the displayed score persistence outcome. */
+    /** Hides the previous round's save or medal message. */
     public void clearScoreSave() {
         scoreSaved = null;
         if (scoreSaveLabel == null) return;

@@ -89,7 +89,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">Coin</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Represents a collectible and supplies the shared coin creation and placement logic.</div>
+<div class="block">A collectible that spawns in a free cell.</div>
 </div>
 </section>
 <section class="summary">
@@ -150,12 +150,12 @@ loadScripts(document, 'script');</script>
  <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;firstCoin)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Spawns an extra campaign coin without displacing the one already on the board.</div>
+<div class="block">Adds a second campaign coin when another cell is free.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) <a href="CoinType.html" title="enum class in com.comp2042">CoinType</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type()" class="member-name-link">type</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Identifies the variant used by the factory, scoring, and view.</div>
+<div class="block">Identifies the coin's rules and appearance.</div>
 </div>
 </div>
 </div>
@@ -210,7 +210,7 @@ loadScripts(document, 'script');</script>
  <a href="Snake.html" title="class in com.comp2042">Snake</a>&nbsp;snake,
  <a href="Obstacle.html" title="class in com.comp2042">Obstacle</a>&nbsp;obstacle,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Point.html" title="class or interface in java.awt" class="external-link">Point</a>&nbsp;firstCoin)</span></div>
-<div class="block">Spawns an extra campaign coin without displacing the one already on the board.</div>
+<div class="block">Adds a second campaign coin when another cell is free.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>x</code> - board columns</dd>
@@ -255,7 +255,7 @@ loadScripts(document, 'script');</script>
 <h3>type</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="CoinType.html" title="enum class in com.comp2042">CoinType</a></span>&nbsp;<span class="element-name">type</span>()</div>
-<div class="block">Identifies the variant used by the factory, scoring, and view.</div>
+<div class="block">Identifies the coin's rules and appearance.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the type of this coin</dd>

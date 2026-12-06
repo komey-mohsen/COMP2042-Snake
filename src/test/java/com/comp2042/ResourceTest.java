@@ -1,6 +1,7 @@
 package com.comp2042;
 
 import org.junit.jupiter.api.Test;
+import javax.sound.sampled.AudioSystem;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javafx.fxml.FXML;
 import org.w3c.dom.Element;
@@ -10,6 +11,18 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Verifies packaged resources without starting JavaFX or loading images. */
 class ResourceTest {
+    @Test
+    void gameCuesArePackagedAsPlayableWaveFiles() throws Exception {
+        for (GameSounds.Cue cue : GameSounds.Cue.values()) {
+            var resource = cue.resource();
+            assertNotNull(resource, cue.name());
+            try (var sound = AudioSystem.getAudioInputStream(resource)) {
+                assertTrue(sound.getFrameLength() > 0, cue.name());
+                assertEquals(16, sound.getFormat().getSampleSizeInBits(), cue.name());
+            }
+        }
+    }
+
     @Test
     void menuControllerBindingsAndRuntimeVersionMatchPackagedFxml() throws Exception {
         var factory = DocumentBuilderFactory.newInstance();

@@ -4,13 +4,12 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.*;
 import javafx.scene.shape.StrokeLineCap;
 
-/** Resolution-independent artwork in local coordinates spanning one unit cell. */
-/** Draws coins and oriented snake segments in cell-relative canvas coordinates. */
+/** Draws coins and snake segments in unit-cell coordinates so they scale with the board. */
 final class BoardArtwork {
     private BoardArtwork() { }
 
     /**
-     * Draws a snake segment around the current graphics origin.
+     * Draws a snake segment centred on the current drawing origin.
      * @param g Canvas graphics context
      * @param kind Sprite segment kind
      */
@@ -60,7 +59,7 @@ final class BoardArtwork {
     }
 
     /**
-     * Draws the given coin around the current graphics origin.
+     * Draws a coin centred on the current drawing origin.
      * @param g Canvas graphics context
      * @param coin Coin whose appearance is drawn
      */
