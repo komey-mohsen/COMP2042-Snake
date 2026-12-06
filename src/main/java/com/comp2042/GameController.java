@@ -26,6 +26,7 @@ public class GameController {
     private final SessionControls controls;
     private final HighScoreStore highScores;
     private final CampaignMedals campaignMedals;
+    private final GameSounds sounds;
     private final CampaignFocus focus;
     private final Random random = new Random();
     private boolean roundRecorded;
@@ -57,11 +58,11 @@ public class GameController {
      */
     public GameController(Snake snek, Coin coin, Game game, GameView gameView, Obstacle obstacle, Stage stage,
             HighScoreStore highScores) {
-        this(snek, coin, game, gameView, obstacle, stage, highScores, new CampaignMedals(null));
+        this(snek, coin, game, gameView, obstacle, stage, highScores, new CampaignMedals(null), new GameSounds());
     }
 
     /**
-     * Creates a controller with shared classic scores and campaign medals.
+     * Creates a controller with shared scores, medals, and sound settings.
      * @param snek current snake
      * @param coin initial collectible
      * @param game round rules and scoring state
@@ -70,9 +71,10 @@ public class GameController {
      * @param stage stage displaying the round
      * @param highScores store used for classic round scores
      * @param campaignMedals progress shared with the campaign chooser
+     * @param sounds sound settings and playback for this round
      */
     GameController(Snake snek, Coin coin, Game game, GameView gameView, Obstacle obstacle, Stage stage,
-            HighScoreStore highScores, CampaignMedals campaignMedals) {
+            HighScoreStore highScores, CampaignMedals campaignMedals, GameSounds sounds) {
         this.snek = snek;
         this.coin = coin;
         this.gameView = gameView;
@@ -82,6 +84,7 @@ public class GameController {
         this.obstacle = obstacle;
         this.highScores = highScores;
         this.campaignMedals = campaignMedals;
+        this.sounds = sounds;
         focus = game.getLevel() == null ? null : new CampaignFocus();
         controls = new SessionControls(this::startClock, this::stopClock);
         animation.setCycleCount(Animation.INDEFINITE);
@@ -157,6 +160,7 @@ public class GameController {
         }
         if (snek.getDead() || game.gameWon()) {
             controls.finish();
+            sounds.play(game.gameWon() ? GameSounds.Cue.CLEAR : GameSounds.Cue.CRASH);
             recordRound();
         }
         if (!snek.getDead() || snek.hitSelf()) {
@@ -276,7 +280,10 @@ public class GameController {
     private void collectCoin(Coin collected) {
         powerCoin(collected);
         game.incScore();
-        if (!game.gameWon()) refillBoard(collected);
+        if (!game.gameWon()) {
+            refillBoard(collected);
+            sounds.play(GameSounds.Cue.PICKUP);
+        }
         gameView.updateEffects(collected, obstacle);
     }
 

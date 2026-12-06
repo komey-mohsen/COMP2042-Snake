@@ -13,6 +13,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.beans.binding.Bindings;
 import javafx.beans.value.ChangeListener;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -171,8 +172,9 @@ public class MainMenuController {
         GameView gameView = new GameView(game);
         gameView.makeScene(snek, coin);
         gameView.updateEffects(null, obstacle);
+        GameSounds sounds = viewManager.getGameSounds();
         GameController controller = new GameController(snek, coin, game, gameView, obstacle, gameStage,
-                viewManager.getHighScores(), viewManager.getCampaignMedals());
+                viewManager.getHighScores(), viewManager.getCampaignMedals(), sounds);
         StackPane gamePane = new StackPane();
         BorderPane root = new BorderPane(gamePane);
         root.setId("gameRoot");
@@ -212,7 +214,13 @@ public class MainMenuController {
         Button pauseButton = new Button("Pause (P)");
         pauseButton.getStyleClass().add("game-button"); pauseButton.setFocusTraversable(false);
         pauseButton.setOnAction(event -> controller.pause());
-        HBox buttons = new HBox(12, gameView.scoreLabel, restartButton, pauseButton);
+        Button soundButton = new Button();
+        soundButton.setId("soundButton");
+        soundButton.getStyleClass().add("game-button");
+        soundButton.setFocusTraversable(false);
+        soundButton.textProperty().bind(Bindings.when(sounds.enabledProperty()).then("Sound on").otherwise("Sound off"));
+        soundButton.setOnAction(event -> sounds.toggle());
+        HBox buttons = new HBox(8, restartButton, pauseButton, soundButton);
         buttons.setAlignment(Pos.CENTER);
         Label controlsHelp = new Label("Arrows: move / resume | P: pause | R / Tab: restart\n"
                 + "Esc: menu | F11 or + / -: fullscreen"
@@ -237,7 +245,7 @@ public class MainMenuController {
         TitledPane help = new TitledPane("Controls & coin rules", helpContent);
         help.setFocusTraversable(false);
         help.setExpanded(true);
-        VBox footer = new VBox(6, buttons, gameView.bestScoreLabel, gameView.comboLabel,
+        VBox footer = new VBox(6, gameView.scoreLabel, buttons, gameView.bestScoreLabel, gameView.comboLabel,
                 gameView.effectLabel, gameView.scoreSaveLabel, help);
         footer.getStyleClass().add("game-footer"); footer.setAlignment(Pos.CENTER);
         footer.setPadding(new Insets(8));

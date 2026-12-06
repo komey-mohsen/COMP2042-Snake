@@ -3,6 +3,7 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.awt.Point;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.CountDownLatch;
@@ -87,13 +88,17 @@ public class GameUiSmokeCheck {
     }
 
     static GameController round(Game game, HighScoreStore scores) throws Exception {
+        return round(game, scores, new GameSounds(cue -> { }));
+    }
+
+    static GameController round(Game game, HighScoreStore scores, GameSounds sounds) throws Exception {
         Obstacle obstacles = new Obstacle(game.getWidth(), game.getHeight());
         obstacles.reset(game.getLevel());
         Snake snake = new Snake(game.getWidth(), game.getHeight(), game.isNoBorder(), obstacles);
         Coin coin = new Coin(game.getWidth(), game.getHeight(), snake, obstacles);
         GameView view = new GameView(game);
         view.makeScene(snake, coin);
-        return new GameController(snake, coin, game, view, obstacles, new Stage(), scores);
+        return new GameController(snake, coin, game, view, obstacles, new Stage(), scores, new CampaignMedals(null), sounds);
     }
 
     static void checkComboAndScoreLifecycle() throws Exception {
@@ -101,15 +106,20 @@ public class GameUiSmokeCheck {
         Game game = new Game(5, 2, true, 'N', new ComboScoring(time::get));
         var file = java.nio.file.Files.createTempDirectory("snake-ui-persistence-").resolve("scores.properties");
         HighScoreStore scores = new HighScoreStore(file);
-        GameController controller = round(game, scores);
+        List<GameSounds.Cue> played = new ArrayList<>();
+        GameSounds sounds = new GameSounds(played::add);
+        GameController controller = round(game, scores, sounds);
         GameView view = (GameView) field(controller, "gameView");
         Scene scene = new Scene(new StackPane(view.gridCanvas)); scene.setOnKeyPressed(controller::handle);
         try {
             Snake snake = (Snake) field(controller, "snek"); Obstacle obstacles = (Obstacle) field(controller, "obstacle");
             setCoin(controller, new Coin(5, 2, snake, obstacles), new Point(1, 1));
             key(scene, KeyCode.LEFT); tick(controller);
+            check(played.equals(List.of(GameSounds.Cue.PICKUP)), "Coin collection did not play its sound");
+            sounds.toggle();
             time.addAndGet(java.time.Duration.ofSeconds(2).toNanos());
             setCoin(controller, new GoldCoin(5, 2, snake, obstacles), new Point(0, 1)); tick(controller);
+            check(played.size() == 1, "A muted coin still played a sound");
             check(game.getScorePoints() == 35 && view.comboLabel.getText().contains("×2"), "Combo award/HUD is incorrect");
             controller.pause();
             time.addAndGet(java.time.Duration.ofMinutes(1).toNanos());
@@ -154,7 +164,9 @@ public class GameUiSmokeCheck {
 
     static void checkRoundCompletion() throws Exception {
         Game game = new Game(3, 1, false, 'N');
-        GameController controller = round(game);
+        var file = java.nio.file.Files.createTempDirectory("snake-ui-audio-").resolve("scores.properties");
+        List<GameSounds.Cue> played = new ArrayList<>();
+        GameController controller = round(game, new HighScoreStore(file), new GameSounds(played::add));
         GameView view = (GameView) field(controller, "gameView");
         Scene scene = new Scene(new StackPane(view.gridCanvas)); scene.setOnKeyPressed(controller::handle);
         try {
@@ -164,6 +176,7 @@ public class GameUiSmokeCheck {
             check(view.gameWonLabel.isVisible(), "Win label is missing");
             check(field(controller, "coin") == null, "Won board must not spawn another coin");
             check(clock.getStatus() == Animation.Status.STOPPED, "Winning must stop the clock");
+            check(played.equals(List.of(GameSounds.Cue.CLEAR)), "Winning did not play the clear sound once");
             key(scene, KeyCode.KP_UP);
             check(clock.getStatus() == Animation.Status.STOPPED, "Won game resumed from input");
             controller.restart();
@@ -172,6 +185,9 @@ public class GameUiSmokeCheck {
             tick(controller);
             check(view.gameOverLabel.isVisible() && !view.gameWonLabel.isVisible(), "Collision did not show the loss outcome");
             check(clock.getStatus() == Animation.Status.STOPPED, "Collision did not stop the movement clock");
+            tick(controller);
+            check(played.equals(List.of(GameSounds.Cue.CLEAR, GameSounds.Cue.CRASH)),
+                    "The crash sound was missing or repeated");
             check(!view.statusLabel.isVisible(), "The ready/pause overlay covered a completed round");
             controller.restart();
             check(!view.gameOverLabel.isVisible() && view.statusLabel.isVisible(), "Restart did not clear the loss outcome");
