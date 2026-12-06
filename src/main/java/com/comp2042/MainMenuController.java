@@ -26,7 +26,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import java.util.Random;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
@@ -220,7 +220,15 @@ public class MainMenuController {
         soundButton.setFocusTraversable(false);
         soundButton.textProperty().bind(Bindings.when(sounds.enabledProperty()).then("Sound on").otherwise("Sound off"));
         soundButton.setOnAction(event -> sounds.toggle());
-        HBox buttons = new HBox(8, restartButton, pauseButton, soundButton);
+        Button fullscreenButton = new Button();
+        fullscreenButton.setId("fullscreenButton");
+        fullscreenButton.getStyleClass().add("game-button");
+        fullscreenButton.setFocusTraversable(false);
+        fullscreenButton.setTooltip(new Tooltip("Toggle fullscreen (F11)"));
+        fullscreenButton.textProperty().bind(Bindings.when(gameStage.fullScreenProperty())
+                .then("Exit fullscreen").otherwise("Fullscreen"));
+        fullscreenButton.setOnAction(event -> controller.toggleFullscreen());
+        FlowPane buttons = new FlowPane(8, 6, restartButton, pauseButton, fullscreenButton, soundButton);
         buttons.setAlignment(Pos.CENTER);
         Label controlsHelp = new Label("Arrows: move / resume | P: pause | R / Tab: restart\n"
                 + "Esc: menu | F11 or + / -: fullscreen"

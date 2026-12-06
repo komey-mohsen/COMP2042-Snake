@@ -246,6 +246,10 @@ public class GameUiSmokeCheck {
         GameController first = controller(stage);
         GameView firstView = (GameView) field(first, "gameView");
         Game firstGame = (Game) field(first, "game");
+        Button sound = (Button) firstScene.lookup("#soundButton");
+        check(sound.getText().equals("Sound on"), "Sound should start enabled");
+        sound.fire();
+        check(sound.getText().equals("Sound off"), "Sound button did not mute the game");
         checkCampaignFocus(firstScene, first);
         key(firstScene, KeyCode.LEFT);
         collectAdjacentCampaignCoin(firstScene, first, (Coin) field(first, "coin"));
@@ -275,6 +279,8 @@ public class GameUiSmokeCheck {
         Obstacle reefs = (Obstacle) field(second, "obstacle");
         check(reefs.getObstacles().equals(secondGame.getLevel().wallCells()), "Level 2 reefs were not loaded");
         Scene secondScene = stage.getScene();
+        check(((Button) secondScene.lookup("#soundButton")).getText().equals("Sound off"),
+                "The next level lost the mute setting");
         key(secondScene, KeyCode.LEFT);
         collectAdjacentCampaignCoin(secondScene, second, (Coin) field(second, "coin"));
         Coin survivingExtra = (Coin) field(second, "extraCoin");
@@ -289,11 +295,16 @@ public class GameUiSmokeCheck {
         check(((SessionControls) field(first, "controls")).getState() == SessionControls.State.CLOSED,
                 "The previous level was not closed");
         boolean oldFullscreen = (boolean) field(firstView, "fullsize");
-        stage.setFullScreen(!oldFullscreen);
+        Button fullscreen = (Button) secondScene.lookup("#fullscreenButton");
+        check(fullscreen.getText().equals("Fullscreen"), "Fullscreen button was not ready");
+        fullscreen.fire();
         check(stage.isFullScreen() != oldFullscreen, "Stage did not change fullscreen state");
+        check(fullscreen.getText().equals("Exit fullscreen"), "Fullscreen button did not show the exit action");
         check((boolean) field(firstView, "fullsize") == oldFullscreen, "A closed level still received fullscreen events");
         check((boolean) field(field(second, "gameView"), "fullsize") == stage.isFullScreen(),
                 "The active level missed the fullscreen change");
+        key(secondScene, KeyCode.F11);
+        check(!stage.isFullScreen() && fullscreen.getText().equals("Fullscreen"), "F11 did not restore windowed mode");
         key(stage.getScene(), KeyCode.ESCAPE);
     }
 
@@ -439,7 +450,7 @@ public class GameUiSmokeCheck {
         secondStage.close();
         check(secondClock.getStatus() == Animation.Status.STOPPED, "Closing window left timeline active");
         check(((Timeline) field(second, "hud")).getStatus() == Animation.Status.STOPPED, "Closed HUD clock kept running");
-        System.out.println("PASS: campaign barriers, extra coins, focus, medals and progression; classic gameplay and cleanup");
+        System.out.println("PASS: campaign progression, classic gameplay, audio cues, mute and fullscreen");
     }
     public static void main(String[] args) throws Exception {
         Platform.startup(() -> Platform.setImplicitExit(false));

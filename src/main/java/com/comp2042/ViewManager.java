@@ -69,6 +69,7 @@ public class ViewManager {
         gameStage.setTitle("Snake Game");
         gameStage.getIcons().add(snakeLogo);
         gameStage.setResizable(false);
+        gameStage.setFullScreenExitHint("Press F11 to return to windowed mode");
     }
 
     /**

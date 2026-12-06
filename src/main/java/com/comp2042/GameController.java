@@ -209,7 +209,7 @@ public class GameController {
         if (event.getCode().equals(KeyCode.MINUS) || event.getCode().equals(KeyCode.SUBTRACT)) {
             stage.setFullScreen(false);
         }
-        if (event.getCode().equals(KeyCode.F11)) stage.setFullScreen(!stage.isFullScreen());
+        if (event.getCode().equals(KeyCode.F11)) toggleFullscreen();
 
         if (event.getCode().equals(KeyCode.ESCAPE)) {
             close();
@@ -275,6 +275,11 @@ public class GameController {
      */
     public void fullscreenChanged(boolean fullscreen) {
         gameView.setFullscreen(fullscreen, obstacle, snek, coin, extraCoin);
+    }
+
+    /** Switches between the fullscreen and windowed views of this round. */
+    void toggleFullscreen() {
+        stage.setFullScreen(!stage.isFullScreen());
     }
 
     private void collectCoin(Coin collected) {
